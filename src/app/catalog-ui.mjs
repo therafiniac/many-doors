@@ -1,7 +1,21 @@
+import { createSearchIndex, searchCatalog } from './catalog-search.mjs';
+import { setupCatalogSuggestions } from './catalog-suggestions.mjs';
+
 const search = document.querySelector('#search');
 const filters = [...document.querySelectorAll('[data-filter]')];
 const grid = document.querySelector('#cards');
 const cards = [...grid.querySelectorAll('[data-kind]')];
+const index = createSearchIndex(cards);
+let lastQuery = '';
+let lastResults = [];
+function resultsFor(query) {
+  if (query !== lastQuery) {
+    lastQuery = query;
+    lastResults = searchCatalog(index, query);
+  }
+  return lastResults;
+}
+const resetSuggestions = setupCatalogSuggestions(search, resultsFor);
 const empty = document.querySelector('#empty');
 const emptyTitle = document.querySelector('#empty-title');
 const emptyMessage = document.querySelector('#empty-message');
@@ -19,11 +33,7 @@ const sortComparators = {
 };
 const savedPrefix = 'many-doors:saved:v1:';
 const savedInSession = new Map();
-const filterLabels = {
-  tool: { label: 'tool', search: 'Search tools' },
-  course: { label: 'course', search: 'Search courses' },
-  saved: { label: 'saved item', search: 'Search saved items' },
-};
+const filterLabels = { tool: 'tool', course: 'course', saved: 'saved item' };
 let selectedFilter = 'tool';
 
 function isSaved(id) {
@@ -64,7 +74,8 @@ for (const card of cards) {
 syncSavedCards();
 
 function filterCatalog() {
-  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const query = search.value.trim();
+  const matches = query ? new Set(resultsFor(query)) : null;
   const available = new Set(cards.filter(card => selectedFilter === 'saved'
     ? isSaved(card.dataset.id)
     : card.dataset.kind === selectedFilter));
@@ -76,14 +87,12 @@ function filterCatalog() {
 
   let count = 0;
   for (const card of cards) {
-    const text = card.textContent.toLowerCase();
     card.hidden = !available.has(card) || Boolean(categoryPicker.value && card.dataset.category !== categoryPicker.value)
-      || !terms.every(term => text.includes(term));
+      || Boolean(matches && !matches.has(card));
     if (!card.hidden) count++;
   }
-  const { label, search: searchLabel } = filterLabels[selectedFilter];
+  const label = filterLabels[selectedFilter];
   const nothingSaved = selectedFilter === 'saved' && available.size === 0;
-  search.placeholder = searchLabel;
   empty.hidden = count !== 0;
   emptyTitle.textContent = nothingSaved ? 'Nothing saved yet' : 'No ' + label + 's found';
   emptyMessage.textContent = nothingSaved ? 'Use the star on a tool or course to save it here.' : 'Try another search or clear the filters.';
@@ -111,6 +120,7 @@ for (const filter of filters) {
 function resetFilters() {
   search.value = '';
   categoryPicker.value = '';
+  resetSuggestions();
   filterCatalog();
 }
 
