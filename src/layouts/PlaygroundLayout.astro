@@ -22,7 +22,7 @@ const { entry } = Astro.props;
       <h1>{entry.title}</h1>
       <p>{entry.description}</p>
     </div>
-    <Fragment set:html={challengePanel} />
     <slot />
+    <Fragment set:html={challengePanel} />
   </main>
 </SiteLayout>

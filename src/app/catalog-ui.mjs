@@ -1,9 +1,19 @@
 const search = document.querySelector('#search');
 const filters = [...document.querySelectorAll('[data-filter]')];
-const cards = [...document.querySelectorAll('[data-kind]')];
+const grid = document.querySelector('#cards');
+const cards = [...grid.querySelectorAll('[data-kind]')];
 const empty = document.querySelector('#empty');
 const resultsCount = document.querySelector('#results-count');
 const categoryPicker = document.querySelector('#catalog-category');
+const sortPicker = document.querySelector('#catalog-sort');
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+const titles = new Map(cards.map(card => [card, card.querySelector('h3').textContent.trim()]));
+const byTitle = (first, second) => collator.compare(titles.get(first), titles.get(second));
+const sortComparators = {
+  'name-asc': byTitle,
+  'name-desc': (first, second) => byTitle(second, first),
+  category: (first, second) => collator.compare(first.dataset.category, second.dataset.category) || byTitle(first, second),
+};
 const savedPrefix = 'many-doors:saved:v1:';
 const savedInSession = new Map();
 let selectedFilter = 'all';
@@ -63,7 +73,13 @@ function filterCatalog() {
   for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === selectedFilter));
 }
 
+function sortCatalog() {
+  const compare = sortComparators[sortPicker.value];
+  grid.append(...(compare ? [...cards].sort(compare) : cards));
+}
+
 search.addEventListener('input', filterCatalog);
+sortPicker.addEventListener('change', sortCatalog);
 categoryPicker.addEventListener('change', filterCatalog);
 window.addEventListener('storage', event => {
   if (event.key !== null && !event.key.startsWith(savedPrefix)) return;
@@ -73,6 +89,12 @@ window.addEventListener('storage', event => {
 for (const filter of filters) {
   filter.addEventListener('click', () => { selectedFilter = filter.dataset.filter; filterCatalog(); });
 }
+document.querySelector('#browse-courses').addEventListener('click', () => {
+  selectedFilter = 'course';
+  search.value = '';
+  categoryPicker.value = '';
+  filterCatalog();
+});
 document.querySelector('#clear').addEventListener('click', () => {
   selectedFilter = 'all';
   search.value = '';
@@ -103,6 +125,7 @@ function showResume() {
 showResume();
 window.addEventListener('pageshow', () => {
   showResume();
+  sortCatalog();
   syncSavedCards();
   filterCatalog();
 });

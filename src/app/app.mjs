@@ -108,10 +108,10 @@ function dashboard() {
     ${metric('review', 'Review due', due, due ? 'Skills ready for a refresher' : 'Answered skills will appear here', 'green')}
     ${metric('exam', 'Latest test score', end ? latest + '%' : '—', end ? examModes[end.mode].title : 'Take a quick check to get started', 'amber')}
   </section>
-  ${challengeGoals.length ? courseRewards() : ''}
   <section class="section-block"><div class="section-head"><div><h2>Learning path</h2><p>Work through all three ${course.domainLabel}.</p></div><a class="text-link" href="#syllabus">View syllabus ${icon('chevron')}</a></div>
   <div class="domains">${domains.map(domainCard).join('')}</div></section>
-  <section class="section-block"><div class="section-head"><div><h2>Practice and assessments</h2><p>Check your understanding and revisit weaker areas.</p></div></div><div class="test-grid">${testCards()}</div></section>`;
+  <section class="section-block"><div class="section-head"><div><h2>Practice and assessments</h2><p>Check your understanding and revisit weaker areas.</p></div></div><div class="test-grid">${testCards()}</div></section>
+  ${challengeGoals.length ? courseRewards() : ''}`;
 }
 
 function domainCard(domain) {

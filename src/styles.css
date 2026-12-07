@@ -233,7 +233,9 @@ p { color: var(--muted); line-height: 1.58; }
 
 .catalog-controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px 15px; flex-wrap: wrap; margin-bottom: 17px; }
 .catalog-controls .filters { margin-bottom: 0; }
-.category-picker select { min-height: 39px; max-width: 100%; color: var(--ink); background: #1a203b; border: 1px solid #454e75; border-radius: 8px; font: inherit; padding: 6px 9px; }
+.catalog-pickers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.catalog-pickers label { display: flex; align-items: center; gap: 6px; max-width: 100%; color: var(--muted); }
+.catalog-pickers select { min-height: 39px; max-width: 100%; color: var(--ink); background: #1a203b; border: 1px solid #454e75; border-radius: 8px; font: inherit; padding: 6px 9px; }
 .save-card { position: absolute; right: 16px; bottom: 16px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #545b88; border-radius: 7px; background: #24294a; color: var(--lavender); font-size: 1.18rem; line-height: 1; }
 .save-card:hover, .save-card[aria-pressed="true"] { color: var(--lime); border-color: #939a5e; }
 .thumb-planning { background: linear-gradient(135deg, #365c66, #678d6b); }

@@ -44,6 +44,7 @@ if (challengeGoals.length) {
     goalSelect.append(option);
   }
   refreshChallenge();
+  if (linkedGoal === challengeId) goalSection.scrollIntoView();
   goalSelect.addEventListener('change', () => {
     challengeId = goalSelect.value;
     goalStatus.textContent = '';
