@@ -17,18 +17,6 @@ const categories = [...new Set(entries.map(entry => entry.category))].sort();
 const description = 'Practice a subject with an interactive course or use an everyday tool right in your browser.';
 ---
 <SiteLayout title="Many Doors — Interactive courses and everyday tools" description={description} prefix="./">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="40" height="40" alt="">Many Doors</a>
-      <nav aria-label="Main navigation">
-        <a class="tool-menu-trigger" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
-        <a href="./collections.html">Collections</a>
-        <a href="#progress">My progress</a>
-        <a href="#contribute">Contribute</a>
-      </nav>
-      <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
-    </div>
-  </header>
   <main id="content">
     <section class="hero wrap">
       <div class="hero-copy">

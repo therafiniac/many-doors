@@ -60,13 +60,13 @@ function shell(content, active, label) {
   ];
   const due = dueQuestions(progress).length;
   return `<aside class="sidebar">
-    <a href="../../index.html" class="brand"><img class="brand-icon" src="../../assets/many-doors-logo.svg" width="41" height="41" alt=""><span>Many Doors<small>Explore the catalog</small></span></a>
+    <a href="#overview" class="brand" aria-label="${escape(course.title)} overview"><span class="brand-icon">${icon('book')}</span><span>${escape(course.label)}<small>Course overview</small></span></a>
     <nav aria-label="Study workspace"><div class="nav-label">WORKSPACE</div>
     ${nav.map(([href, symbol, name]) => `<a href="#${href}" ${href === active ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${name}</span>${href === 'review' && due ? `<small>${due}</small>` : ''}</a>`).join('')}
     </nav>
     <div class="side-footer"><div class="guide-icon">${icon('book')}</div><div><a href="${guide}" target="_blank" rel="noopener">${course.namedGuide} ${icon('link')}</a><small>Course reference</small></div></div>
   </aside>
-  <div class="workspace"><header class="topbar"><div class="crumb"><span>Workspace</span>${icon('chevron')}<strong>${escape(label)}</strong></div><div class="course-top-actions"><a class="tool-menu-trigger" href="../../directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a><span class="exam-badge">${course.label}</span><a class="course-support" href="${escape(document.body.dataset.support)}" target="_blank" rel="noopener">Support on Ko-fi</a></div></header>
+  <div class="workspace"><header class="topbar"><div class="crumb"><span>Workspace</span>${icon('chevron')}<strong>${escape(label)}</strong></div><span class="exam-badge">${escape(course.label)}</span></header>
   <main id="content" tabindex="-1">${persistenceAvailable ? '' : '<p class="notice" role="status">Browser storage is unavailable. Progress will last until this page closes.</p>'}${content}</main></div>`;
 }
 

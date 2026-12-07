@@ -36,7 +36,7 @@ const sortComparators = {
 const savedPrefix = 'many-doors:saved:v1:';
 const savedInSession = new Map();
 const filterLabels = { tool: 'tool', course: 'course', saved: 'saved item' };
-let selectedFilter = 'tool';
+let selectedFilter = new URLSearchParams(location.search).get('view') === 'courses' ? 'course' : 'tool';
 
 function isSaved(id) {
   if (savedInSession.has(id)) return savedInSession.get(id);

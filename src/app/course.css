@@ -287,18 +287,13 @@ details[open] > summary > svg:last-child { transform: rotate(90deg); }
   .test-actions .primary { margin-left: 0; }
 }
 
-.brand-icon { background: transparent; box-shadow: none; }
+
 .button.primary { background: #edf89b; border-color: #edf89b; color: #151a29; }
 .button.primary:hover { background: #f7ffd2; border-color: #f7ffd2; }
 .code-simulation .output { padding: 12px; border-radius: 8px; margin: 12px 0 0; background: #0d1425; color: #dbeaff; overflow-x: auto; }
 .code-simulation output { display: block; margin-top: 12px; font-size: 1.07rem; font-weight: 650; color: var(--green); }
 .code-simulation .cost-fields { margin-top: 12px; }
-.course-top-actions { display: flex; align-items: center; gap: 12px; }
-.course-support { color: #dce5ff; font-size: .83rem; font-weight: 640; white-space: nowrap; }
-.course-support:hover { color: #edf89b; text-decoration: underline; }
 @media (max-width: 525px) {
-  .course-top-actions { gap: 7px; }
-  .course-support { font-size: .75rem; }
   .crumb > span, .crumb > svg { display: none; }
 }
 
@@ -309,4 +304,4 @@ details[open] > summary > svg:last-child { transform: rotate(90deg); }
 .course-rewards li p { font-size: .91rem; }
 @media (max-width: 480px) { .course-rewards ul { grid-template-columns: 1fr; } }
 
-@media(max-width: 400px) { .course-top-actions .exam-badge { display: none; } }
+@media(max-width: 400px) { .topbar .exam-badge { display: none; } }
