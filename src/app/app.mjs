@@ -90,16 +90,21 @@ function dashboard() {
   const handled = score();
   const end = progress.latest;
   const latest = end && percent(end.results.filter(item => item.correct).length, end.results.length);
+  const learningLabel = next
+    ? completed() || progress.runs[next.id]?.started ? 'Continue learning' : 'Start learning'
+    : 'Review skills';
   const metric = (symbol, title, value, caption, tone) => `<article class="metric"><span class="square ${tone}">${icon(symbol)}</span><div><div class="muted">${title}</div><div class="metric-value">${value}</div><div class="metric-note">${caption}</div></div></article>`;
   return `<section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><div class="eyebrow"><span></span> ${course.eyebrow}</div>
     <h1 id="hero-title">${course.headline[0]}<br>${course.headline[1]}<span>.</span></h1>
     <p>${course.summary}</p>
-    <div class="actions">${link(icon('play') + (next ? completed() ? 'Continue learning' : 'Start learning' : 'Review skills'), next ? 'lesson/' + next.id : 'review', 'primary')}${link(icon('target') + examModes.diagnostic.title, 'diagnostic', 'hero-secondary')}</div></div>
+    <div class="actions">${link(icon('play') + learningLabel, next ? 'lesson/' + next.id : 'review', 'primary')}${link(icon('target') + examModes.diagnostic.title, 'diagnostic', 'hero-secondary')}</div>
+    ${next ? `<p class="hero-next">Next mission <strong>${escape(next.title)}</strong></p>` : ''}
+    </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-orbit orbit-outer"></div><div class="art-orbit orbit-inner"></div><div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="orbit-dot dot-three"></div>
       <div class="art-node node-cloud">${icon('cloud')}</div><div class="art-node node-layers">${icon('layers')}</div><div class="art-node node-shield">${icon('shield')}</div>
-      <div class="art-core"><div>${icon('cloud')}</div></div><div class="art-dot-grid"></div>
+      <div class="art-core"><div>${icon(domains[0]?.icon ?? 'book')}</div></div><div class="art-dot-grid"></div>
     </div>
   </section>
   <section class="metrics" aria-label="Study progress">
