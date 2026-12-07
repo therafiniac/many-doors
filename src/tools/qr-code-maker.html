@@ -1,0 +1,46 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>What should the code open?</h2>
+    <form id="qr-form" class="field-list">
+      <label>Content type
+        <select id="qr-kind">
+          <option value="link">Website link</option>
+          <option value="text">Plain text</option>
+          <option value="wifi">Wi-Fi network</option>
+        </select>
+      </label>
+      <fieldset class="utility-fieldset field-list" id="qr-link-fields">
+        <legend>Website link</legend>
+        <label>URL<input id="qr-url" type="url" maxlength="1024" placeholder="https://example.com" required></label>
+      </fieldset>
+      <fieldset class="utility-fieldset field-list" id="qr-text-fields" hidden disabled>
+        <legend>Plain text</legend>
+        <label>Message<textarea id="qr-text" rows="4" maxlength="1024" required></textarea></label>
+      </fieldset>
+      <fieldset class="utility-fieldset field-list" id="qr-wifi-fields" hidden disabled>
+        <legend>Wi-Fi network</legend>
+        <label>Network name<input id="qr-network" type="text" maxlength="128" autocomplete="off" required></label>
+        <label>Security
+          <select id="qr-security">
+            <option value="WPA">WPA / WPA2</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">Open network</option>
+          </select>
+        </label>
+        <label id="qr-password-field">Password<input id="qr-password" type="password" maxlength="256" autocomplete="off" required></label>
+        <label class="inline-check"><input id="qr-network-hidden" type="checkbox"> Hidden network</label>
+      </fieldset>
+      <div class="lab-actions">
+        <button class="button button-bright" type="submit">Generate QR code</button>
+        <button class="button button-subtle" type="button" id="qr-sample">Try an example</button>
+      </div>
+    </form>
+    <p class="lab-note">Everything stays in this browser. Anyone who scans a Wi-Fi QR code can read the network details it contains.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Scan or download</h2>
+    <p id="qr-status" class="lab-message" role="status">Enter a link, text, or Wi-Fi details to generate a code.</p>
+    <div class="qr-preview" id="qr-preview" hidden><img id="qr-result" alt="Generated QR code"></div>
+    <div class="lab-actions"><a class="button button-bright" id="qr-download" download="many-doors-qr.png" hidden>Download PNG</a></div>
+  </section>
+</div>

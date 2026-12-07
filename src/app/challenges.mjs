@@ -139,6 +139,9 @@ export const challenges = {
     { id: 'find-rows', title: 'Find part of a table', task: 'Load a table of at least three rows, then search until only some of the rows match.', hint: 'In the sample, searching for Pantry keeps the rice and tea rows.', xp: 20, passes: s => s.total >= 3 && s.searched && s.filtered > 0 && s.filtered < s.total },
     { id: 'semicolon', title: 'Another delimiter', task: 'Load a semicolon-separated table with at least two data rows.', hint: 'Try copying the sample and replacing separators with semicolons, or paste a simple two-column table.', xp: 30, passes: s => s.total >= 2 && s.delimiter === ';' },
   ],
+  'statistics-playground': [
+    { id: 'mean-moves', title: 'Spot the outlier', task: 'Use the example to predict which statistic moves farther when you add 100.', hint: 'The mean uses every value. The median only uses the middle of the sorted sample.', xp: 20, passes: s => s.correct && s.answer === 'mean' },
+  ],
   'image-resizer': [
     { id: 'half-image', title: 'Half-size preview', task: 'Resize the sample to 320 × 200 as PNG while keeping its aspect ratio.', hint: 'Load the sample, leave the lock on, and set width to 320.', xp: 20, passes: s => s.width === 320 && s.height === 200 && s.type === 'image/png' && s.locked },
     { id: 'square-export', title: 'Square JPEG', task: 'Prepare a 256 × 256 JPEG with the aspect-ratio lock off.', hint: 'Turn off Keep original aspect ratio before setting both dimensions.', xp: 30, passes: s => s.width === 256 && s.height === 256 && s.type === 'image/jpeg' && !s.locked },
