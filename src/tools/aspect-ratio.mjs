@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function commonDivisor(a, b) {
   while (b) [a, b] = [b, a % b];
   return a;

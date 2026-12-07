@@ -1,3 +1,6 @@
+import { $, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function byte(value) { return Math.round(value); }
 function hexByte(value) { return byte(value).toString(16).toUpperCase().padStart(2, '0'); }
 function hexRgba([red, green, blue, alpha]) { return '#' + [red, green, blue, ...(alpha === 255 ? [] : [alpha])].map(hexByte).join(''); }

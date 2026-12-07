@@ -1,3 +1,5 @@
+import { experienceScore, gameStorage, gameSummary, readWins } from './game-progress.mjs';
+
 function updateGameDashboard() {
   const wins = readWins();
   const { xp, earned, explored, mastered, level } = gameSummary(wins);

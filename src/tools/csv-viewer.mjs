@@ -1,3 +1,7 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+import { detectDelimiter, parseDelimited } from '../lib/delimited.mjs';
+
 const maxCsvLength = 500_000;
 const csvPageSize = 40;
 const csvInput = $('#csv-input');

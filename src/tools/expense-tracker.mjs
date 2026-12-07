@@ -1,3 +1,8 @@
+import { $, numberValue, loadToolData, storeToolData, formatMoney, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+import { downloadBrowserFile } from '../app/browser-output.mjs';
+import { serializeCsv } from '../lib/delimited.mjs';
+
 const expenseKey = 'many-doors:expenses:v1';
 const expenseCategories = ['Food', 'Transport', 'Home', 'Shopping', 'Learning', 'Other'];
 const expenseSaved = loadToolData(expenseKey, { currency: 'INR', records: [] });

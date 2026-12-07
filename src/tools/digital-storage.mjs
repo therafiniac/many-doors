@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const sizeUnits = {
   bit: 1 / 8, byte: 1, kB: 1000, KiB: 1024, MB: 1e6, MiB: 1024 ** 2,
   GB: 1e9, GiB: 1024 ** 3, TB: 1e12, TiB: 1024 ** 4,

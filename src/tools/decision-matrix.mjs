@@ -1,3 +1,6 @@
+import { $, $$, numberValue, loadToolData, storeToolData } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const decisionExample = {
   options: ['Walk', 'Bus', 'Bike'],
   criteria: [

@@ -8,9 +8,10 @@ interface Props {
   description?: string;
   prefix: string;
   theme?: string;
+  experience?: string;
 }
 
-const { title, description, prefix, theme = '#101328' } = Astro.props;
+const { title, description, prefix, experience, theme = '#101328' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,7 +23,7 @@ const { title, description, prefix, theme = '#101328' } = Astro.props;
     <title>{title}</title>
     <link rel="icon" href={prefix + 'assets/many-doors-logo.svg'} type="image/svg+xml">
   </head>
-  <body data-support={brand.support}>
+  <body data-support={brand.support} data-experience={experience}>
     <a class="skip" href="#content">Skip to content</a>
     <slot />
     <ToolMenu prefix={prefix} />

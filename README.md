@@ -14,9 +14,9 @@ An open collection of interactive experiences.
 
 ## Tech stack
 
-- Semantic HTML and responsive CSS. The migration pilot uses Astro 7 layouts and content collections.
+- Astro 7 generates the site from shared layouts and a validated content collection. The interface uses semantic HTML and responsive CSS.
 - Vanilla JavaScript using ES modules in source. Browser storage uses `localStorage`; local file exports use Blob downloads.
-- Node.js 22.12+ builds the Astro pilot with pnpm. The independent portable build uses `build.mjs` and requires only Node.
+- Node.js 22.12+ and pnpm build the site.
 - GitHub Actions builds the site and the included workflow can deploy `dist/` to GitHub Pages. The app has no server, database, or sign-in.
 
 ## Workspace features
@@ -27,32 +27,20 @@ The Converters menu includes unit, number base, storage, time, timestamp, color,
 
 ## Run locally
 
-Use Node.js 22 or later. The build has no package dependencies.
-
-```sh
-node build.mjs
-python3 -m http.server 8000 --directory dist
-```
-
-Visit `http://localhost:8000`. You can also open `dist/index.html` directly. Browser storage behavior for local files varies, so use a local server to reliably share course and challenge progress across pages on this device.
-
-## Astro migration pilot
-
-The pilot uses Astro for the catalog, Unit Converter, and AZ-900 Mission Lab at their existing URLs. The same build includes the remaining routes so links from the catalog stay usable.
+Use Node.js 22.12 or newer and the pnpm version in `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm run build:pilot
-pnpm run preview:pilot
+pnpm dev
 ```
 
-Open `http://localhost:8000` if you used that address for the portable preview. The Astro preview serves `dist-astro/`; use the same hostname and port as before to see saved progress. Browser storage distinguishes `127.0.0.1` from `localhost`. Set `MANY_DOORS_BASE=/repo-name` for both build and preview when testing a GitHub Pages project path.
+Open the address printed by Astro. For a production preview, run `pnpm build` followed by `pnpm preview`. Serve the generated `dist/` directory over HTTP to use the bundled browser modules. Use the same hostname and port as previous sessions if you want to access their saved progress. For example, use `pnpm dev --host localhost` if you previously used `http://localhost:8000`.
 
-For development, `pnpm run dev:pilot` starts Astro after preparing the fallback pages and existing browser scripts. Restart it after editing source files used by the portable build. The GitHub Pages workflow still publishes the portable output from `dist/`.
+Set `MANY_DOORS_BASE=/repo-name` on both commands when building and previewing under a subpath.
 
 ## Publish on GitHub Pages
 
-Push the source to a public GitHub repository. Under **Settings → Pages → Build and deployment**, select **GitHub Actions**. The included workflow checks pull requests and publishes the static output from `main`. Course and asset links are relative so the site works under the repository path.
+Push the source to a public GitHub repository. Under **Settings → Pages → Build and deployment**, select **GitHub Actions**. The workflow builds pull requests to `dev` and `main`, checks pushes to `dev`, and publishes release builds from `main`. It reads the deployment base path from Pages so the same source supports a project URL or a custom domain.
 
 ## Contribute
 
@@ -62,7 +50,7 @@ See the [architecture](ARCHITECTURE.md), [contributor guide](CONTRIBUTING.md), a
 
 ## Artwork
 
-The [Many Doors mark](src/assets/many-doors-logo.svg) and [wordmark](src/assets/many-doors-wordmark.svg) are editable SVGs. The [doorway illustration](src/assets/doorways.webp) was generated with built-in ImageGen and optimized for the site.
+The [Many Doors mark](public/assets/many-doors-logo.svg) and [wordmark](public/assets/many-doors-wordmark.svg) are editable SVGs. The [doorway illustration](public/assets/doorways.webp) was generated with built-in ImageGen and optimized for the site.
 
 Image prompt
 

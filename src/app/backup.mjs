@@ -1,3 +1,7 @@
+import { copyBrowserText, downloadBrowserFile } from './browser-output.mjs';
+import { readPageData } from './page-data.mjs';
+
+const backupEntries = readPageData('backup-data');
 const backupFormat = 'many-doors-backup-v1';
 const personalKeys = {
   'many-doors:budget:v1': 'budget', 'many-doors:checklist:v1': 'checklists',

@@ -1,11 +1,11 @@
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+export const $ = (selector, root = document) => root.querySelector(selector);
+export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-function numberValue(input) {
+export function numberValue(input) {
   return input.validity.valid && input.value.trim() ? input.valueAsNumber : NaN;
 }
 
-function loadToolData(key, fallback) {
+export function loadToolData(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
@@ -13,7 +13,7 @@ function loadToolData(key, fallback) {
   }
 }
 
-function storeToolData(key, data) {
+export function storeToolData(key, data) {
   try {
     localStorage.setItem(key, JSON.stringify(data));
   } catch {
@@ -21,11 +21,11 @@ function storeToolData(key, data) {
   }
 }
 
-function formatMoney(minor, currency) {
+export function formatMoney(minor, currency) {
   return new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(minor / 100);
 }
 
-function putRows(target, rows) {
+export function putRows(target, rows) {
   target.replaceChildren();
   for (const [name, text] of rows) {
     const row = document.createElement('div');

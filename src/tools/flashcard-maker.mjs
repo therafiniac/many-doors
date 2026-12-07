@@ -1,3 +1,6 @@
+import { $, loadToolData, storeToolData } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const flashKey = 'many-doors:flashcards:v1';
 const flashExamples = [
   { prompt: 'What is 7 × 8?', answer: '56' },

@@ -1,3 +1,8 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+import { copyBrowserText, downloadBrowserFile } from '../app/browser-output.mjs';
+import { parseDelimited, serializeCsv } from '../lib/delimited.mjs';
+
 const dataResult = $('#data-result');
 const dataStatus = $('#data-status');
 const dataInput = $('#data-input');

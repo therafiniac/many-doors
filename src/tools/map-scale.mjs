@@ -1,3 +1,6 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const mapForm = $('#map-form');
 function updateMap() {
   const centimeters = Number($('#map-length').value);

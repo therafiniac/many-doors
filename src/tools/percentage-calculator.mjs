@@ -1,3 +1,6 @@
+import { $, numberValue } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const percentModes = {
   of: { labels: ['Percentage', 'Number'], formula: 'Percentage ÷ 100 × number', evaluate: (a, b) => a / 100 * b },
   share: { labels: ['Part', 'Whole'], formula: 'Part ÷ whole × 100', evaluate: (a, b) => a / b * 100 },

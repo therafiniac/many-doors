@@ -1,3 +1,6 @@
+import { $, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const baseLabels = { 2: 'Binary', 8: 'Octal', 10: 'Decimal', 16: 'Hexadecimal' };
 function exactInteger(source, radix) {
   const input = source.trim().toLowerCase();

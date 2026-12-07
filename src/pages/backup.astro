@@ -1,0 +1,26 @@
+---
+import PageData from '../components/PageData.astro';
+import PlatformLayout from '../layouts/PlatformLayout.astro';
+import { backupEntries } from '../lib/site-data.mjs';
+
+const title = 'Backup and restore';
+const description = 'Move your saved Many Doors data to another browser or keep a local copy.';
+---
+<PlatformLayout title={title} heading={title} description={description}>
+  <div class="platform-form-grid">
+    <section class="prose-panel"><h2>Export a backup</h2>
+      <p>Save your course progress, XP, favorites, and game records to a JSON file.</p>
+      <label class="platform-check"><input type="checkbox" id="backup-personal"> Also include saved tool data such as checklists, flashcards, and budgets</label>
+      <div class="platform-actions"><button type="button" class="button button-bright" id="backup-export">Download backup</button></div>
+    </section>
+    <section class="prose-panel"><h2>Restore from a backup</h2>
+      <label class="field-list">Choose a Many Doors JSON backup <input id="backup-file" type="file" accept=".json,application/json"></label>
+      <p id="backup-preview"></p>
+      <label class="platform-check"><input type="checkbox" id="backup-replace"> Replace existing course records and saved tool data</label>
+      <div class="platform-actions"><button type="button" class="button button-bright" id="backup-import" disabled>Restore backup</button></div>
+    </section>
+  </div>
+  <p class="platform-status" id="backup-status" role="status"></p>
+  <PageData id="backup-data" value={backupEntries} />
+</PlatformLayout>
+<script src="../app/backup.mjs"></script>

@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const imageSettings = $('#image-settings');
 const imageWidth = $('#image-width');
 const imageHeight = $('#image-height');

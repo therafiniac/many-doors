@@ -1,3 +1,8 @@
+import { $, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+import { downloadBrowserFile } from '../app/browser-output.mjs';
+import { zoneCities, zoneCandidates } from '../lib/time-zone.mjs';
+
 let calendarEvent;
 const calendarDateLabel = new Intl.DateTimeFormat(undefined, { dateStyle: 'long', timeZone: 'UTC' });
 const calendarToday = new Date();

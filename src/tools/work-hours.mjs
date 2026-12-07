@@ -1,3 +1,6 @@
+import { $, $$, numberValue, loadToolData, storeToolData, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const shiftKey = 'many-doors:shifts:v1';
 const shiftContainer = $('#hours-rows');
 const shiftExample = [['09:00', '17:00', '30'], ['22:00', '06:30', '30']];

@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const durationUnits = { milliseconds: .001, seconds: 1, minutes: 60, hours: 3600, days: 86400, weeks: 604800 };
 const durationFormat = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 10 });
 for (const selector of ['#duration-from', '#duration-to']) {

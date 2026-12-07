@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { catalog } from './catalog.mjs';
+import './lib/site-data.mjs';
 
 const experiences = defineCollection({
   loader: () => catalog.map((entry, order) => ({ ...entry, order })),
