@@ -9,7 +9,7 @@ interface Props {
 
 const { entry } = Astro.props;
 const href = experienceHref(entry);
-const action = entry.kind === 'course' ? 'Open course' : 'Try playground';
+const action = entry.kind === 'course' ? 'Open course' : 'Open tool';
 const thumbnail = art[entry.theme as keyof typeof art];
 ---
 <article class="catalog-card" data-kind={entry.kind} data-id={entry.id} data-category={entry.category}>
