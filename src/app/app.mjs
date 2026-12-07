@@ -117,17 +117,22 @@ function dashboard() {
 function domainCard(domain) {
   const lessons = missions.filter(mission => mission.domain === domain.id);
   const done = lessons.filter(mission => progress.completed[mission.id]).length;
-  return `<article class="domain-card ${domain.id}"><div class="card-top"><div class="square">${icon(domain.icon)}</div>${domain.weight ? pill(domain.weight + ' of exam') : ''}</div>
+  return `<a class="domain-card ${domain.id}" href="#syllabus/${domain.id}" aria-label="Explore ${escape(domain.title)}"><div class="card-top"><div class="square">${icon(domain.icon)}</div>${domain.weight ? pill(domain.weight + ' of exam') : ''}</div>
     <h3>${domain.title}</h3><p>${domain.description}</p>
     <div class="card-progress"><span>${done} of ${lessons.length} missions completed</span><span>${percent(done, lessons.length)}%</span></div>${bar(percent(done, lessons.length), domain.title + ' progress')}
-    <a href="#syllabus/${domain.id}" class="text-link">Explore domain ${icon('chevron')}</a></article>`;
+    <span class="text-link">Explore domain ${icon('chevron')}</span></a>`;
 }
 
 function testCards() {
-  return Object.entries(examModes).map(([mode, config]) => `
-   <article class="domain-card test-card"><div class="square ${config.minutes ? 'purple' : 'cyan'}">${icon(config.minutes ? 'clock' : 'target')}</div>
-   <div><h3>${config.title}</h3><p>${itemCount(mode)} questions · ${config.minutes ? config.minutes + ' minutes' : 'Untimed'}</p>
-   ${link(progress.test?.mode === mode ? 'Resume assessment' : 'Open assessment', mode)}</div></article>`).join('');
+  return Object.entries(examModes).map(([mode, config]) => {
+    const action = progress.test?.mode === mode ? 'Resume assessment' : 'Open assessment';
+    return `
+      <a class="domain-card test-card" href="#${mode}" aria-label="${action} · ${escape(config.title)}">
+        <div class="square ${config.minutes ? 'purple' : 'cyan'}">${icon(config.minutes ? 'clock' : 'target')}</div>
+        <div><h3>${config.title}</h3><p>${itemCount(mode)} questions · ${config.minutes ? config.minutes + ' minutes' : 'Untimed'}</p>
+        <span class="button secondary">${action}</span></div>
+      </a>`;
+  }).join('');
 }
 
 function heading(title, description, symbol) {

@@ -13,17 +13,17 @@ const action = entry.kind === 'course' ? 'Open course' : 'Try playground';
 const thumbnail = art[entry.theme as keyof typeof art];
 ---
 <article class="catalog-card" data-kind={entry.kind} data-id={entry.id} data-category={entry.category}>
-  <div class:list={['thumb', 'thumb-' + entry.theme]} aria-hidden="true" set:html={thumbnail}></div>
-  <div class="card-content">
-    <div class="card-label">{entry.category}</div>
-    <h3>{entry.title}</h3>
-    <p>{entry.description}</p>
-    <div class="card-footer">
-      <span class="progress-caption">{entry.meta}</span>
-      <div class="card-choices">
-        <a class="card-action" href={href} aria-label={action + ' · ' + entry.title}>{action}</a>
-        <button class="save-card" type="button" aria-label={'Save ' + entry.title} aria-pressed="false"><span aria-hidden="true">☆</span></button>
+  <a class="catalog-card-link" href={href} aria-label={action + ' · ' + entry.title}>
+    <div class:list={['thumb', 'thumb-' + entry.theme]} aria-hidden="true" set:html={thumbnail}></div>
+    <div class="card-content">
+      <div class="card-label">{entry.category}</div>
+      <h3>{entry.title}</h3>
+      <p>{entry.description}</p>
+      <div class="card-footer">
+        <span class="progress-caption">{entry.meta}</span>
+        <span class="card-action">{action}</span>
       </div>
     </div>
-  </div>
+  </a>
+  <button class="save-card" type="button" aria-label={'Save ' + entry.title} aria-pressed="false"><span aria-hidden="true">☆</span></button>
 </article>

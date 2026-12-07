@@ -14,7 +14,7 @@ const description = 'Follow a short set of tools to finish a real task.';
         <h2>{collection.title}</h2><p>{collection.summary}</p>
         <ol>{collection.tools.map(id => {
           const entry = entries.get(id)!;
-          return <li><a href={experienceHref(entry)}>{entry.title}</a><span>{entry.description}</span></li>;
+          return <li><a href={experienceHref(entry)}><strong>{entry.title}</strong><span>{entry.description}</span></a></li>;
         })}</ol>
       </section>
     ))}
