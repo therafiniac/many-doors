@@ -1,3 +1,6 @@
+import { $, numberValue } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function paintEstimate(length, width, height, openings, coats, coverage) {
   const gross = 2 * (length + width) * height;
   const net = gross - openings;

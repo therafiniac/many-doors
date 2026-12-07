@@ -1,3 +1,6 @@
+import { $, numberValue } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const unitFamilies = {
   length: {
     m: ['Meters', 'm', 1], km: ['Kilometers', 'km', 1000], cm: ['Centimeters', 'cm', .01],

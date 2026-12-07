@@ -1,3 +1,6 @@
+import { $, $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const numberLevels = {
   starter: { target: 20, tiles: [2, 3, 4] },
   standard: { target: 28, tiles: [2, 4, 5, 7] },

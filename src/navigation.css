@@ -1,3 +1,39 @@
+.site-header {
+  --nav-ink: #f8f6ff; --nav-muted: #c2c6df; --nav-accent: #edf89b;
+  border-bottom: 1px solid #303856;
+}
+.site-header .header-inner {
+  width: min(1680px, calc(100% - clamp(32px, 6vw, 132px))); margin-inline: auto;
+  min-height: 70px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 10px clamp(14px, 3vw, 40px);
+}
+.site-header .wordmark { display: inline-flex; align-items: center; gap: 8px; color: var(--nav-ink); font-size: 1.18rem; font-weight: 760; letter-spacing: -.045em; white-space: nowrap; }
+.site-header .wordmark img { flex: 0 0 auto; }
+.site-header nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px clamp(12px, 2.3vw, 30px); }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 40px; color: var(--nav-muted); font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.site-header nav a:hover { color: var(--nav-ink); }
+.site-header a:focus-visible { outline: 2px solid var(--nav-accent); outline-offset: 3px; }
+.site-header .support {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 41px;
+  padding: 7px 11px; border: 1px solid #69764c; border-radius: 8px; color: var(--nav-accent);
+  font-size: .89rem; font-weight: 670; white-space: nowrap;
+}
+.site-header .support span { color: #c8baff; font-size: 1.13rem; line-height: 1; }
+.site-header .support:hover { color: #171b2c; background: var(--nav-accent); border-color: var(--nav-accent); }
+.site-header .support:hover span { color: #47316c; }
+@media (max-width: 820px) {
+  .site-header .header-inner { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; row-gap: 4px; padding-block: 9px; }
+  .site-header nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; }
+  .site-header .support { justify-self: end; min-height: 36px; }
+}
+@media (max-width: 470px) {
+  .site-header .header-inner { width: calc(100% - 28px); }
+  .site-header .wordmark { font-size: 1.03rem; gap: 5px; }
+  .site-header .wordmark img { width: 34px; height: 34px; }
+  .site-header nav { gap: 3px 10px; }
+  .site-header nav a, .site-header .support { min-height: 36px; font-size: .82rem; }
+}
+
 .tool-menu-trigger {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 11px;
   min-height: 40px; color: #edf89b !important; background: #252b42; border: 1px solid #626a50;
@@ -91,5 +127,4 @@ html.tool-menu-open { overflow: hidden; }
   .tool-menu-groups, .tool-menu-groups.one-family ul { grid-template-columns: minmax(0,1fr); }
   .tool-menu-trigger { min-height: 36px; padding: 6px 7px; font-size: .79rem; gap: 5px; }
   .tool-menu-group a { min-height: 41px; }
-  .course-top-actions .course-support[href*="ko-fi"] { display: none; }
 }

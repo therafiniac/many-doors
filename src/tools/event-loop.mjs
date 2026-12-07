@@ -1,3 +1,6 @@
+import { $, $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const log = value => ({ type: 'log', value });
 const task = (type, label, ...actions) => ({ type, label, actions });
 const eventExamples = {

@@ -1,3 +1,6 @@
+import { $, $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const textInput = $('#text-input');
 const textStatus = $('#text-status');
 const textUndo = $('[data-text-action="undo"]');

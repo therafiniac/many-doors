@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: true
+
+# The PDF viewer uses browser canvas and streams.
+overrides:
+  "pdfjs-dist>@napi-rs/canvas": "-"
+  "pdfjs-dist>node-readable-to-web-readable-stream": "-"

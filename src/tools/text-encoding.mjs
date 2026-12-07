@@ -1,3 +1,7 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+import { copyBrowserText } from '../app/browser-output.mjs';
+
 function utf8ToBase64(text) {
   const bytes = new TextEncoder().encode(text);
   const chunks = [];

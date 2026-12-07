@@ -1,3 +1,6 @@
+import { $, $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const instruments = ['Kick', 'Snare', 'Hi-hat'];
 const subdivisionCount = 8;
 const starterPattern = [

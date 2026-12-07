@@ -1,3 +1,6 @@
+import { $, $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const layoutChallenges = {
   free: { goal: 'Change a setting to see what happens.' },
   center: { goal: 'Put all three items in a row and center them on both axes.', direction: 'row', justifyContent: 'center', alignItems: 'center' },

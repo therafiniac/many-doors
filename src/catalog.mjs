@@ -31,6 +31,11 @@ export const catalog = [
     meta: 'Live playground', theme: 'probability',
   },
   {
+    id: 'statistics-playground', title: 'Statistics Playground', kind: 'tool', category: 'Mathematics',
+    description: 'Edit a sample, predict what an extreme value will change, and compare the mean, median, and spread.',
+    meta: 'Interactive experiment', theme: 'probability',
+  },
+  {
     id: 'git-branching', title: 'Git Branching Lab', kind: 'tool', category: 'Developer tools',
     description: 'Make commits on two branches and see how fast-forward and merge commits change the history.',
     meta: 'Live playground', theme: 'git',
@@ -181,9 +186,19 @@ export const catalog = [
     meta: 'Live playground', theme: 'layout',
   },
   {
-    id: 'image-resizer', title: 'Image Resizer', kind: 'tool', category: 'Design',
-    description: 'Resize a picture, preview the result, and download it as PNG, JPEG, or WebP.',
+    id: 'image-resizer', title: 'Image Resizer & Compressor', kind: 'tool', category: 'Design',
+    description: 'Resize or compress an image, compare the previews and file sizes, then export PNG, JPEG, or WebP.',
     meta: 'Live playground', theme: 'contrast',
+  },
+  {
+    id: 'pdf-toolbox', title: 'PDF Toolbox', kind: 'tool', category: 'Productivity',
+    description: 'Reorder PDF pages, select the pages you need, and download a new PDF in your browser.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
+    id: 'qr-code-maker', title: 'QR Code Maker', kind: 'tool', category: 'Everyday tools',
+    description: 'Create a QR code for a link, plain text, or Wi-Fi network, then download the PNG.',
+    meta: 'Live playground', theme: 'memory',
   },
   {
     id: 'number-base', title: 'Number Base Converter', kind: 'tool', category: 'Converters',

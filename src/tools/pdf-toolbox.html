@@ -1,0 +1,22 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Open a PDF</h2>
+    <div class="field-list">
+      <label>PDF file<input id="pdf-file" type="file" accept=".pdf,application/pdf"></label>
+      <button class="button button-subtle" id="pdf-sample" type="button">Try a sample PDF</button>
+    </div>
+    <p class="lab-note">Files are processed in your browser. Use an unlocked PDF up to 50 MB and 100 pages.</p>
+    <p id="pdf-status" class="lab-message" role="status"></p>
+    <p id="pdf-preview-status" class="lab-note" role="status" hidden></p>
+  </section>
+  <section class="prose-panel">
+    <h2>Arrange and extract</h2>
+    <p>Move pages into order. Clear the checkbox for pages to leave out of the download.</p>
+    <div class="lab-actions">
+      <button class="button button-bright" id="pdf-export" type="button" disabled>Download selection</button>
+      <a class="button button-subtle" id="pdf-download" download hidden>Save PDF</a>
+      <button class="button button-subtle" id="pdf-reset" type="button" disabled>Reset order and selection</button>
+    </div>
+    <ol id="pdf-pages" class="pdf-pages" aria-label="Output page order"></ol>
+  </section>
+</div>

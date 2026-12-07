@@ -1,7 +1,6 @@
 ---
 import type { getExperiences } from '../app/astro-catalog';
 import SiteLayout from './SiteLayout.astro';
-import { brand } from '../catalog.mjs';
 import challengePanel from '../tools/challenge-panel.html?raw';
 import '../styles.css';
 import '../platform.css';
@@ -13,12 +12,7 @@ interface Props {
 
 const { entry } = Astro.props;
 ---
-<SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../">
-  <header class="site-header"><div class="wrap header-inner">
-    <a class="wordmark" href="../../index.html"><img src="../../assets/many-doors-logo.svg" width="40" height="40" alt="">Many Doors</a>
-    <a class="tool-menu-trigger" href="../../directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
-    <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
-  </div></header>
+<SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../" experience={entry.id}>
   <main id="content" class="wrap simple-page playground">
     <a class="back" href="../../index.html#explore">Back to the collection</a>
     <div class="playground-heading">
@@ -26,7 +20,7 @@ const { entry } = Astro.props;
       <h1>{entry.title}</h1>
       <p>{entry.description}</p>
     </div>
-    <Fragment set:html={challengePanel} />
     <slot />
+    <Fragment set:html={challengePanel} />
   </main>
 </SiteLayout>

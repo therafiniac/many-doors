@@ -1,3 +1,6 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function tossCoins(tosses, random = Math.random) {
   let heads = 0;
   for (let index = 0; index < tosses; index++) if (random() < .5) heads++;

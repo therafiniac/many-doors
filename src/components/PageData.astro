@@ -1,0 +1,10 @@
+---
+interface Props {
+  id: string;
+  value: unknown;
+}
+
+const { id, value } = Astro.props;
+const json = JSON.stringify(value).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/json" id={id} set:html={json}></script>

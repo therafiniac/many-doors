@@ -1,8 +1,16 @@
-const { guide, questions } = course;
+import { escape } from '../lib/html.mjs';
+import { course } from './active-course.mjs';
+import { experienceId } from './page-data.mjs';
+import { challenges } from './challenges.mjs';
+import { gameSummary, goalKey, readWins, recordGoal } from './game-progress.mjs';
+import { javascriptDemos, javascriptSimulation, refreshJavascriptDemo } from './javascript-simulations.mjs';
 import {
   byMission, byQuestion, dueQuestions, examModes, loadProgress, optionsFor,
   record, saveProgress, startTest, submitTest,
 } from './study.mjs';
+
+const { guide, questions, domains, missions } = course;
+const challengeGoals = challenges[experienceId] ?? [];
 
 const paths = {
   overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -23,7 +31,6 @@ const paths = {
 };
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
 const ui = document.querySelector('#shell');
-const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const progress = loadProgress();
 let persistenceAvailable = true;
 let view = {};
@@ -53,13 +60,13 @@ function shell(content, active, label) {
   ];
   const due = dueQuestions(progress).length;
   return `<aside class="sidebar">
-    <a href="../../index.html" class="brand"><img class="brand-icon" src="../../assets/many-doors-logo.svg" width="41" height="41" alt=""><span>Many Doors<small>Explore the catalog</small></span></a>
+    <a href="#overview" class="brand" aria-label="${escape(course.title)} overview"><span class="brand-icon">${icon('book')}</span><span>${escape(course.label)}<small>Course overview</small></span></a>
     <nav aria-label="Study workspace"><div class="nav-label">WORKSPACE</div>
     ${nav.map(([href, symbol, name]) => `<a href="#${href}" ${href === active ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${name}</span>${href === 'review' && due ? `<small>${due}</small>` : ''}</a>`).join('')}
     </nav>
     <div class="side-footer"><div class="guide-icon">${icon('book')}</div><div><a href="${guide}" target="_blank" rel="noopener">${course.namedGuide} ${icon('link')}</a><small>Course reference</small></div></div>
   </aside>
-  <div class="workspace"><header class="topbar"><div class="crumb"><span>Workspace</span>${icon('chevron')}<strong>${escape(label)}</strong></div><div class="course-top-actions"><a class="tool-menu-trigger" href="../../directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a><span class="exam-badge">${course.label}</span><a class="course-support" href="${escape(document.body.dataset.support)}" target="_blank" rel="noopener">Support on Ko-fi</a></div></header>
+  <div class="workspace"><header class="topbar"><div class="crumb"><span>Workspace</span>${icon('chevron')}<strong>${escape(label)}</strong></div><span class="exam-badge">${escape(course.label)}</span></header>
   <main id="content" tabindex="-1">${persistenceAvailable ? '' : '<p class="notice" role="status">Browser storage is unavailable. Progress will last until this page closes.</p>'}${content}</main></div>`;
 }
 
@@ -83,16 +90,21 @@ function dashboard() {
   const handled = score();
   const end = progress.latest;
   const latest = end && percent(end.results.filter(item => item.correct).length, end.results.length);
+  const learningLabel = next
+    ? completed() || progress.runs[next.id]?.started ? 'Continue learning' : 'Start learning'
+    : 'Review skills';
   const metric = (symbol, title, value, caption, tone) => `<article class="metric"><span class="square ${tone}">${icon(symbol)}</span><div><div class="muted">${title}</div><div class="metric-value">${value}</div><div class="metric-note">${caption}</div></div></article>`;
   return `<section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><div class="eyebrow"><span></span> ${course.eyebrow}</div>
     <h1 id="hero-title">${course.headline[0]}<br>${course.headline[1]}<span>.</span></h1>
     <p>${course.summary}</p>
-    <div class="actions">${link(icon('play') + (next ? completed() ? 'Continue learning' : 'Start learning' : 'Review skills'), next ? 'lesson/' + next.id : 'review', 'primary')}${link(icon('target') + examModes.diagnostic.title, 'diagnostic', 'hero-secondary')}</div></div>
+    <div class="actions">${link(icon('play') + learningLabel, next ? 'lesson/' + next.id : 'review', 'primary')}${link(icon('target') + examModes.diagnostic.title, 'diagnostic', 'hero-secondary')}</div>
+    ${next ? `<p class="hero-next">Next mission <strong>${escape(next.title)}</strong></p>` : ''}
+    </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-orbit orbit-outer"></div><div class="art-orbit orbit-inner"></div><div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="orbit-dot dot-three"></div>
       <div class="art-node node-cloud">${icon('cloud')}</div><div class="art-node node-layers">${icon('layers')}</div><div class="art-node node-shield">${icon('shield')}</div>
-      <div class="art-core"><div>${icon('cloud')}</div></div><div class="art-dot-grid"></div>
+      <div class="art-core"><div>${icon(domains[0]?.icon ?? 'book')}</div></div><div class="art-dot-grid"></div>
     </div>
   </section>
   <section class="metrics" aria-label="Study progress">
@@ -101,26 +113,31 @@ function dashboard() {
     ${metric('review', 'Review due', due, due ? 'Skills ready for a refresher' : 'Answered skills will appear here', 'green')}
     ${metric('exam', 'Latest test score', end ? latest + '%' : '—', end ? examModes[end.mode].title : 'Take a quick check to get started', 'amber')}
   </section>
-  ${challengeGoals.length ? courseRewards() : ''}
   <section class="section-block"><div class="section-head"><div><h2>Learning path</h2><p>Work through all three ${course.domainLabel}.</p></div><a class="text-link" href="#syllabus">View syllabus ${icon('chevron')}</a></div>
   <div class="domains">${domains.map(domainCard).join('')}</div></section>
-  <section class="section-block"><div class="section-head"><div><h2>Practice and assessments</h2><p>Check your understanding and revisit weaker areas.</p></div></div><div class="test-grid">${testCards()}</div></section>`;
+  <section class="section-block"><div class="section-head"><div><h2>Practice and assessments</h2><p>Check your understanding and revisit weaker areas.</p></div></div><div class="test-grid">${testCards()}</div></section>
+  ${challengeGoals.length ? courseRewards() : ''}`;
 }
 
 function domainCard(domain) {
   const lessons = missions.filter(mission => mission.domain === domain.id);
   const done = lessons.filter(mission => progress.completed[mission.id]).length;
-  return `<article class="domain-card ${domain.id}"><div class="card-top"><div class="square">${icon(domain.icon)}</div>${domain.weight ? pill(domain.weight + ' of exam') : ''}</div>
+  return `<a class="domain-card ${domain.id}" href="#syllabus/${domain.id}" aria-label="Explore ${escape(domain.title)}"><div class="card-top"><div class="square">${icon(domain.icon)}</div>${domain.weight ? pill(domain.weight + ' of exam') : ''}</div>
     <h3>${domain.title}</h3><p>${domain.description}</p>
     <div class="card-progress"><span>${done} of ${lessons.length} missions completed</span><span>${percent(done, lessons.length)}%</span></div>${bar(percent(done, lessons.length), domain.title + ' progress')}
-    <a href="#syllabus/${domain.id}" class="text-link">Explore domain ${icon('chevron')}</a></article>`;
+    <span class="text-link">Explore domain ${icon('chevron')}</span></a>`;
 }
 
 function testCards() {
-  return Object.entries(examModes).map(([mode, config]) => `
-   <article class="domain-card test-card"><div class="square ${config.minutes ? 'purple' : 'cyan'}">${icon(config.minutes ? 'clock' : 'target')}</div>
-   <div><h3>${config.title}</h3><p>${itemCount(mode)} questions · ${config.minutes ? config.minutes + ' minutes' : 'Untimed'}</p>
-   ${link(progress.test?.mode === mode ? 'Resume assessment' : 'Open assessment', mode)}</div></article>`).join('');
+  return Object.entries(examModes).map(([mode, config]) => {
+    const action = progress.test?.mode === mode ? 'Resume assessment' : 'Open assessment';
+    return `
+      <a class="domain-card test-card" href="#${mode}" aria-label="${action} · ${escape(config.title)}">
+        <div class="square ${config.minutes ? 'purple' : 'cyan'}">${icon(config.minutes ? 'clock' : 'target')}</div>
+        <div><h3>${config.title}</h3><p>${itemCount(mode)} questions · ${config.minutes ? config.minutes + ' minutes' : 'Untimed'}</p>
+        <span class="button secondary">${action}</span></div>
+      </a>`;
+  }).join('');
 }
 
 function heading(title, description, symbol) {

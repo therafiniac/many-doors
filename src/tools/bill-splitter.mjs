@@ -1,3 +1,6 @@
+import { $, numberValue } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function billShares(amount, tipPercent, people, oneTips = false) {
   const amountMinor = Math.round(amount * 100);
   const tipMinor = Math.round(amountMinor * Math.round(tipPercent * 100) / 10_000);

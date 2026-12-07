@@ -1,3 +1,6 @@
+import { $, numberValue, formatMoney, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const tripForm = $('#trip-form');
 const tripNumber = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 function showTrip() {

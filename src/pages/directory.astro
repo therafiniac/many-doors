@@ -1,0 +1,35 @@
+---
+import PlatformLayout from '../layouts/PlatformLayout.astro';
+import { getExperiences } from '../app/astro-catalog';
+import { experienceHref, groupExperiences } from '../catalog-routing.mjs';
+
+const entries = await getExperiences();
+const families = groupExperiences(entries);
+const description = 'Find every Many Doors course, playground, game, and everyday tool by name or category.';
+---
+<PlatformLayout title="Tool index" description={description} mainClass="directory-page">
+  <div class="directory-head">
+    <div><h1>Tool index</h1><p>Find every course, playground, and tool by name or category.</p></div>
+    <form id="directory-form">
+      <label class="search"><span class="visually-hidden">Search tools and courses</span>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="search" id="directory-search" placeholder="Search the index">
+      </label>
+    </form>
+  </div>
+  <p id="directory-count" class="directory-count" role="status">{entries.length} experiences</p>
+  <nav class="directory-grid" aria-label="All experiences by category">
+    {families.map(({ id, label, entries }) => (
+      <section class="directory-group" id={'category-' + id} data-directory-group data-directory-family={id}>
+        <h2>{label} <small>{entries.length}</small></h2>
+        <ul>{entries.map(entry => (
+          <li data-directory-id={entry.id} data-directory-search={[entry.title, entry.category, label, entry.description].join(' ')}>
+            <a href={experienceHref(entry)}>{entry.title}</a>
+          </li>
+        ))}</ul>
+      </section>
+    ))}
+  </nav>
+  <p class="prose-panel" id="directory-empty" hidden>No matching tools. Try a different word or category.</p>
+</PlatformLayout>
+<script src="../app/directory-ui.mjs"></script>

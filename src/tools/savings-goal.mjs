@@ -1,3 +1,6 @@
+import { $, numberValue, formatMoney, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function updateSavings() {
   const values = ['target', 'current', 'monthly', 'months'].map(id => numberValue($('#savings-' + id)));
   const currency = $('#savings-currency').value;

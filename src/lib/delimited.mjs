@@ -1,4 +1,4 @@
-function detectDelimiter(source) {
+export function detectDelimiter(source) {
   const counts = { ',': 0, '\t': 0, ';': 0 };
   let quoted = false;
   for (const character of source) {
@@ -8,7 +8,7 @@ function detectDelimiter(source) {
   }
   return Object.keys(counts).reduce((best, character) => counts[character] > counts[best] ? character : best, ',');
 }
-function parseDelimited(source, delimiter) {
+export function parseDelimited(source, delimiter) {
   const text = source.replace(/^\uFEFF/, '');
   const rows = [];
   let row = [];
@@ -53,7 +53,7 @@ function parseDelimited(source, delimiter) {
   return rows;
 }
 
-function serializeCsv(rows, safe = false) {
+export function serializeCsv(rows, safe = false) {
   return rows.map(row => row.map(value => {
     const raw = value == null ? '' : String(value);
     const text = safe && typeof value === 'string' && /^[\s\uFEFF]*[=+@-]/u.test(raw) ? "'" + raw : raw;

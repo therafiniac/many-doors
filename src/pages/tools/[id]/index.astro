@@ -1,0 +1,21 @@
+---
+import { getExperiences } from '../../../app/astro-catalog';
+import PageData from '../../../components/PageData.astro';
+import PlaygroundLayout from '../../../layouts/PlaygroundLayout.astro';
+import { gameCatalog, toolContent } from '../../../lib/site-data.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getExperiences();
+  return entries.filter(entry => entry.kind === 'tool').map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+<PlaygroundLayout entry={entry}>
+  <Fragment set:html={toolContent.get(entry.id)} />
+  <PageData id="game-data" value={gameCatalog} />
+</PlaygroundLayout>
+<script src="../../../app/tool-page.mjs"></script>

@@ -4,12 +4,12 @@ Many Doors is an open collection of interactive experiences. The platform has a 
 
 ## Structure
 
-- `src/catalog.mjs` lists published experiences and site-wide links.
-- `src/courses/` contains reusable course data. Courses define categories, ordered missions, explanations, questions, optional simulations, and practice assessment settings.
-- `src/app/` contains the shared course shell, interaction logic, assessment engine, and browser progress.
-- `src/tools/` contains standalone interactive activities.
-- `src/assets/` contains the logo, favicon, and catalog artwork.
-- `build.mjs` validates the catalog and produces portable HTML in `dist/`. Relative links work on a GitHub Pages project path and in a locally opened build.
+- `src/catalog.mjs` lists published experiences and site-wide links. `src/content.config.ts` defines the Astro collection, and `src/lib/site-data.mjs` validates references and prepares page data.
+- `src/pages/` defines the platform routes. The shared course and playground routes generate a page for each published catalog entry at build time. Astro preserves the existing `.html` and nested `index.html` paths.
+- `src/layouts/` and `src/components/` share page structure, styling, catalog cards, and the tool menu.
+- `src/courses/` contains course data, including domains, missions, explanations, questions, optional simulations, and assessments.
+- `src/tools/` pairs each playground's HTML fragment with an ES module. A playground loads its own module when opened. Reusable browser code lives in `src/app/` and `src/lib/`.
+- `public/assets/` contains the brand artwork. Astro copies it into `dist/` and emits the CSS and JavaScript bundles there when you run `pnpm build`.
 
 ## Learning experience
 
@@ -22,9 +22,3 @@ Courses and standalone activities share the Many Doors catalog. A color contrast
 ## Challenges and XP
 
 Playgrounds report their current activity state to a shared challenge panel. Challenge definitions specify their instruction, hint, reward, and pass condition. The course player awards XP for completed mission milestones. Each win has a browser storage key scoped to its experience and challenge, so checking it again does not increment XP. The catalog derives levels and badges from those wins.
-
-## Astro pilot
-
-`src/content.config.ts` validates experience metadata from the shared catalog. The Astro pages in `src/pages/` use shared layouts and components for the catalog, Unit Converter, and AZ-900 Mission Lab. Both builds use the same links, categories, identifiers, question data, and browser storage keys.
-
-The pilot build prepares fallback pages in `.astro-pilot-static/` and the three existing browser entry scripts in `src/pilot-generated/`. Astro bundles those scripts and renders its three routes alongside the fallback pages in `dist-astro/`. The separate portable build writes `dist/`. This allows one tool or course to migrate at a time.

@@ -1,3 +1,7 @@
+import { $, $$, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+import { zoneCities, zoneDateOptions, zoneDisplayFormatters, wallStamp, zoneCandidates } from '../lib/time-zone.mjs';
+
 function cityTime(epoch, zone) {
   if (!zoneDisplayFormatters.has(zone)) zoneDisplayFormatters.set(zone, new Intl.DateTimeFormat(undefined,
     { ...zoneDateOptions, month: 'short', weekday: 'short', timeZone: zone, timeZoneName: 'short' }));

@@ -1,0 +1,20 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import '../styles.css';
+import '../platform.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  heading?: string;
+  mainClass?: string;
+}
+const { title, description, heading, mainClass } = Astro.props;
+---
+<SiteLayout title={title + ' | Many Doors'} description={description} prefix="./">
+  <main id="content" class:list={['wrap', 'simple-page', mainClass]}>
+    {heading && <h1>{heading}</h1>}
+    {heading && description && <p>{description}</p>}
+    <slot />
+  </main>
+</SiteLayout>

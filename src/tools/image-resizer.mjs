@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const imageSettings = $('#image-settings');
 const imageWidth = $('#image-width');
 const imageHeight = $('#image-height');
@@ -10,6 +13,7 @@ let imageRequest = 0;
 let resizeVersion = 0;
 let resizeTimer;
 let downloadUrl;
+let originalUrl;
 
 function clearImagePreview() {
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
@@ -21,8 +25,23 @@ function clearImagePreview() {
   $('#image-details').replaceChildren();
   reportChallenge(null);
 }
-function setImageSource(content, width, height, name) {
-  imageSource = { content, width, height, name };
+function clearImageSource() {
+  imageSource = undefined;
+  imageSettings.disabled = true;
+  resizeVersion++;
+  clearTimeout(resizeTimer);
+  clearImagePreview();
+  if (originalUrl) URL.revokeObjectURL(originalUrl);
+  originalUrl = undefined;
+  $('#image-original').removeAttribute('src');
+  $('#image-original-preview').hidden = true;
+}
+
+function setImageSource(content, width, height, name, size, sourceUrl) {
+  imageSource = { content, width, height, name, size };
+  originalUrl = sourceUrl;
+  $('#image-original').src = originalUrl;
+  $('#image-original-preview').hidden = false;
   imageSettings.disabled = false;
   const factor = Math.min(1, maxImageDimension / Math.max(width, height));
   imageWidth.value = String(Math.max(1, Math.round(width * factor)));
@@ -54,6 +73,13 @@ function scheduleImageResize(changed = '') {
   $('#image-status').textContent = 'Preparing preview…';
   resizeTimer = setTimeout(() => resizeImage(version, width, height, type, quality), 120);
 }
+const formatSize = bytes => (bytes / 1024).toFixed(1) + ' KiB';
+function sizeChange(source, output) {
+  const percent = (100 * Math.abs(output - source) / source).toFixed(1);
+  if (percent === '0.0') return 'About the same';
+  return percent + '% ' + (output < source ? 'smaller' : 'larger');
+}
+
 function resizeImage(version, width, height, type, quality) {
   const source = imageSource;
   if (version !== resizeVersion || !source) return;
@@ -82,7 +108,9 @@ function resizeImage(version, width, height, type, quality) {
       imageDownload.download = source.name + '-' + width + 'x' + height + '.' + acceptedImages[type];
       imageDownload.hidden = false;
       putRows($('#image-details'), [['Original', source.width + ' × ' + source.height + ' px'],
-        ['Output', width + ' × ' + height + ' px'], ['Download size', (blob.size / 1024).toFixed(1) + ' KiB']]);
+        ['Output', width + ' × ' + height + ' px'],
+        ['Original file size', formatSize(source.size)], ['Output file size', formatSize(blob.size)],
+        ['File size change', sizeChange(source.size, blob.size)]]);
       $('#image-status').textContent = 'Ready to download.';
       reportChallenge({ width, height, type, locked: imageLock.checked });
     }, type, quality / 100);
@@ -92,11 +120,7 @@ function resizeImage(version, width, height, type, quality) {
 }
 function loadImageFile(file) {
   const token = ++imageRequest;
-  imageSource = undefined;
-  imageSettings.disabled = true;
-  resizeVersion++;
-  clearTimeout(resizeTimer);
-  clearImagePreview();
+  clearImageSource();
   if (!acceptedImages[file.type] || file.size > 20_000_000) {
     $('#image-status').textContent = 'Choose a PNG, JPEG, or WebP image up to 20 MB.';
     return;
@@ -105,15 +129,18 @@ function loadImageFile(file) {
   const sourceUrl = URL.createObjectURL(file);
   const display = new Image();
   display.onload = () => {
-    URL.revokeObjectURL(sourceUrl);
-    if (token !== imageRequest) return;
+    if (token !== imageRequest) {
+      URL.revokeObjectURL(sourceUrl);
+      return;
+    }
     const width = display.naturalWidth;
     const height = display.naturalHeight;
     if (!width || !height || width * height > 36_000_000) {
+      URL.revokeObjectURL(sourceUrl);
       $('#image-status').textContent = 'Choose an image with at most 36 million pixels.';
       return;
     }
-    setImageSource(display, width, height, file.name.replace(/\.[^.]*$/, '').slice(0, 75) || 'resized');
+    setImageSource(display, width, height, file.name.replace(/\.[^.]*$/, '').slice(0, 75) || 'resized', file.size, sourceUrl);
   };
   display.onerror = () => {
     URL.revokeObjectURL(sourceUrl);
@@ -126,7 +153,10 @@ $('#image-file').addEventListener('change', event => {
   if (file) loadImageFile(file);
 });
 $('#image-sample').addEventListener('click', () => {
-  imageRequest++;
+  const token = ++imageRequest;
+  clearImageSource();
+  $('#image-file').value = '';
+  $('#image-status').textContent = 'Preparing sample…';
   const sample = document.createElement('canvas');
   sample.width = 640;
   sample.height = 400;
@@ -143,10 +173,24 @@ $('#image-sample').addEventListener('click', () => {
   context.beginPath();
   context.arc(354, 204, 7, 0, 2 * Math.PI);
   context.fill();
-  setImageSource(sample, 640, 400, 'many-doors-sample');
+  sample.toBlob(blob => {
+    if (token !== imageRequest) return;
+    if (!blob) {
+      $('#image-status').textContent = 'The sample could not be opened.';
+      return;
+    }
+    setImageSource(sample, 640, 400, 'many-doors-sample', blob.size, URL.createObjectURL(blob));
+  }, 'image/png');
+});
+$('#image-compress').addEventListener('click', () => {
+  $('#image-format').value = 'image/webp';
+  $('#image-quality').value = '75';
+  scheduleImageResize();
 });
 $('#image-form').addEventListener('input', event => scheduleImageResize(event.target.id));
 $('#image-form').addEventListener('submit', event => event.preventDefault());
 window.addEventListener('pagehide', event => {
-  if (!event.persisted && downloadUrl) URL.revokeObjectURL(downloadUrl);
+  if (event.persisted) return;
+  if (originalUrl) URL.revokeObjectURL(originalUrl);
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
 });

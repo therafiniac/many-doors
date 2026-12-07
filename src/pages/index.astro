@@ -1,39 +1,75 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import PageData from '../components/PageData.astro';
+import { gameCatalog } from '../lib/site-data.mjs';
 import CatalogCard from '../components/CatalogCard.astro';
 import { getExperiences } from '../app/astro-catalog';
 import { brand } from '../catalog.mjs';
+import { groupExperiences } from '../catalog-routing.mjs';
 import '../styles.css';
 import '../platform.css';
 
 const entries = await getExperiences();
+const tools = entries.filter(entry => entry.kind === 'tool');
+const toolsFirst = [...tools, ...entries.filter(entry => entry.kind === 'course')];
+const topics = groupExperiences(tools);
 const categories = [...new Set(entries.map(entry => entry.category))].sort();
-const description = 'Many Doors is an open collection of interactive courses and playgrounds. Pick a subject and learn by trying it.';
+const description = 'Practice a subject with an interactive course or use an everyday tool right in your browser.';
 ---
-<SiteLayout title="Many Doors — Learn by doing" description={description} prefix="./">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="40" height="40" alt="">Many Doors</a>
-      <nav aria-label="Main navigation">
-        <a class="tool-menu-trigger" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
-        <a href="./collections.html">Collections</a>
-        <a href="#progress">My progress</a>
-        <a href="#contribute">Contribute</a>
-      </nav>
-      <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
-    </div>
-  </header>
+<SiteLayout title="Many Doors — Interactive courses and everyday tools" description={description} prefix="./">
   <main id="content">
-    <section class="hero wrap">
+    <section class="hero wrap" aria-labelledby="home-title">
       <div class="hero-copy">
-        <h1>Open a door.<br><em>Learn by doing.</em></h1>
-        <p>Explore free, interactive experiences across different subjects. Pick something you’re curious about and try it for yourself.</p>
+        <h1 id="home-title">Practice a skill.<br><em>Get things done.</em></h1>
+        <p>Find a tool for an everyday task, or practice a new skill in an interactive course.</p>
         <div class="hero-links">
-          <a class="button button-bright" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Browse all tools</a>
-          <a class="button button-subtle" href="./collections.html">Browse collections</a>
+          <a class="button button-bright" href="#explore" id="browse-tools">Browse tools</a>
+          <a class="button button-subtle" href="#explore" id="browse-courses">Browse courses</a>
         </div>
       </div>
       <div class="hero-visual"><img src="./assets/doorways.webp" alt="" width="960" height="640" fetchpriority="high"></div>
+    </section>
+    <section class="collection wrap" id="explore" aria-labelledby="collection-title">
+      <div class="section-intro"><h2 id="collection-title">Find a tool or course</h2></div>
+      <div class="catalog-search" id="catalog-search">
+        <div class="search">
+          <label for="search" class="visually-hidden">Search tools and courses</label>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" id="search" placeholder="Try “split a bill” or “AZ-900”" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="catalog-suggestions">
+          <button type="button" id="catalog-search-clear" class="catalog-search-clear" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div class="catalog-suggestions" id="catalog-suggestions" role="listbox" aria-label="Suggested tools and courses" hidden></div>
+        <p class="visually-hidden" id="catalog-search-feedback" role="status"></p>
+      </div>
+      <div class="catalog-controls">
+        <div class="catalog-views" role="group" aria-label="Catalog view">
+          <button type="button" aria-pressed="true" data-filter="tool">Tools</button>
+          <button type="button" aria-pressed="false" data-filter="course">Courses</button>
+          {topics.map(topic => (
+            <button type="button" aria-pressed="false" data-filter={'topic-' + topic.id}
+              data-topic-categories={JSON.stringify([...new Set(topic.entries.map(entry => entry.category))])}>
+              {topic.id === 'learning' ? 'Learning' : topic.label}
+            </button>
+          ))}
+          <button class="catalog-saved" type="button" aria-pressed="false" data-filter="saved"><span aria-hidden="true">☆</span> Saved</button>
+        </div>
+        <div class="catalog-pickers">
+          <label><span class="visually-hidden">Filter by category</span>
+            <select id="catalog-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
+          </label>
+          <label>Sort
+            <select id="catalog-sort">
+              <option value="default">Default order</option>
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="category">Category</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="visually-hidden" id="results-count" role="status"></p>
+      <div class="cards" id="cards">{toolsFirst.map(entry => <CatalogCard entry={entry} />)}</div>
+      <div class="empty" id="empty" hidden><h3 id="empty-title">No tools found</h3><p id="empty-message">Try another search or clear the filters.</p><button class="button button-subtle" type="button" id="clear">Clear filters</button></div>
     </section>
     <section id="progress" class="wrap" aria-labelledby="progress-title">
       <div class="game-board">
@@ -53,26 +89,7 @@ const description = 'Many Doors is an open collection of interactive courses and
     </section>
     <section class="wrap daily-panel" id="daily-challenge" hidden aria-labelledby="daily-heading">
       <div><h2 id="daily-heading">Daily challenge</h2><p id="daily-title"></p></div>
-      <a class="button button-bright" id="daily-link">Try today’s challenge</a>
-    </section>
-    <section class="collection wrap" id="explore" aria-labelledby="collection-title">
-      <div class="section-intro">
-        <div><h2 id="collection-title">Explore the collection</h2><p>Go deep with a course or try a quick playground.</p></div>
-        <label class="search"><span class="visually-hidden">Search the collection</span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="search" placeholder="Find an experience"></label>
-      </div>
-      <div class="catalog-controls"><div class="filters" role="group" aria-label="Filter experiences">
-        <button type="button" aria-pressed="true" data-filter="all">All experiences</button>
-        <button type="button" aria-pressed="false" data-filter="course">Courses</button>
-        <button type="button" aria-pressed="false" data-filter="tool">Playgrounds</button>
-        <button type="button" aria-pressed="false" data-filter="everyday">Everyday tools</button>
-        <button type="button" aria-pressed="false" data-filter="saved">Saved</button>
-      </div>
-      <label class="category-picker"><span class="visually-hidden">Filter by category</span>
-        <select id="catalog-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
-      </label></div>
-      <p class="visually-hidden" id="results-count" role="status"></p>
-      <div class="cards" id="cards">{entries.map(entry => <CatalogCard entry={entry} />)}</div>
-      <div class="empty" id="empty" hidden><h3>No experiences match</h3><p>Try another search or clear the filters.</p><button class="button button-subtle" type="button" id="clear">Clear filters</button></div>
+      <a class="button button-subtle" id="daily-link">Try today’s challenge</a>
     </section>
     <section class="wrap" id="contribute" aria-labelledby="contribute-title">
       <div class="contribute">
@@ -95,5 +112,10 @@ const description = 'Many Doors is an open collection of interactive courses and
     <a href="./request.html">Request a tool</a>
     <a href={brand.support} target="_blank" rel="noopener">Support on Ko-fi</a>
   </div></footer>
+  <PageData id="game-data" value={gameCatalog} />
 </SiteLayout>
-<script src="../pilot-generated/catalog.mjs"></script>
+<script>
+  import '../app/catalog-ui.mjs';
+  import '../app/game-dashboard.mjs';
+  import '../app/daily.mjs';
+</script>

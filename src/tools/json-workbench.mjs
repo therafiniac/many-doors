@@ -1,3 +1,6 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const jsonInput = $('#json-input');
 const jsonStatus = $('#json-status');
 const jsonEncoder = new TextEncoder();

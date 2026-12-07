@@ -1,3 +1,5 @@
+import { experienceScore, gameStorage, gameSummary, readWins } from './game-progress.mjs';
+
 function updateGameDashboard() {
   const wins = readWins();
   const { xp, earned, explored, mastered, level } = gameSummary(wins);
@@ -35,5 +37,5 @@ document.querySelector('#surprise').addEventListener('click', () => {
   });
   const choices = pending.length ? pending : entries;
   const choice = choices[Math.floor(Math.random() * choices.length)];
-  if (choice) location.href = choice.querySelector('.card-action').href;
+  if (choice) location.href = choice.querySelector('.catalog-card-link').href;
 });

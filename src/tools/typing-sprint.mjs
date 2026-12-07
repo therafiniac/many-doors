@@ -1,3 +1,6 @@
+import { $, loadToolData, storeToolData } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const passages = {
   morning: 'The morning air felt cool as we turned onto the quiet street. A small dog watched from a sunny step. By the time we reached the park, the city had begun to wake.',
   kitchen: 'Set a bowl on the counter and measure the flour. Stir slowly, stop to scrape the sides, and fold in the fruit. Leave enough room for the batter to rise in the oven.',

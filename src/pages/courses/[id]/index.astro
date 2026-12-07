@@ -1,0 +1,24 @@
+---
+import { getExperiences } from '../../../app/astro-catalog';
+import PageData from '../../../components/PageData.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { courseDefinitions, gameCatalog } from '../../../lib/site-data.mjs';
+import '../../../app/course.css';
+
+export async function getStaticPaths() {
+  const entries = await getExperiences();
+  return entries.filter(entry => entry.kind === 'course').map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+<SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../" theme="#0d1425" experience={entry.id}>
+  <div id="shell"></div>
+  <noscript>Enable JavaScript to use the course.</noscript>
+  <PageData id="course-data" value={courseDefinitions.get(entry.id)} />
+  <PageData id="game-data" value={gameCatalog} />
+</SiteLayout>
+<script src="../../../app/app.mjs"></script>

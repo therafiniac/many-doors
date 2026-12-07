@@ -1,3 +1,9 @@
+import { $ } from './playground-ui.mjs';
+import { challenges } from './challenges.mjs';
+import { experienceId } from './page-data.mjs';
+import { experienceScore, gameSummary, goalKey, readWins, recordGoal } from './game-progress.mjs';
+
+const challengeGoals = challenges[experienceId] ?? [];
 const goalSection = $('#challenge-panel');
 const goalSelect = $('#challenge-select');
 const goalStatus = $('#challenge-status');
@@ -8,7 +14,7 @@ const firstUnfinished = wins => challengeGoals.find(goal => !wins[goalKey(experi
 const linkedGoal = new URLSearchParams(location.hash.slice(1)).get('challenge');
 let challengeId = challengeGoals.find(goal => goal.id === linkedGoal)?.id ?? firstUnfinished(readWins())?.id ?? challengeGoals[0]?.id;
 
-function reportChallenge(state) {
+export function reportChallenge(state) {
   challengeState = state;
 }
 
@@ -38,6 +44,7 @@ if (challengeGoals.length) {
     goalSelect.append(option);
   }
   refreshChallenge();
+  if (linkedGoal === challengeId) goalSection.scrollIntoView();
   goalSelect.addEventListener('change', () => {
     challengeId = goalSelect.value;
     goalStatus.textContent = '';

@@ -1,3 +1,6 @@
+import { $, $$, numberValue, loadToolData, storeToolData, formatMoney, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const budgetKey = 'many-doors:budget:v1';
 const budgetExample = { income: '40000', savings: '5000', currency: 'INR', expenses: [['Housing', '15000'], ['Food', '8000'], ['Transit', '2500']] };
 const budgetRows = $('#budget-rows');
