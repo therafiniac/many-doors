@@ -1,3 +1,6 @@
+import { $, $$, numberValue } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const sampleIngredients = [['Flour', '1 1/2', 'cups'], ['Milk', '1', 'cup'], ['Sugar', '3/4', 'tbsp']];
 const ingredientList = $('#ingredients');
 const ingredientTemplate = $('#ingredient-template');

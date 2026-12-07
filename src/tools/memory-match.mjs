@@ -1,3 +1,6 @@
+import { $, $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const symbols = [
   ['circle', '●'], ['square', '■'], ['triangle', '▲'], ['diamond', '◆'],
   ['star', '★'], ['flower', '✿'], ['clover', '♣'], ['spark', '✦'],

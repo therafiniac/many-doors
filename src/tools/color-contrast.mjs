@@ -1,3 +1,6 @@
+import { $$ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function relativeLuminance(hex) {
   const components = hex.slice(1).match(/.{2}/g).map(pair => parseInt(pair, 16) / 255);
   const [red, green, blue] = components.map(channel =>

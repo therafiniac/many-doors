@@ -1,3 +1,6 @@
+import { $ } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const gitMaximum = 12;
 let repository;
 const gitUndo = [];

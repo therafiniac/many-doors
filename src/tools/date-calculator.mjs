@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const dateForm = $('#dates-form');
 const dayMs = 86_400_000;
 const dateISO = day => new Date(day * dayMs).toISOString().slice(0, 10);

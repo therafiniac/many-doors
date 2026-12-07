@@ -1,3 +1,6 @@
+import { $, numberValue, loadToolData, storeToolData } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const focusKey = 'many-doors:focus:v1';
 const minuteMs = 60_000;
 const defaultFocus = { phase: 'focus', focus: 25, break: 5, focused: 0, breaks: 0, remaining: 25 * minuteMs, deadline: null, started: false };

@@ -1,3 +1,6 @@
+import { $, loadToolData, storeToolData } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const listKey = 'many-doors:checklist:v1';
 const listDefault = { title: 'My checklist', tasks: [] };
 const savedList = loadToolData(listKey, listDefault);

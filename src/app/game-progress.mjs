@@ -1,11 +1,14 @@
-const gameStorage = 'many-doors:challenges:v1';
+import { readPageData } from './page-data.mjs';
+
+export const gameCatalog = readPageData('game-data');
+export const gameStorage = 'many-doors:challenges:v1';
 let sessionWins = {};
 
-function goalKey(experience, goal) {
+export function goalKey(experience, goal) {
   return experience + '/' + goal;
 }
 
-function readWins() {
+export function readWins() {
   const wins = { ...sessionWins };
   try {
     for (const [experience, goals] of Object.entries(gameCatalog)) {
@@ -20,7 +23,7 @@ function readWins() {
   return wins;
 }
 
-function recordGoal(experience, goal) {
+export function recordGoal(experience, goal) {
   const key = goalKey(experience, goal);
   const storageKey = gameStorage + ':' + key;
   if (sessionWins[key]) return false;
@@ -34,13 +37,13 @@ function recordGoal(experience, goal) {
   return true;
 }
 
-function experienceScore(experience, wins = readWins()) {
+export function experienceScore(experience, wins = readWins()) {
   const goals = gameCatalog[experience] ?? [];
   const earned = goals.filter(goal => wins[goalKey(experience, goal.id)] === true);
   return { earned: earned.length, total: goals.length, xp: earned.reduce((sum, goal) => sum + goal.xp, 0) };
 }
 
-function gameSummary(wins = readWins()) {
+export function gameSummary(wins = readWins()) {
   const scores = Object.keys(gameCatalog).map(experience => experienceScore(experience, wins));
   const xp = scores.reduce((sum, score) => sum + score.xp, 0);
   const earned = scores.reduce((sum, score) => sum + score.earned, 0);

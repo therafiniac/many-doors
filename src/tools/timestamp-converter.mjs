@@ -1,3 +1,6 @@
+import { $, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function updateTimestamp() {
   const mode = $('#timestamp-mode').value;
   const fromNumber = mode === 'from';

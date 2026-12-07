@@ -1,3 +1,6 @@
+import { $, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const priceUnits = {
   weight: { basis: 'kg', units: { g: .001, kg: 1, oz: .028349523125, lb: .45359237 } },
   volume: { basis: 'L', units: { mL: .001, L: 1, 'US fl oz': .0295735295625 } },

@@ -1,3 +1,6 @@
+import { $, $$, numberValue, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 const gradeRows = $('#grade-rows');
 const gradeExample = [['Project', '80', '30'], ['Midterm', '90', '20']];
 const gradeFields = ['name', 'score', 'weight'];

@@ -1,4 +1,6 @@
-const javascriptDemos = {
+import { escape } from '../lib/html.mjs';
+
+export const javascriptDemos = {
   'js-values': {
     title: 'Numbers or strings?',
     description: 'Change the quantity, then switch the type. JavaScript uses the same + symbol for two different operations.',
@@ -33,7 +35,7 @@ const javascriptDemos = {
   },
 };
 
-function javascriptSimulation(type, current) {
+export function javascriptSimulation(type, current) {
   const demo = javascriptDemos[type];
   const choice = current.demoChoice ?? Object.keys(demo.choices ?? {})[0];
   const value = current.demoValue ?? demo.input.value;
@@ -46,7 +48,7 @@ function javascriptSimulation(type, current) {
     <output data-demo-output>${escape(result.output)}</output></section>`;
 }
 
-function refreshJavascriptDemo(type, current, input, root) {
+export function refreshJavascriptDemo(type, current, input, root) {
   const demo = javascriptDemos[type];
   const value = input.valueAsNumber;
   if (!Number.isFinite(value)) return;

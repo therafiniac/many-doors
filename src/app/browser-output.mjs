@@ -1,4 +1,4 @@
-async function copyBrowserText(value, fallback) {
+export async function copyBrowserText(value, fallback) {
   try {
     await navigator.clipboard.writeText(value);
     return true;
@@ -10,7 +10,7 @@ async function copyBrowserText(value, fallback) {
     return false;
   }
 }
-function downloadBrowserFile(name, contents, type = 'text/plain;charset=utf-8') {
+export function downloadBrowserFile(name, contents, type = 'text/plain;charset=utf-8') {
   const url = URL.createObjectURL(new Blob([contents], { type }));
   const link = document.createElement('a');
   link.href = url;

@@ -1,3 +1,5 @@
+import { gameCatalog } from './game-progress.mjs';
+
 const dailyCards = [...document.querySelectorAll('[data-kind="tool"]')].filter(card => gameCatalog[card.dataset.id]?.length);
 const dailyDay = Math.floor(Date.now() / 86_400_000);
 if (dailyCards.length) {

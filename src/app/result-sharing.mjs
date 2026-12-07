@@ -1,3 +1,6 @@
+import { copyBrowserText, downloadBrowserFile } from './browser-output.mjs';
+import { experienceId } from './page-data.mjs';
+
 for (const panel of document.querySelectorAll('[data-share-result]')) {
   const actions = document.createElement('div');
   actions.className = 'result-share';

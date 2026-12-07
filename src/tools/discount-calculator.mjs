@@ -1,3 +1,6 @@
+import { $, numberValue, formatMoney, putRows } from '../app/playground-ui.mjs';
+import { reportChallenge } from '../app/challenge-ui.mjs';
+
 function discountBill(price, rate, tax) {
   const minor = Math.round(price * 100);
   const percent = (amount, percentage) => Math.round(amount * Math.round(percentage * 100) / 10000);

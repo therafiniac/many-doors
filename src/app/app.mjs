@@ -1,8 +1,16 @@
-const { guide, questions } = course;
+import { escape } from '../lib/html.mjs';
+import { course } from './active-course.mjs';
+import { experienceId } from './page-data.mjs';
+import { challenges } from './challenges.mjs';
+import { gameSummary, goalKey, readWins, recordGoal } from './game-progress.mjs';
+import { javascriptDemos, javascriptSimulation, refreshJavascriptDemo } from './javascript-simulations.mjs';
 import {
   byMission, byQuestion, dueQuestions, examModes, loadProgress, optionsFor,
   record, saveProgress, startTest, submitTest,
 } from './study.mjs';
+
+const { guide, questions, domains, missions } = course;
+const challengeGoals = challenges[experienceId] ?? [];
 
 const paths = {
   overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -23,7 +31,6 @@ const paths = {
 };
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
 const ui = document.querySelector('#shell');
-const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const progress = loadProgress();
 let persistenceAvailable = true;
 let view = {};

@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import PageData from '../components/PageData.astro';
+import { gameCatalog } from '../lib/site-data.mjs';
 import CatalogCard from '../components/CatalogCard.astro';
 import { getExperiences } from '../app/astro-catalog';
 import { brand } from '../catalog.mjs';
@@ -95,5 +97,10 @@ const description = 'Many Doors is an open collection of interactive courses and
     <a href="./request.html">Request a tool</a>
     <a href={brand.support} target="_blank" rel="noopener">Support on Ko-fi</a>
   </div></footer>
+  <PageData id="game-data" value={gameCatalog} />
 </SiteLayout>
-<script src="../pilot-generated/catalog.mjs"></script>
+<script>
+  import '../app/catalog-ui.mjs';
+  import '../app/game-dashboard.mjs';
+  import '../app/daily.mjs';
+</script>

@@ -1,3 +1,7 @@
+import { copyBrowserText, downloadBrowserFile } from './browser-output.mjs';
+import { readPageData } from './page-data.mjs';
+
+const requestRepository = readPageData('request-data');
 const requestPreview = document.querySelector('#request-preview');
 const requestStatus = document.querySelector('#request-status');
 let proposalTitle = '';

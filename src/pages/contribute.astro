@@ -1,0 +1,20 @@
+---
+import PlatformLayout from '../layouts/PlatformLayout.astro';
+import { repository } from '../lib/repository.mjs';
+---
+<PlatformLayout title="Contribute">
+  <a class="back" href="./index.html#explore">Back to the collection</a>
+  <h1>Contribute to Many Doors</h1>
+  <p>Build a new course, add a standalone activity, or improve an experience you’ve tried.</p>
+  <div class="prose-panel">
+    <h2>Start with one interaction</h2>
+    <p>Pick a concept that someone can test in the browser. Give the learner a clear task, a way to change something, and feedback that explains what happened.</p>
+    <h2>Choose the right structure</h2>
+    <p>Use the course template if the learner should work through a sequence. Use a standalone activity if they can start experimenting immediately.</p>
+    <h2>Make your contribution</h2>
+    <p>Send small fixes as a pull request. For a new experience, open an issue with the learning goal, what the learner will change, and the feedback they will see.</p>
+    <p>From your checkout, read <code>CONTRIBUTING.md</code> and run <code>pnpm build</code>. Try your change with a keyboard and on a narrow screen. Include links and attribution for any material you used.</p>
+    <p><a href="./request.html">Prepare a tool proposal</a></p>
+    {repository && <p><a href={'https://github.com/' + repository}>View source and contribution guide on GitHub</a></p>}
+  </div>
+</PlatformLayout>

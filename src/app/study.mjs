@@ -1,3 +1,5 @@
+import { course } from './active-course.mjs';
+
 const { domains, missions, questionBank } = course;
 
 export const byQuestion = new Map(questionBank.map(question => [question.id, question]));
