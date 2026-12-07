@@ -26,7 +26,7 @@ Optional challenges and course milestones earn XP. Favorites, course progress, a
 
 Collections group related tools, and the Daily Challenge highlights an existing activity. Practical tools can copy or download results. Backups can move progress between browsers and optionally include saved tool data. Request a Tool produces a proposal that can be copied or downloaded, or opened in GitHub when the build is connected to a repository.
 
-The Converters menu includes unit, number base, storage, time, timestamp, color, text encoding, Roman numeral, and JSON/CSV tools. Calendar Event Exporter produces an ICS file; Expense Tracker can export filtered records as CSV.
+The PDF Toolbox reorders and extracts pages in your browser. The Converters menu includes unit, number base, storage, time, timestamp, color, text encoding, Roman numeral, and JSON/CSV tools. Calendar Event Exporter produces an ICS file; Expense Tracker can export filtered records as CSV.
 
 ## Run locally
 

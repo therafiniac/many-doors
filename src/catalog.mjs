@@ -191,6 +191,11 @@ export const catalog = [
     meta: 'Live playground', theme: 'contrast',
   },
   {
+    id: 'pdf-toolbox', title: 'PDF Toolbox', kind: 'tool', category: 'Productivity',
+    description: 'Reorder PDF pages, select the pages you need, and download a new PDF in your browser.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
     id: 'qr-code-maker', title: 'QR Code Maker', kind: 'tool', category: 'Everyday tools',
     description: 'Create a QR code for a link, plain text, or Wi-Fi network, then download the PNG.',
     meta: 'Live playground', theme: 'memory',
