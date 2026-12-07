@@ -43,18 +43,14 @@ const description = 'Practice a subject with an interactive course or use an eve
       </div>
       <div class="catalog-controls">
         <div class="catalog-views" role="group" aria-label="Catalog view">
-          <div class="catalog-main-views">
-            <button type="button" aria-pressed="true" data-filter="tool">Tools</button>
-            <button type="button" aria-pressed="false" data-filter="course">Courses</button>
-          </div>
-          <div class="catalog-topic-views" role="group" aria-label="Tool topics">
-            {topics.map(topic => (
-              <button type="button" aria-pressed="false" data-filter={'topic-' + topic.id}
-                data-topic-categories={JSON.stringify([...new Set(topic.entries.map(entry => entry.category))])}>
-                {topic.id === 'learning' ? 'Learning' : topic.label}
-              </button>
-            ))}
-          </div>
+          <button type="button" aria-pressed="true" data-filter="tool">Tools</button>
+          <button type="button" aria-pressed="false" data-filter="course">Courses</button>
+          {topics.map(topic => (
+            <button type="button" aria-pressed="false" data-filter={'topic-' + topic.id}
+              data-topic-categories={JSON.stringify([...new Set(topic.entries.map(entry => entry.category))])}>
+              {topic.id === 'learning' ? 'Learning' : topic.label}
+            </button>
+          ))}
           <button class="catalog-saved" type="button" aria-pressed="false" data-filter="saved"><span aria-hidden="true">☆</span> Saved</button>
         </div>
         <div class="catalog-pickers">

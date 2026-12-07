@@ -66,11 +66,8 @@ p { color: var(--muted); line-height: 1.58; }
 .catalog-suggestions a:is(:hover, [aria-selected="true"]) { background: #343b61; color: var(--ink); }
 .catalog-suggestions small { color: var(--muted); }
 
-.catalog-views { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.catalog-topic-views { display: flex; flex-wrap: wrap; gap: 4px; }
-.catalog-main-views { display: flex; gap: 2px; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-.catalog-views button { min-height: 36px; padding: 5px 13px; background: transparent; border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; }
-.catalog-topic-views button { padding-inline: 9px; border-color: var(--line); }
+.catalog-views { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.catalog-views button { min-height: 36px; padding: 5px 11px; background: transparent; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 650; }
 .catalog-views button:hover { color: var(--ink); border-color: #7f85b0; }
 .catalog-views button[aria-pressed="true"] { color: var(--ink); background: #313756; border-color: #7f85b0; }
 .catalog-saved span { color: var(--lavender); }
