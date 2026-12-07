@@ -1,0 +1,16 @@
+<div class="playground-grid">
+  <section class="prose-panel"><h2>Session settings</h2>
+    <form id="focus-form" class="field-pairs">
+      <label>Focus minutes<input id="focus-minutes" type="number" inputmode="numeric" min="1" max="120" step="1" value="25" required></label>
+      <label>Break minutes<input id="focus-break" type="number" inputmode="numeric" min="1" max="60" step="1" value="5" required></label>
+    </form>
+    <p class="lab-note">When a session finishes, start the next one when you’re ready. You can pause at any time.</p>
+  </section>
+  <section class="prose-panel focus-clock"><h2 id="focus-phase">Focus session</h2>
+    <output class="result-number focus-time" id="focus-remaining" aria-label="Time remaining" aria-live="off"></output>
+    <progress id="focus-progress" max="1" value="0" aria-label="Session progress"></progress>
+    <div class="lab-actions"><button type="button" class="button button-bright" id="focus-toggle">Start</button><button type="button" class="button button-subtle" id="focus-reset">Reset current session</button></div>
+    <dl class="result-list focus-counts"><div><dt>Focus sessions complete</dt><dd id="focus-count">0</dd></div><div><dt>Breaks complete</dt><dd id="break-count">0</dd></div></dl>
+    <p class="lab-message" id="focus-message" role="status"></p>
+  </section>
+</div>

@@ -1,0 +1,7 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Size and speed</h2>
+<form class="field-list" id="storage-form">
+<label>Amount<input type="number" id="storage-amount" inputmode="decimal" min="0" max="1000000000000" step="any" value="500" required></label>
+<div class="field-pairs"><label>From<select id="storage-from"></select></label><label>To<select id="storage-to"></select></label></div>
+<label>Transfer speed (Mbps)<input type="number" id="storage-speed" inputmode="decimal" min="0" max="100000" step="any" value="100"></label>
+</form><p class="lab-note">MB uses powers of 1,000. MiB uses powers of 1,024. Mbps is millions of bits per second.</p></section>
+<section class="prose-panel" data-share-result><h2>Converted size</h2><output class="result-number" id="storage-result"></output><dl class="result-list" id="storage-details"></dl><p class="lab-message" id="storage-status" role="status"></p></section></div>

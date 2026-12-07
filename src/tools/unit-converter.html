@@ -1,0 +1,20 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Convert a value</h2>
+    <form id="unit-form" class="field-list">
+      <label>Measure<select id="unit-family">
+        <option value="length">Length</option><option value="mass">Weight / mass</option>
+        <option value="temperature">Temperature</option><option value="volume">Kitchen volume</option>
+      </select></label>
+      <label>Amount<input id="unit-amount" type="number" inputmode="decimal" step="any" value="1" required></label>
+      <div class="field-pairs"><label>From<select id="unit-from"></select></label><label>To<select id="unit-to"></select></label></div>
+      <div class="lab-actions"><button class="button button-subtle" id="unit-swap" type="button">Swap units</button></div>
+    </form>
+  </section>
+  <section class="prose-panel" data-share-result>
+    <h2>Converted value</h2>
+    <output class="result-number" id="unit-result"></output>
+    <p id="unit-message" class="lab-message" role="status"></p>
+    <dl id="unit-comparison" class="result-list"></dl>
+  </section>
+</div>

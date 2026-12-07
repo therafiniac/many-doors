@@ -1,0 +1,13 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Packages</h2>
+<form id="price-form" class="field-list">
+<div class="field-pairs"><label>Currency<select id="price-currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+<label>Measure<select id="price-family"><option value="weight">Weight</option><option value="volume">Volume</option><option value="count">Items</option></select></label></div>
+<fieldset class="utility-fieldset"><legend>Package A</legend><div class="field-pairs unit-price-fields">
+<label>Price<input id="price-a" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="180" required></label>
+<label>Size<input id="price-size-a" type="number" inputmode="decimal" min="0.001" max="1000000" step="any" value="500" required></label>
+<label>Unit<select id="price-unit-a"></select></label></div></fieldset>
+<fieldset class="utility-fieldset"><legend>Package B</legend><div class="field-pairs unit-price-fields">
+<label>Price<input id="price-b" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="320" required></label>
+<label>Size<input id="price-size-b" type="number" inputmode="decimal" min="0.001" max="1000000" step="any" value="1" required></label>
+<label>Unit<select id="price-unit-b"></select></label></div></fieldset>
+</form></section><section class="prose-panel" data-share-result><h2>Price per unit</h2><output class="result-number" id="price-winner"></output><dl class="result-list" id="price-results"></dl><p id="price-status" class="lab-message" role="status"></p></section></div>

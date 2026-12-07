@@ -1,0 +1,31 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Layout controls</h2>
+    <form class="field-list" id="layout-controls">
+      <label>Layout mode<select id="layout-mode"><option value="flex">Flexbox</option><option value="grid">Grid</option></select></label>
+      <label data-flex-control>Practice goal
+        <select id="layout-challenge">
+          <option value="free">Free explore</option>
+          <option value="center">Center the row</option>
+          <option value="edges">Push items apart</option>
+          <option value="stack">Make a stack</option>
+        </select>
+      </label>
+      <p id="layout-goal" data-flex-control>Change a setting to see what happens.</p>
+      <div class="field-pairs">
+        <label data-flex-control>Direction<select id="direction"><option value="row">Row</option><option value="column">Column</option></select></label>
+        <label data-flex-control>Main axis<select id="justify"><option value="flex-start">Start</option><option value="center">Center</option><option value="space-between">Space between</option><option value="flex-end">End</option></select></label>
+        <label data-flex-control>Cross axis<select id="align"><option value="stretch">Stretch</option><option value="flex-start">Start</option><option value="center">Center</option><option value="flex-end">End</option></select></label>
+        <label id="grid-columns-field" hidden>Columns<select id="grid-columns"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <label>Gap <span><output id="gap-value">12</output> px</span><input id="gap" type="range" min="0" max="32" value="12"></label>
+      </div>
+      <label>Container width <span><output id="width-value">320</output> px</span><input id="layout-width" type="range" min="180" max="520" value="320"></label>
+    </form>
+  </section>
+  <section class="prose-panel">
+    <h2>Live preview</h2>
+    <div class="layout-track"><div class="layout-demo" id="layout-demo" aria-label="Three flex items"><span class="layout-block">A</span><span class="layout-block">B</span><span class="layout-block">C</span></div></div>
+    <pre class="lab-code"><code id="layout-code"></code></pre>
+    <p class="lab-message" id="layout-status" role="status"></p>
+  </section>
+</div>

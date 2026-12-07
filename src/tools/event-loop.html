@@ -1,0 +1,33 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Pick an example</h2>
+    <form class="field-list" id="event-form">
+      <label>Example
+        <select id="event-example" class="event-example">
+          <option value="basic">A script, a promise, and a timer</option>
+          <option value="nested">A microtask schedules another</option>
+          <option value="timers">A timer schedules a microtask</option>
+        </select>
+      </label>
+    </form>
+    <pre class="lab-code"><code id="event-code"></code></pre>
+    <div class="prediction">
+      <h2>Predict the log order</h2>
+      <div class="field-pairs" id="event-prediction"></div>
+      <div class="lab-actions"><button class="button button-subtle" type="button" id="event-check">Check prediction</button></div>
+      <p class="lab-message" id="prediction-status" role="status"></p>
+    </div>
+    <p>Step through one action at a time to see why each log appears when it does.</p>
+    <div class="lab-actions"><button class="button button-bright" type="button" id="event-step">Step</button><button class="button button-subtle" type="button" id="event-reset">Reset</button></div>
+  </section>
+  <section class="prose-panel">
+    <h2>What runs next?</h2>
+    <dl class="result-list event-queues">
+      <div><dt>Microtask queue</dt><dd id="event-micro"></dd></div>
+      <div><dt>Timer callbacks in this example</dt><dd id="event-timers"></dd></div>
+    </dl>
+    <p class="lab-message" id="event-status" role="status"></p>
+    <h2>Console output</h2>
+    <pre class="lab-code event-output" id="event-output">No output yet</pre>
+  </section>
+</div>

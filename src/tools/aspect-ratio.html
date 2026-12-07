@@ -1,0 +1,11 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Dimensions</h2>
+<form id="aspect-form" class="field-list">
+<div class="field-pairs">
+<label>Original width<input id="aspect-width" type="number" min="1" max="999999" step="1" inputmode="numeric" value="1920" required></label>
+<label>Original height<input id="aspect-height" type="number" min="1" max="999999" step="1" inputmode="numeric" value="1080" required></label>
+</div>
+<div class="field-pairs"><label>Set the new<select id="aspect-side"><option value="width">Width</option><option value="height">Height</option></select></label>
+<label>New size in pixels<input id="aspect-target" type="number" min="1" max="999999" step="1" inputmode="numeric" value="800" required></label></div>
+<div class="lab-actions"><button class="button button-subtle" type="button" id="aspect-rotate">Rotate original dimensions</button></div>
+</form><p class="lab-note">The calculated side is rounded to the nearest whole pixel.</p>
+</section><section class="prose-panel" data-share-result><h2>Resized dimensions</h2><output class="result-number" id="aspect-result"></output><div class="aspect-stage" aria-hidden="true"><span id="aspect-preview"></span></div><dl class="result-list" id="aspect-details"></dl><p id="aspect-status" class="lab-message" role="status"></p></section></div>

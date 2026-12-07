@@ -1,0 +1,10 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Choose a direction</h2>
+<form class="field-list" id="timestamp-form">
+<label>Convert<select id="timestamp-mode"><option value="from">Unix timestamp to date</option><option value="to">UTC date to Unix timestamp</option></select></label>
+<div class="field-pairs" id="timestamp-numeric">
+<label>Timestamp<input type="text" id="timestamp-input" inputmode="numeric" maxlength="18" value="1704067200"></label>
+<label>Input unit<select id="timestamp-unit"><option value="1000">Seconds</option><option value="1">Milliseconds</option></select></label>
+</div>
+<label id="timestamp-date-row" hidden>UTC date and time<input type="datetime-local" id="timestamp-date" step="0.001" value="2000-01-01T00:00"></label>
+</form><p class="lab-note">Unix zero is midnight UTC on 1 January 1970.</p></section>
+<section class="prose-panel" data-share-result><h2>Conversion</h2><output class="result-number converter-result" id="timestamp-result"></output><dl class="result-list" id="timestamp-details"></dl><p class="lab-message" id="timestamp-status" role="status"></p></section></div>

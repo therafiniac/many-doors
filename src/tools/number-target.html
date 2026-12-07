@@ -1,0 +1,18 @@
+<section class="prose-panel number-game">
+  <div class="field-pairs">
+    <label>Puzzle<select id="numbers-level"><option value="starter">Warm-up · target 20</option><option value="standard">Standard · target 28</option><option value="expert">Expert · target 125</option></select></label>
+    <div><h2>Target</h2><output class="result-number" id="numbers-target"></output></div>
+  </div>
+  <p>Choose two tiles, then an operation. Use every tile and keep each result a positive whole number.</p>
+  <div id="numbers-board" class="number-tiles" role="group" aria-label="Available number tiles"></div>
+  <div class="lab-actions" role="group" aria-label="Operations">
+    <button class="button button-bright" type="button" data-num-op="+" aria-label="Add">+</button>
+    <button class="button button-bright" type="button" data-num-op="−" aria-label="Subtract">−</button>
+    <button class="button button-bright" type="button" data-num-op="×" aria-label="Multiply">×</button>
+    <button class="button button-bright" type="button" data-num-op="÷" aria-label="Divide">÷</button>
+    <button class="button button-subtle" type="button" id="numbers-undo">Undo</button>
+    <button class="button button-subtle" type="button" id="numbers-reset">Reset puzzle</button>
+  </div>
+  <ol id="numbers-log" class="trial-list" aria-label="Your calculations"></ol>
+  <p id="numbers-message" class="lab-message" role="status"></p>
+</section>

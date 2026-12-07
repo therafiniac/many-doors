@@ -1,0 +1,23 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Work on a branch</h2>
+    <p>Create <code>feature</code>, commit on it, switch to <code>main</code>, and merge. Repeat with a commit on each branch to see diverging history.</p>
+    <div class="git-buttons">
+      <button class="button button-subtle" type="button" id="git-main" aria-pressed="true">Switch to main</button>
+      <button class="button button-subtle" type="button" id="git-feature" aria-pressed="false">Create feature</button>
+    </div>
+    <div class="lab-actions">
+      <button class="button button-bright" type="button" id="git-commit">Make commit</button>
+      <button class="button button-subtle" type="button" id="git-merge">Merge feature into main</button>
+      <button class="button button-subtle" type="button" id="git-undo">Undo</button>
+      <button class="button button-subtle" type="button" id="git-reset">Reset</button>
+    </div>
+    <p class="lab-message" id="git-status" role="status"></p>
+  </section>
+  <section class="prose-panel">
+    <h2>Commit history</h2>
+    <p class="git-summary" id="git-tips"></p>
+    <div class="graph-area" id="git-graph" aria-hidden="true"></div>
+    <ol class="git-history" id="git-history"></ol>
+  </section>
+</div>

@@ -1,0 +1,13 @@
+---
+import { getExperiences } from '../../../app/astro-catalog';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../app/course.css';
+
+const entry = (await getExperiences()).find(item => item.id === 'az-900');
+if (!entry) throw new Error('AZ-900 Mission Lab is missing from the catalog.');
+---
+<SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../" theme="#0d1425">
+  <div id="shell"></div>
+  <noscript>Enable JavaScript to use the course.</noscript>
+</SiteLayout>
+<script src="../../../pilot-generated/az-900.mjs"></script>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 180" role="img" aria-label="Many Doors">
+  <rect width="650" height="180" rx="34" fill="#11162e"/>
+  <g transform="translate(18 9) scale(.64)">
+    <path fill="#a99af9" d="M135 58h55a10 10 0 0 1 10 10v124h-18V76h-36z"/>
+    <path fill="#edf89b" d="M61 74 128 52a8 8 0 0 1 10 8v142a7 7 0 0 1-9 7l-68-20a7 7 0 0 1-5-7V81a7 7 0 0 1 5-7z"/>
+    <circle cx="109" cy="126" r="5" fill="#11162e"/>
+  </g>
+  <text x="172" y="117" fill="#f7f6ff" font-family="system-ui, sans-serif" font-size="77" font-weight="750" letter-spacing="-4">Many Doors</text>
+</svg>

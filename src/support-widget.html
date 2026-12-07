@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Many Doors on Ko-fi</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { background: transparent; }
+    body { margin: 0; padding: 4px; }
+    .widget > * { vertical-align: middle; }
+    .widget .btn-container a.kofi-button,
+    .widget .btn-container a.kofi-button .kofitext,
+    .fallback {
+      color: #11162e !important;
+      font-family: system-ui, sans-serif !important;
+      font-weight: 750 !important;
+    }
+    .widget .btn-container a.kofi-button, .fallback {
+      box-shadow: none !important;
+      border-radius: 9px !important;
+    }
+    .widget .btn-container a.kofi-button:hover, .fallback:hover {
+      opacity: 1;
+      background: #f7ffd2 !important;
+    }
+    a:focus-visible { outline: 2px solid #c8baff; outline-offset: 2px; }
+    .fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 39px;
+      padding-inline: 13px;
+      background: #edf89b;
+      text-decoration: none;
+      font-size: .94rem;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .widget .kofiimg { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <script src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+    <script>
+      if (typeof window.kofiwidget2?.init === 'function' && typeof window.kofiwidget2?.draw === 'function') {
+        window.kofiwidget2.init('Support me on Ko-fi', '#edf89b', '{{SUPPORT_WIDGET_ID}}');
+        window.kofiwidget2.draw();
+      }
+    </script>
+  </div>
+  <a class="fallback" href="{{SUPPORT}}" target="_blank" rel="noopener">Support me on Ko-fi</a>
+  <script>
+    const widgetLink = document.querySelector('.widget a.kofi-button');
+    if (widgetLink) {
+      widgetLink.rel = 'noopener noreferrer';
+      document.querySelector('.fallback').hidden = true;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Map settings</h2>
+    <form class="field-list" id="map-form">
+      <label>Scale
+        <select id="map-scale"><option value="1000">1:1,000</option><option value="10000">1:10,000</option><option value="25000" selected>1:25,000</option><option value="50000">1:50,000</option><option value="100000">1:100,000</option></select>
+      </label>
+      <label>Distance on the map <span><output id="map-length-value">2</output> cm</span><input type="range" id="map-length" min="0.5" max="12" step="0.5" value="2"></label>
+    </form>
+    <p class="lab-note">The diagram illustrates the two points. Use the slider as your map ruler.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Distance from A to B</h2>
+    <div class="map-demo" id="map-preview" aria-hidden="true"><span class="map-pin">A</span><span class="map-pin">B</span></div>
+    <output class="result-number" id="map-distance"></output>
+    <p id="map-math"></p>
+    <p id="map-reference" class="lab-note"></p>
+  </section>
+</div>

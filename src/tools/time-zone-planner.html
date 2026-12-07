@@ -1,0 +1,13 @@
+<div class="playground-grid">
+  <section class="prose-panel"><h2>Meeting time</h2>
+    <form class="field-list" id="zone-form">
+      <label>Starting city<select id="zone-source"></select></label>
+      <label>Date and time in that city<input id="zone-time" type="datetime-local" min="1970-01-01T00:00" max="2100-12-31T23:59" required></label>
+      <label id="zone-repeat-label" hidden>This time occurs twice<select id="zone-repeat"><option value="0">Earlier occurrence</option><option value="1">Later occurrence</option></select></label>
+      <fieldset class="utility-fieldset"><legend>Compare cities</legend><div id="zone-cities" class="check-grid"></div></fieldset>
+    </form>
+  </section>
+  <section class="prose-panel" data-share-result><h2>Local times</h2><dl class="result-list" id="zone-results"></dl>
+    <p class="lab-message" id="zone-message" role="status"></p><p id="zone-utc" class="lab-note"></p>
+  </section>
+</div>

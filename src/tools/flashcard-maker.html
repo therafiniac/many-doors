@@ -1,0 +1,22 @@
+<div class="playground-grid">
+  <section class="prose-panel"><h2>Your cards</h2>
+    <form id="flash-form" class="field-list">
+      <label>Question<input type="text" id="flash-question" maxlength="150" required></label>
+      <label>Answer<input type="text" id="flash-answer" maxlength="250" required></label>
+      <button type="submit" class="button button-bright" id="flash-add">Add card</button>
+    </form>
+    <details class="lab-note"><summary id="flash-summary">Manage cards</summary><ul id="flash-cards" class="checklist-items"></ul></details>
+  </section>
+  <section class="prose-panel">
+    <h2>Recall practice</h2><p id="flash-progress"></p>
+    <p id="flash-prompt" class="flash-prompt"></p>
+    <p id="flash-revealed" class="flash-answer" hidden></p>
+    <div class="lab-actions">
+      <button class="button button-bright" id="flash-reveal" type="button">Reveal answer</button>
+      <button class="button button-subtle" id="flash-again" type="button" hidden>Again later</button>
+      <button class="button button-bright" id="flash-known" type="button" hidden>Got it</button>
+      <button class="button button-subtle" id="flash-restart" type="button">Restart review</button>
+    </div>
+    <p class="lab-message" id="flash-message" role="status"></p>
+  </section>
+</div>

@@ -1,0 +1,14 @@
+<section class="prose-panel rhythm-panel">
+  <div class="rhythm-controls">
+    <label class="range-label">Tempo <span><output id="rhythm-bpm-value">100</output> BPM</span>
+      <input type="range" id="rhythm-bpm" min="50" max="160" value="100">
+    </label>
+    <div class="lab-actions"><button class="button button-bright" id="rhythm-play" type="button">Play</button><button class="button button-subtle" id="rhythm-clear" type="button">Clear pattern</button><button class="button button-subtle" id="rhythm-reset" type="button">Reset</button></div>
+  </div>
+  <div class="lab-actions" role="group" aria-label="Rhythm presets">
+    <button class="button button-subtle" id="rhythm-rock" type="button">Rock preset</button>
+    <button class="button button-subtle" id="rhythm-half" type="button">Half-time preset</button>
+  </div>
+  <div class="beat-grid" id="beat-grid" aria-label="Beat pattern"></div>
+  <p class="lab-message" id="rhythm-status" role="status">Toggle a pad to turn that sound on or off. Each column is half a beat.</p>
+</section>

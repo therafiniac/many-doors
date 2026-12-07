@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101328">
+  <title>Contribute | Many Doors</title>
+  <link rel="icon" href="./assets/many-doors-logo.svg" type="image/svg+xml">
+  {{STYLE}}
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="40" height="40" alt="">Many Doors</a>
+    <a class="tool-menu-trigger" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
+    <a class="support" href="{{SUPPORT}}" target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
+  </div></header>
+  <main class="wrap simple-page">
+    <a class="back" href="./index.html#explore">Back to the collection</a>
+    <h1>Contribute to Many Doors</h1>
+    <p>Build a new course, add a standalone activity, or improve an experience you’ve tried.</p>
+    <div class="prose-panel">
+      <h2>Start with one interaction</h2>
+      <p>Pick a concept that someone can test in the browser. Give the learner a clear task, a way to change something, and feedback that explains what happened.</p>
+      <h2>Choose the right structure</h2>
+      <p>Use the course template if the learner should work through a sequence. Use a standalone activity if they can start experimenting immediately.</p>
+      <h2>Make your contribution</h2>
+      <p>Send small fixes as a pull request. For a new experience, open an issue with the learning goal, what the learner will change, and the feedback they will see.</p>
+      <p>From your checkout, read <code>CONTRIBUTING.md</code> and run <code>node build.mjs</code>. Try your change with a keyboard and on a narrow screen. Include links and attribution for any material you used.</p>
+      <p><a href="./request.html">Prepare a tool proposal</a></p>
+      {{SOURCE_LINK}}
+    </div>
+  </main>
+  {{NAVIGATION}}
+  {{SCRIPT}}
+</body>
+</html>

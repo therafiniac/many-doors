@@ -1,0 +1,9 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Input text</h2>
+<form class="field-list" id="encoding-form">
+<div class="field-pairs"><label>Operation<select id="encoding-mode"><option value="encode">Encode</option><option value="decode">Decode</option></select></label>
+<label>Format<select id="encoding-format"><option value="base64">Base64</option><option value="base64url">Base64URL</option><option value="url">URL component</option></select></label></div>
+<label>Text to convert<textarea class="code-input" id="encoding-input" maxlength="100000" rows="7">Many Doors</textarea></label>
+<button class="button button-bright" type="submit">Convert text</button>
+</form></section><section class="prose-panel"><h2>Result</h2><textarea class="code-input" id="encoding-result" aria-label="Converted text" rows="7" readonly></textarea>
+<div class="lab-actions"><button type="button" id="encoding-copy" class="button button-subtle">Copy result</button><button type="button" id="encoding-reverse" class="button button-subtle">Use result as input</button></div>
+<p class="lab-message" id="encoding-status" role="status"></p></section></div>

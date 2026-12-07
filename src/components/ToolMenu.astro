@@ -1,0 +1,57 @@
+---
+import { getExperiences } from '../app/astro-catalog';
+import { experienceHref, groupExperiences } from '../catalog-routing.mjs';
+
+interface Props {
+  prefix: string;
+}
+
+const { prefix } = Astro.props;
+const entries = await getExperiences();
+const families = groupExperiences(entries);
+---
+<dialog class="tool-menu" id="tool-menu" aria-labelledby="tool-menu-title">
+  <header class="tool-menu-head">
+    <h2 id="tool-menu-title">Explore tools</h2>
+    <form id="tool-menu-form" role="search">
+      <label for="tool-menu-search" class="tool-menu-visually-hidden">Search all experiences</label>
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input type="search" id="tool-menu-search" placeholder="Search all tools and courses">
+    </form>
+    <button type="button" id="tool-menu-close" class="tool-menu-close">Close</button>
+  </header>
+  <div class="tool-menu-main">
+    <nav class="tool-menu-categories" aria-label="Tool categories">
+      <button type="button" data-menu-category="all" aria-pressed="true">All experiences <span>{entries.length}</span></button>
+      {families.map(family => (
+        <button type="button" data-menu-category={family.id} aria-pressed="false">{family.label} <span>{family.entries.length}</span></button>
+      ))}
+    </nav>
+    <div class="tool-menu-results" id="tool-menu-results">
+      <nav class="tool-menu-groups" id="tool-menu-groups" aria-label="Experiences by category">
+        {families.map(family => (
+          <section class="tool-menu-group" data-menu-family={family.id}>
+            <h3>{family.label} <small>{family.entries.length}</small></h3>
+            <ul>
+              {family.entries.map(entry => (
+                <li data-menu-search={[entry.title, entry.category, family.label, entry.description].join(' ').toLowerCase()}>
+                  <a href={experienceHref(entry, prefix)}><span>{entry.title}</span>{entry.kind === 'course' && <small>Course</small>}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+      <p class="tool-menu-empty" id="tool-menu-empty" hidden>No matching experiences. Try a different search.</p>
+    </div>
+  </div>
+  <footer class="tool-menu-foot">
+    <p id="tool-menu-count" role="status">{entries.length} experiences</p>
+    <nav aria-label="More ways to browse">
+      <a href={prefix + 'collections.html'}>Collections</a>
+      <a href={prefix + 'index.html#progress'}>My progress</a>
+      <a href={prefix + 'directory.html'}>Open full directory</a>
+    </nav>
+  </footer>
+</dialog>
+<script src="../app/navigation.mjs"></script>

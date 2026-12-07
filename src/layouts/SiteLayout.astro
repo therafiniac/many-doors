@@ -1,0 +1,30 @@
+---
+import { brand } from '../catalog.mjs';
+import ToolMenu from '../components/ToolMenu.astro';
+import '../navigation.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  prefix: string;
+  theme?: string;
+}
+
+const { title, description, prefix, theme = '#101328' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content={theme}>
+    {description && <meta name="description" content={description}>}
+    <title>{title}</title>
+    <link rel="icon" href={prefix + 'assets/many-doors-logo.svg'} type="image/svg+xml">
+  </head>
+  <body data-support={brand.support}>
+    <a class="skip" href="#content">Skip to content</a>
+    <slot />
+    <ToolMenu prefix={prefix} />
+  </body>
+</html>

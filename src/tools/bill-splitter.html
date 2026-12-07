@@ -1,0 +1,23 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Your bill</h2>
+    <form class="field-pairs" id="bill-form">
+      <label>Currency<select id="bill-currency"><option value="INR">INR · Indian rupee</option><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option></select></label>
+      <label>Bill total before tip<input id="bill-amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="1200" required></label>
+      <label>Tip (%)<input id="bill-tip" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="10" required></label>
+      <label>People<input id="bill-people" type="number" inputmode="numeric" min="1" max="1000" step="1" value="3" required></label>
+      <label>Tip arrangement<select id="bill-tip-mode"><option value="shared">Everyone shares the tip</option><option value="one">One person covers the tip</option></select></label>
+    </form>
+  </section>
+  <section class="prose-panel" aria-labelledby="bill-result-heading" data-share-result>
+    <h2 id="bill-result-heading">How to split it</h2>
+    <p id="bill-message" class="lab-message" role="status"></p>
+    <dl id="bill-results" class="result-list">
+      <div><dt>Tip amount</dt><dd id="bill-tip-out"></dd></div>
+      <div><dt>Total with tip</dt><dd id="bill-total-out"></dd></div>
+      <div id="bill-base-row"><dt id="bill-base-label">Each person</dt><dd id="bill-base-out"></dd></div>
+      <div id="bill-tip-payer" hidden><dt>Person covering the tip</dt><dd id="bill-tip-payer-out"></dd></div>
+      <div id="bill-remainder-row" hidden><dt id="bill-remainder-label"></dt><dd id="bill-remainder-out"></dd></div>
+    </dl>
+  </section>
+</div>

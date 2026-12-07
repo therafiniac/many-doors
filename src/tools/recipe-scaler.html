@@ -1,0 +1,29 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Servings</h2>
+    <form id="recipe-form">
+      <div class="field-pairs">
+        <label>Original servings<input id="recipe-original" type="number" inputmode="numeric" min="1" max="1000" step="1" value="4" required></label>
+        <label>Desired servings<input id="recipe-target" type="number" inputmode="numeric" min="1" max="1000" step="1" value="6" required></label>
+      </div>
+      <h2 class="lab-note">Ingredients</h2>
+      <p>Use quantities like 0.5, 3/4, or 1 1/2. Keep each ingredient’s original unit.</p>
+      <div class="ingredient-list" id="ingredients"></div>
+      <div class="lab-actions"><button type="button" class="button button-bright" id="recipe-add">Add ingredient</button><button type="button" class="button button-subtle" id="recipe-reset">Reset example</button></div>
+    </form>
+    <template id="ingredient-template">
+      <div class="ingredient">
+        <label>Name<input type="text" data-ingredient="name" maxlength="70"></label>
+        <label>Quantity<input type="text" data-ingredient="quantity" maxlength="18" autocomplete="off"></label>
+        <label>Unit<input type="text" data-ingredient="unit" maxlength="20"></label>
+        <button type="button" data-remove class="button button-subtle">Remove</button>
+      </div>
+    </template>
+  </section>
+  <section class="prose-panel">
+    <h2>Scaled ingredients</h2>
+    <p id="recipe-scale"></p>
+    <ul id="recipe-results" class="recipe-results"></ul>
+    <p class="lab-message" id="recipe-message" role="status"></p>
+  </section>
+</div>

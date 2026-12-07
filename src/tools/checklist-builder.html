@@ -1,0 +1,17 @@
+<div class="playground-grid checklist-layout">
+  <section class="prose-panel checklist-controls">
+    <h2>Build a list</h2>
+    <form class="field-list" id="checklist-form">
+      <label>List title<input type="text" id="checklist-title" maxlength="80" value="My checklist"></label>
+      <label>New task<input type="text" id="checklist-input" maxlength="160" required></label>
+      <div class="lab-actions"><button class="button button-bright" id="checklist-add" type="submit">Add task</button><button class="button button-subtle" type="button" id="checklist-print">Print list</button></div>
+    </form>
+    <p class="lab-note">Tasks are saved in this browser.</p>
+  </section>
+  <section class="prose-panel checklist-output">
+    <h2 id="checklist-heading">My checklist</h2>
+    <p id="checklist-status" role="status"></p>
+    <ul id="checklist-items" class="checklist-items"></ul>
+    <div class="lab-actions"><button class="button button-subtle" type="button" id="checklist-clear">Remove completed</button><button class="button button-subtle" type="button" id="checklist-undo" hidden>Undo removal</button></div>
+  </section>
+</div>

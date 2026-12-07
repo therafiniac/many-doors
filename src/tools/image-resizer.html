@@ -1,0 +1,21 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Image settings</h2>
+<div class="field-list">
+<label>Choose a PNG, JPEG, or WebP<input type="file" id="image-file" accept="image/png,image/jpeg,image/webp"></label>
+<button type="button" class="button button-subtle" id="image-sample">Try a sample image</button>
+</div>
+<form id="image-form">
+<fieldset class="utility-fieldset field-list" id="image-settings" disabled>
+<legend>Output dimensions</legend>
+<div class="field-pairs"><label>Width (px)<input type="number" id="image-width" min="1" max="4096" step="1" inputmode="numeric" required></label>
+<label>Height (px)<input type="number" id="image-height" min="1" max="4096" step="1" inputmode="numeric" required></label></div>
+<label class="inline-check"><input type="checkbox" id="image-lock" checked> Keep original aspect ratio</label>
+<div class="field-pairs"><label>Format<select id="image-format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+<label>Quality <output id="image-quality-text">90%</output><input type="range" id="image-quality" min="10" max="100" value="90" disabled></label></div>
+</fieldset></form>
+<p class="lab-note">Images stay in this browser. JPEG fills transparent areas with white.</p>
+</section><section class="prose-panel"><h2>Preview and download</h2>
+<p id="image-status" class="lab-message" role="status">Choose an image or try the sample.</p>
+<div class="image-preview" id="image-preview" hidden><img id="image-result" alt="Resized image preview"></div>
+<dl class="result-list" id="image-details"></dl>
+<div class="lab-actions"><a class="button button-bright" id="image-download" download hidden>Download resized image</a></div>
+</section></div>

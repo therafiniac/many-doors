@@ -1,0 +1,10 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Data input</h2>
+<form class="field-list" id="data-form">
+<label>Direction<select id="data-mode"><option value="to-csv">JSON to CSV</option><option value="to-json">CSV to JSON</option></select></label>
+<label>Input<textarea id="data-input" class="code-input" maxlength="500000" rows="9">[{"name":"Pencils","count":4},{"name":"Paper","count":2}]</textarea></label>
+<label class="inline-check" id="data-safe-row"><input type="checkbox" id="data-safe" checked> Protect formula-like text for spreadsheets</label>
+<div class="lab-actions"><button type="submit" class="button button-bright">Convert data</button><button type="button" class="button button-subtle" id="data-sample">Load example</button></div>
+</form><p class="lab-note">Use flat JSON records or a CSV with header names. CSV field values become strings.</p></section>
+<section class="prose-panel"><h2>Converted data</h2><textarea id="data-result" class="code-input" rows="12" aria-label="Converted data" readonly></textarea>
+<div class="lab-actions"><button type="button" class="button button-subtle" id="data-copy">Copy result</button><button type="button" class="button button-bright" id="data-download">Download result</button></div>
+<p class="lab-message" id="data-status" role="status"></p></section></div>

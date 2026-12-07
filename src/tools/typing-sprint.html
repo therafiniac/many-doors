@@ -1,0 +1,18 @@
+<section class="prose-panel typing-panel">
+  <div class="field-pairs">
+    <label>Time limit<select id="typing-limit"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+    <label>Passage<select id="typing-passage"><option value="morning">Morning walk</option><option value="kitchen">In the kitchen</option><option value="library">The library</option></select></label>
+  </div>
+  <p id="typing-reference" class="typing-reference" aria-label="Passage to type"></p>
+  <label class="field-list">Type the passage
+    <textarea id="typing-input" rows="5" maxlength="460" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The timer starts when you type"></textarea>
+  </label>
+  <dl id="typing-stats" class="result-list" aria-label="Typing statistics">
+    <div><dt>Time left</dt><dd id="typing-left"></dd></div>
+    <div><dt>Speed</dt><dd id="typing-speed"></dd></div>
+    <div><dt>Accuracy</dt><dd id="typing-accuracy"></dd></div>
+    <div><dt>Best for this passage and time limit</dt><dd id="typing-best"></dd></div>
+  </dl>
+  <div class="lab-actions"><button class="button button-subtle" id="typing-finish" type="button">Finish</button><button class="button button-bright" id="typing-reset" type="button">Restart</button></div>
+  <p id="typing-message" class="lab-message" role="status"></p>
+</section>

@@ -1,0 +1,15 @@
+<section class="prose-panel" aria-labelledby="text-heading">
+  <h2 id="text-heading">Your text</h2>
+  <textarea id="text-input" aria-labelledby="text-heading" rows="9" maxlength="100000" placeholder="Paste a draft or a list here"></textarea>
+  <div class="text-metrics" aria-label="Text counts"><span id="text-words"></span><span id="text-chars"></span><span id="text-lines"></span></div>
+  <div class="lab-actions">
+    <button type="button" class="button button-subtle" data-text-action="uppercase">Uppercase</button>
+    <button type="button" class="button button-subtle" data-text-action="lowercase">Lowercase</button>
+    <button type="button" class="button button-subtle" data-text-action="clean">Trim and remove blank lines</button>
+    <button type="button" class="button button-subtle" data-text-action="dedupe">Remove duplicate lines</button>
+    <button type="button" class="button button-subtle" data-text-action="sort">Sort lines</button>
+    <button type="button" class="button button-subtle" data-text-action="undo" disabled>Undo change</button>
+    <button type="button" class="button button-bright" id="text-copy">Copy text</button>
+  </div>
+  <p id="text-status" class="lab-message" role="status"></p>
+</section>

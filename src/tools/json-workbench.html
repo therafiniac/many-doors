@@ -1,0 +1,6 @@
+<section class="prose-panel">
+<h2>JSON editor</h2><p>Paste JSON to check its syntax. Formatting changes whitespace and preserves numbers and keys as written.</p>
+<label class="visually-hidden" for="json-input">JSON input</label><textarea id="json-input" class="code-input" rows="11" maxlength="200000" spellcheck="false" autocapitalize="off">{"title":"Many Doors","items":[{"name":"Date Calculator","ready":true},{"name":"CSV Table Viewer","ready":true}]}</textarea>
+<div class="lab-actions"><button type="button" class="button button-bright" id="json-format">Format</button><button type="button" class="button button-subtle" id="json-minify">Minify</button><button type="button" class="button button-subtle" id="json-undo" disabled>Undo</button><button type="button" class="button button-subtle" id="json-copy">Copy JSON</button></div>
+<p id="json-status" class="lab-message" role="status"></p><p id="json-stats"></p>
+</section>

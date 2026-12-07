@@ -1,0 +1,6 @@
+dist/
+dist-astro/
+.astro/
+.astro-pilot-static/
+node_modules/
+src/pilot-generated/

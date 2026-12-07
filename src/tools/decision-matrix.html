@@ -1,0 +1,11 @@
+<section class="prose-panel">
+  <h2>Options and criteria</h2>
+  <p>Enter an importance weight for each criterion and score each option from 0 to 10. A higher score should always mean a better fit.</p>
+  <div class="table-scroll" tabindex="0" aria-label="Decision matrix table"><table id="decision-table" class="utility-table"></table></div>
+  <div class="lab-actions"><button class="button button-bright" id="decision-option" type="button">Add option</button><button class="button button-subtle" id="decision-criterion" type="button">Add criterion</button><button class="button button-subtle" id="decision-reset" type="button">Load example</button></div>
+</section>
+<section class="prose-panel">
+  <h2>Weighted scores</h2><ol class="decision-ranking" id="decision-ranking"></ol>
+  <p class="lab-message" id="decision-message" role="status"></p>
+  <p class="lab-note">Weighted score is the sum of each score times its weight, divided by the sum of weights.</p>
+</section>

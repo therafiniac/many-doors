@@ -1,0 +1,6 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Shifts</h2>
+<form class="field-list" id="hours-form"><div class="shift-rows" id="hours-rows"></div>
+<div class="lab-actions"><button type="button" class="button button-bright" id="hours-add">Add shift</button><button type="button" class="button button-subtle" id="hours-example">Load example</button></div></form>
+<p class="lab-note">An end time earlier than the start time is counted as the next day. Enter only breaks you want subtracted.</p>
+<template id="shift-template"><div class="shift-row"><label>Start<input type="time" data-shift="start" required></label><label>End<input type="time" data-shift="end" required></label><label>Break (min)<input type="number" inputmode="numeric" min="0" max="1440" step="1" data-shift="pause" required></label><button type="button" class="button button-subtle" data-remove-shift>Remove</button></div></template>
+</section><section class="prose-panel" data-share-result><h2>Total working time</h2><output class="result-number" id="hours-total"></output><dl class="result-list" id="hours-results"></dl><p class="lab-message" id="hours-status" role="status"></p></section></div>

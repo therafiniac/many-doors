@@ -1,0 +1,19 @@
+{
+  "name": "many-doors",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:pilot": "node build.mjs --astro-pilot && astro build",
+    "dev:pilot": "node build.mjs --astro-pilot && astro dev",
+    "preview:pilot": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "7.3.5"
+  }
+}

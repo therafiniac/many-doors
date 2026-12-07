@@ -1,0 +1,22 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Run an experiment</h2>
+    <p>A fair coin gives heads and tails the same chance on each toss.</p>
+    <form class="field-list" id="coin-form">
+      <label>Tosses<select id="coin-tosses"><option>10</option><option>100</option><option>1000</option></select></label>
+      <label>Your prediction<select id="coin-prediction"><option value="heads">More heads</option><option value="tails">More tails</option><option value="tie">An equal number</option></select></label>
+      <div class="lab-actions"><button class="button button-bright" type="submit">Toss the coin</button><button class="button button-subtle" type="reset">Reset</button></div>
+    </form>
+  </section>
+  <section class="prose-panel">
+    <h2>Results</h2>
+    <div class="coin-bars">
+      <div class="coin-row"><p><strong>Heads</strong><span id="heads-label">0</span></p><div class="coin-meter" aria-hidden="true"><span id="heads-bar"></span></div></div>
+      <div class="coin-row"><p><strong>Tails</strong><span id="tails-label">0</span></p><div class="coin-meter" aria-hidden="true"><span id="tails-bar"></span></div></div>
+    </div>
+    <p class="lab-message" id="coin-result" role="status">Choose a prediction and run a trial.</p>
+    <p id="coin-cumulative" class="lab-note">No trials yet.</p>
+    <ol id="coin-history" class="trial-list" aria-label="Most recent trials"></ol>
+    <p class="lab-note">Larger samples tend to land closer to 50%, though any individual run can vary.</p>
+  </section>
+</div>

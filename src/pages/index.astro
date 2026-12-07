@@ -1,0 +1,99 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CatalogCard from '../components/CatalogCard.astro';
+import { getExperiences } from '../app/astro-catalog';
+import { brand } from '../catalog.mjs';
+import '../styles.css';
+import '../platform.css';
+
+const entries = await getExperiences();
+const categories = [...new Set(entries.map(entry => entry.category))].sort();
+const description = 'Many Doors is an open collection of interactive courses and playgrounds. Pick a subject and learn by trying it.';
+---
+<SiteLayout title="Many Doors — Learn by doing" description={description} prefix="./">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="40" height="40" alt="">Many Doors</a>
+      <nav aria-label="Main navigation">
+        <a class="tool-menu-trigger" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
+        <a href="./collections.html">Collections</a>
+        <a href="#progress">My progress</a>
+        <a href="#contribute">Contribute</a>
+      </nav>
+      <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>Open a door.<br><em>Learn by doing.</em></h1>
+        <p>Explore free, interactive experiences across different subjects. Pick something you’re curious about and try it for yourself.</p>
+        <div class="hero-links">
+          <a class="button button-bright" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Browse all tools</a>
+          <a class="button button-subtle" href="./collections.html">Browse collections</a>
+        </div>
+      </div>
+      <div class="hero-visual"><img src="./assets/doorways.webp" alt="" width="960" height="640" fetchpriority="high"></div>
+    </section>
+    <section id="progress" class="wrap" aria-labelledby="progress-title">
+      <div class="game-board">
+        <div class="game-board-main">
+          <div class="game-board-head"><h2 id="progress-title">My progress</h2><button class="button button-subtle" type="button" id="surprise">Surprise me</button></div>
+          <div class="game-stats"><strong id="level">Level 1</strong><strong id="total-xp">0 XP</strong><span id="challenge-total">0 challenges complete</span></div>
+          <progress id="level-progress" max="100" value="0" aria-label="Progress to next level"></progress>
+          <p id="next-level">100 XP to Level 2</p>
+          <a class="game-backup" href="./backup.html">Back up progress</a>
+        </div>
+        <ul class="game-badges" aria-label="Badges">
+          <li data-badge="first"><strong>First Door</strong><span>Complete a challenge</span><small class="badge-state">Locked</small></li>
+          <li data-badge="explorer"><strong>Explorer</strong><span>Complete a challenge in four experiences</span><small class="badge-state">Locked</small></li>
+          <li data-badge="master"><strong>Room Complete</strong><span>Finish an experience’s full challenge set</span><small class="badge-state">Locked</small></li>
+        </ul>
+      </div>
+    </section>
+    <section class="wrap daily-panel" id="daily-challenge" hidden aria-labelledby="daily-heading">
+      <div><h2 id="daily-heading">Daily challenge</h2><p id="daily-title"></p></div>
+      <a class="button button-bright" id="daily-link">Try today’s challenge</a>
+    </section>
+    <section class="collection wrap" id="explore" aria-labelledby="collection-title">
+      <div class="section-intro">
+        <div><h2 id="collection-title">Explore the collection</h2><p>Go deep with a course or try a quick playground.</p></div>
+        <label class="search"><span class="visually-hidden">Search the collection</span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="search" placeholder="Find an experience"></label>
+      </div>
+      <div class="catalog-controls"><div class="filters" role="group" aria-label="Filter experiences">
+        <button type="button" aria-pressed="true" data-filter="all">All experiences</button>
+        <button type="button" aria-pressed="false" data-filter="course">Courses</button>
+        <button type="button" aria-pressed="false" data-filter="tool">Playgrounds</button>
+        <button type="button" aria-pressed="false" data-filter="everyday">Everyday tools</button>
+        <button type="button" aria-pressed="false" data-filter="saved">Saved</button>
+      </div>
+      <label class="category-picker"><span class="visually-hidden">Filter by category</span>
+        <select id="catalog-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
+      </label></div>
+      <p class="visually-hidden" id="results-count" role="status"></p>
+      <div class="cards" id="cards">{entries.map(entry => <CatalogCard entry={entry} />)}</div>
+      <div class="empty" id="empty" hidden><h3>No experiences match</h3><p>Try another search or clear the filters.</p><button class="button button-subtle" type="button" id="clear">Clear filters</button></div>
+    </section>
+    <section class="wrap" id="contribute" aria-labelledby="contribute-title">
+      <div class="contribute">
+        <img src="./assets/many-doors-logo.svg" width="65" height="65" alt="">
+        <div><h2 id="contribute-title">Create another door</h2><p>Share a subject you know. Contribute a course, a playable experiment, or a correction.</p></div>
+        <a class="button button-subtle" href="./contribute.html">Contribution guide</a>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="support-title">
+      <div class="support-panel">
+        <div><h2 id="support-title">Support Many Doors</h2><p>Help keep the collection free and open.</p></div>
+        <iframe class="support-widget" src="./support-widget.html" title="Support Many Doors on Ko-fi" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" width="226" height="51"></iframe>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="33" height="33" alt="">Many Doors</a>
+    <a href="./directory.html">Full directory</a>
+    <a href="./contribute.html">Open-source project</a>
+    <a href="./request.html">Request a tool</a>
+    <a href={brand.support} target="_blank" rel="noopener">Support on Ko-fi</a>
+  </div></footer>
+</SiteLayout>
+<script src="../pilot-generated/catalog.mjs"></script>

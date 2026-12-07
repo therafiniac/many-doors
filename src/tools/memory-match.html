@@ -1,0 +1,12 @@
+<section class="prose-panel memory-panel" aria-labelledby="memory-title">
+  <div class="memory-controls">
+    <div><h2 id="memory-title">Match the symbols</h2><p>Turn over two cards at a time. Keep track of what you’ve already seen.</p></div>
+    <div class="memory-settings">
+      <label class="range-label">Board size<select id="memory-size"><option value="4">4 pairs</option><option value="6" selected>6 pairs</option><option value="8">8 pairs</option></select></label>
+      <button class="button button-bright" id="memory-new" type="button">New game</button>
+    </div>
+  </div>
+  <div class="memory-stats"><span id="memory-matches">0 pairs</span><span id="memory-moves">0 moves</span><span id="memory-best">Best: —</span></div>
+  <div class="memory-grid" id="memory-grid" role="group" aria-label="Matching cards"></div>
+  <p class="lab-message" id="memory-status" role="status">Choose a card to start.</p>
+</section>

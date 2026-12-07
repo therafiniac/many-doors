@@ -1,0 +1,10 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Set a goal</h2>
+<form class="field-pairs" id="savings-form">
+<label>Currency<select id="savings-currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+<label>Target amount<input id="savings-target" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" value="30000" required></label>
+<label>Already saved<input id="savings-current" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" value="5000" required></label>
+<label>Monthly contribution<input id="savings-monthly" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" value="2500" required></label>
+<label>Desired months<input id="savings-months" type="number" min="1" max="1200" step="1" inputmode="numeric" value="12" required></label>
+</form><p class="lab-note">The estimate uses fixed contributions and excludes interest, fees, and investment returns.</p>
+</section><section class="prose-panel" data-share-result><h2>Amount still needed</h2><output class="result-number" id="savings-left"></output>
+<progress id="savings-progress" max="1" value="0" aria-label="Saved toward the target"></progress><dl class="result-list" id="savings-results"></dl><p id="savings-status" class="lab-message" role="status"></p></section></div>

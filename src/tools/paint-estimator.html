@@ -1,0 +1,30 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Room and paint</h2>
+    <form class="field-pairs" id="paint-form">
+      <label>Room length (m)<input id="paint-length" type="number" inputmode="decimal" min="0.01" max="1000" step="0.01" value="4.5" required></label>
+      <label>Room width (m)<input id="paint-width" type="number" inputmode="decimal" min="0.01" max="1000" step="0.01" value="3" required></label>
+      <label>Wall height (m)<input id="paint-height" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="2.5" required></label>
+      <label>Doors and windows (m²)<input id="paint-openings" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="3" required></label>
+      <label>Coats<input id="paint-coats" type="number" inputmode="numeric" min="1" max="10" step="1" value="2" required></label>
+      <label>Coverage (m² per L)<input id="paint-coverage" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="10" required></label>
+      <label>Extra paint (%)<input id="paint-extra" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" required></label>
+      <label>Can size (L)<input id="paint-can" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="2.5" required></label>
+    </form>
+    <p class="lab-note">Add up the areas of any doors and windows you’ll leave unpainted. Enter the coverage from your paint label.</p>
+  </section>
+  <section class="prose-panel" aria-labelledby="paint-result-heading" data-share-result>
+    <h2 id="paint-result-heading">Paint needed for the walls</h2>
+    <p class="lab-message" id="paint-message" role="status"></p>
+    <div id="paint-results">
+      <output class="result-number" id="paint-liters"></output>
+      <dl class="result-list">
+        <div><dt>Wall area before openings</dt><dd id="paint-gross"></dd></div>
+        <div><dt>Area per coat</dt><dd id="paint-net"></dd></div>
+        <div><dt>Area across all coats</dt><dd id="paint-all-coats"></dd></div>
+        <div><dt>Whole cans</dt><dd id="paint-cans"></dd></div>
+      </dl>
+      <p class="lab-note">For a rectangular room. The estimate covers its four walls and assumes the coverage on the label.</p>
+    </div>
+  </section>
+</div>

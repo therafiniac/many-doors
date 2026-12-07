@@ -1,0 +1,13 @@
+<div class="playground-grid">
+  <section class="prose-panel"><h2>Choices</h2>
+    <label class="field-list">Enter one choice per line<textarea id="picker-entries" rows="7" maxlength="16000">Read
+Take a walk
+Try a recipe
+Draw something</textarea></label>
+    <label class="inline-check"><input type="checkbox" id="picker-unique" checked> Draw without repeats</label>
+    <div class="lab-actions"><button class="button button-bright" type="button" id="picker-draw">Draw a choice</button><button class="button button-subtle" type="button" id="picker-reset">Reset draws</button></div>
+  </section>
+  <section class="prose-panel"><h2>Last choice</h2><output class="result-number" id="picker-result">—</output>
+    <p class="lab-message" id="picker-message" role="status"></p><ol class="trial-list" id="picker-history" aria-label="Most recent draws"></ol>
+  </section>
+</div>

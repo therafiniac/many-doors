@@ -1,0 +1,19 @@
+<div class="playground-grid">
+  <section class="prose-panel"><h2>Monthly plan</h2>
+    <form id="budget-form" class="field-list">
+      <div class="field-pairs">
+        <label>Currency<select id="budget-currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+        <label>Monthly income<input id="budget-income" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" required></label>
+        <label>Planned savings<input id="budget-savings" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" required></label>
+      </div>
+      <h2>Expenses</h2>
+      <div id="budget-rows" class="repeater"></div>
+      <div class="lab-actions"><button id="budget-add" type="button" class="button button-bright">Add expense</button><button id="budget-sample" type="button" class="button button-subtle">Load example</button></div>
+    </form>
+    <template id="budget-row"><div class="utility-row"><label>Expense name<input type="text" data-budget-name maxlength="50"></label><label>Amount<input type="number" min="0" max="100000000" step="0.01" inputmode="decimal" data-budget-amount required></label><button type="button" data-budget-remove class="button button-subtle">Remove</button></div></template>
+  </section>
+  <section class="prose-panel"><h2>Remaining after expenses and savings</h2><output class="result-number" id="budget-left"></output>
+    <dl class="result-list" id="budget-breakdown"></dl><p id="budget-message" class="lab-message" role="status"></p>
+    <ul id="budget-chart" class="utility-chart" aria-label="Spending by expense"></ul>
+  </section>
+</div>

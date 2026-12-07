@@ -1,0 +1,8 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Completed work</h2>
+<form id="grade-form" class="field-list">
+<label>Target course grade (%)<input id="grade-target" type="number" min="0" max="100" step="any" inputmode="decimal" value="85" required></label>
+<div class="repeater" id="grade-rows"></div>
+<div class="lab-actions"><button type="button" class="button button-bright" id="grade-add">Add item</button><button type="button" class="button button-subtle" id="grade-example">Load example</button></div>
+</form><p class="lab-note">Use each completed item’s weight in the whole course. Any weight below 100% is treated as remaining work.</p>
+<template id="grade-template"><div class="shift-row"><label>Item<input type="text" data-grade="name" maxlength="50"></label><label>Score (%)<input type="number" data-grade="score" min="0" max="100" step="any" inputmode="decimal" required></label><label>Weight (%)<input type="number" data-grade="weight" min="0" max="100" step="any" inputmode="decimal" required></label><button type="button" class="button button-subtle" data-grade-remove>Remove</button></div></template>
+</section><section class="prose-panel" data-share-result><h2>Current weighted grade</h2><output class="result-number" id="grade-current"></output><dl id="grade-details" class="result-list"></dl><p class="lab-message" id="grade-status" role="status"></p></section></div>

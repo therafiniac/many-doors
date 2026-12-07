@@ -1,0 +1,12 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Choose dates</h2>
+<form id="dates-form" class="field-list">
+<label>Operation<select id="dates-mode"><option value="between">Days between dates</option><option value="offset">Add or subtract days</option></select></label>
+<label>Starting date<input type="date" id="dates-start" required></label>
+<label id="dates-end-row">Ending date<input type="date" id="dates-end" required></label>
+<label class="inline-check" id="dates-inclusive-row"><input type="checkbox" id="dates-inclusive"> Include both dates</label>
+<div class="field-pairs" id="dates-offset-row" hidden>
+<label>Days<input type="number" inputmode="numeric" min="-36500" max="36500" value="7" step="1" id="dates-offset"></label>
+<label>Weeks<input type="number" inputmode="numeric" min="-5200" max="5200" value="0" step="1" id="dates-weeks"></label>
+</div>
+</form><p class="lab-note">Use negative days or weeks to go back in time. Weekday totals exclude Saturday and Sunday. Without Include both dates, the later date is excluded.</p>
+</section><section class="prose-panel" data-share-result><h2>Result</h2><output class="result-number" id="dates-result"></output><dl class="result-list" id="dates-details"></dl><p class="lab-message" id="dates-status" role="status"></p></section></div>

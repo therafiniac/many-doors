@@ -1,0 +1,15 @@
+<div class="playground-grid">
+  <section class="prose-panel"><h2>Trip details</h2>
+    <form id="trip-form" class="field-pairs">
+      <label>One-way distance (km)<input id="trip-distance" type="number" min="0" max="100000" inputmode="decimal" step="0.1" value="120" required></label>
+      <label>Fuel use (L per 100 km)<input id="trip-efficiency" type="number" min="0.1" max="100" inputmode="decimal" step="0.1" value="7.5" required></label>
+      <label>Fuel price per liter<input id="trip-price" type="number" min="0" max="100000" inputmode="decimal" step="0.01" value="100" required></label>
+      <label>Currency<select id="trip-currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+      <label>Route<select id="trip-route"><option value="1">One way</option><option value="2">Round trip</option></select></label>
+      <label>People splitting the cost<input id="trip-people" type="number" min="1" max="1000" step="1" inputmode="numeric" value="2" required></label>
+    </form><p class="lab-note">The estimate covers fuel. Add tolls and other trip costs separately.</p>
+  </section>
+  <section class="prose-panel" data-share-result><h2>Estimated fuel cost</h2><output id="trip-total" class="result-number"></output>
+    <dl class="result-list" id="trip-breakdown"></dl><p id="trip-message" class="lab-message" role="status"></p>
+  </section>
+</div>

@@ -1,0 +1,20 @@
+<section class="prose-panel">
+  <h2>Open or paste a table</h2>
+  <div class="field-pairs">
+    <label>Open a local file<input type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"></label>
+    <label>Delimiter<select id="csv-delimiter"><option value="auto">Detect automatically</option><option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select></label>
+  </div>
+  <label class="field-list lab-note">Delimited text<textarea id="csv-input" class="code-input" rows="6" maxlength="500000" spellcheck="false">Item,Category,Quantity
+"Apples, green",Produce,4
+Rice,Pantry,2
+Tea,Pantry,1</textarea></label>
+  <label class="inline-check"><input type="checkbox" id="csv-header" checked> First row contains column names</label>
+  <button type="button" class="button button-bright" id="csv-load">View table</button>
+  <p class="lab-note">Files stay in this browser. The viewer supports up to 5,000 rows and 100 columns.</p>
+</section>
+<section class="prose-panel"><h2>Table preview</h2>
+  <label class="field-list">Search rows<input type="text" id="csv-search" placeholder="Search any column"></label>
+  <div class="table-scroll" tabindex="0" aria-label="Imported table"><table id="csv-table" class="utility-table csv-table"></table></div>
+  <div class="lab-actions"><button type="button" class="button button-subtle" id="csv-prev">Previous page</button><button type="button" class="button button-subtle" id="csv-next">Next page</button></div>
+  <p class="lab-message" id="csv-status" role="status"></p>
+</section>

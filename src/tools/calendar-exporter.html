@@ -1,0 +1,15 @@
+<div class="playground-grid"><section class="prose-panel"><h2>Event details</h2>
+<form class="field-list" id="calendar-form">
+<label>Event title<input type="text" id="calendar-title" maxlength="150" value="Planning session" required></label>
+<label class="inline-check"><input type="checkbox" id="calendar-all-day"> All-day event</label>
+<div class="field-pairs"><label>Start date<input type="date" id="calendar-start-date" min="1970-01-01" max="2100-12-31" required></label>
+<label id="calendar-start-time-row">Start time<input type="time" id="calendar-start-time" value="09:00" required></label>
+<label>End date<input type="date" id="calendar-end-date" min="1970-01-01" max="2100-12-31" required></label>
+<label id="calendar-end-time-row">End time<input type="time" id="calendar-end-time" value="10:00" required></label></div>
+<div class="field-pairs" id="calendar-zones"><label>Event time zone<select id="calendar-zone"></select></label>
+<label id="calendar-repeat-row" hidden>If the time occurs twice<select id="calendar-repeat"><option value="0">Use the earlier occurrence</option><option value="1">Use the later occurrence</option></select></label></div>
+<label>Location (optional)<input type="text" id="calendar-location" maxlength="150"></label>
+<label>Notes (optional)<textarea id="calendar-note" rows="3" maxlength="1000"></textarea></label>
+</form>
+</section><section class="prose-panel"><h2>Calendar file</h2><p class="lab-note">Download an .ics file to import into your calendar app. All-day events include both selected dates.</p>
+<dl class="result-list" id="calendar-results"></dl><div class="lab-actions"><button type="button" id="calendar-download" class="button button-bright">Download calendar event</button></div><p id="calendar-status" class="lab-message" role="status"></p></section></div>

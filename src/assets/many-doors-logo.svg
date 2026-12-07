@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Many Doors, two open doorways">
+  <rect width="256" height="256" rx="56" fill="#11162e"/>
+  <path fill="#a99af9" d="M135 58h55a10 10 0 0 1 10 10v124h-18V76h-36z"/>
+  <path fill="#edf89b" d="M61 74 128 52a8 8 0 0 1 10 8v142a7 7 0 0 1-9 7l-68-20a7 7 0 0 1-5-7V81a7 7 0 0 1 5-7z"/>
+  <path fill="#11162e" d="M114 126a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/>
+</svg>
