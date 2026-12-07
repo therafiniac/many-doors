@@ -3,6 +3,8 @@ import { setupCatalogSuggestions } from './catalog-suggestions.mjs';
 
 const search = document.querySelector('#search');
 const filters = [...document.querySelectorAll('[data-filter]')];
+const topicFilters = new Map(filters.filter(button => button.dataset.topicCategories)
+  .map(button => [button.dataset.filter, new Set(JSON.parse(button.dataset.topicCategories))]));
 const grid = document.querySelector('#cards');
 const cards = [...grid.querySelectorAll('[data-kind]')];
 const index = createSearchIndex(cards);
@@ -34,7 +36,7 @@ const sortComparators = {
 const savedPrefix = 'many-doors:saved:v1:';
 const savedInSession = new Map();
 const filterLabels = { tool: 'tool', course: 'course', saved: 'saved item' };
-let selectedFilter = 'tool';
+let selectedFilter = new URLSearchParams(location.search).get('view') === 'courses' ? 'course' : 'tool';
 
 function isSaved(id) {
   if (savedInSession.has(id)) return savedInSession.get(id);
@@ -76,9 +78,12 @@ syncSavedCards();
 function filterCatalog() {
   const query = search.value.trim();
   const matches = query ? new Set(resultsFor(query)) : null;
-  const available = new Set(cards.filter(card => selectedFilter === 'saved'
-    ? isSaved(card.dataset.id)
-    : card.dataset.kind === selectedFilter));
+  const topic = topicFilters.get(selectedFilter);
+  const available = new Set(cards.filter(card => {
+    if (selectedFilter === 'saved') return isSaved(card.dataset.id);
+    if (topic) return card.dataset.kind === 'tool' && topic.has(card.dataset.category);
+    return card.dataset.kind === selectedFilter;
+  }));
   const categories = new Set([...available].map(card => card.dataset.category));
   for (const option of categoryPicker.options) {
     if (option.value) option.hidden = option.disabled = !categories.has(option.value);
@@ -91,7 +96,7 @@ function filterCatalog() {
       || Boolean(matches && !matches.has(card));
     if (!card.hidden) count++;
   }
-  const label = filterLabels[selectedFilter];
+  const label = filterLabels[selectedFilter] ?? 'tool';
   const nothingSaved = selectedFilter === 'saved' && available.size === 0;
   empty.hidden = count !== 0;
   emptyTitle.textContent = nothingSaved ? 'Nothing saved yet' : 'No ' + label + 's found';
@@ -115,7 +120,11 @@ window.addEventListener('storage', event => {
   filterCatalog();
 });
 for (const filter of filters) {
-  filter.addEventListener('click', () => { selectedFilter = filter.dataset.filter; filterCatalog(); });
+  filter.addEventListener('click', () => {
+    selectedFilter = filter.dataset.filter;
+    categoryPicker.value = '';
+    filterCatalog();
+  });
 }
 function resetFilters() {
   search.value = '';

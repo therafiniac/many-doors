@@ -60,13 +60,13 @@ function shell(content, active, label) {
   ];
   const due = dueQuestions(progress).length;
   return `<aside class="sidebar">
-    <a href="../../index.html" class="brand"><img class="brand-icon" src="../../assets/many-doors-logo.svg" width="41" height="41" alt=""><span>Many Doors<small>Explore the catalog</small></span></a>
+    <a href="#overview" class="brand" aria-label="${escape(course.title)} overview"><span class="brand-icon">${icon('book')}</span><span>${escape(course.label)}<small>Course overview</small></span></a>
     <nav aria-label="Study workspace"><div class="nav-label">WORKSPACE</div>
     ${nav.map(([href, symbol, name]) => `<a href="#${href}" ${href === active ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${name}</span>${href === 'review' && due ? `<small>${due}</small>` : ''}</a>`).join('')}
     </nav>
     <div class="side-footer"><div class="guide-icon">${icon('book')}</div><div><a href="${guide}" target="_blank" rel="noopener">${course.namedGuide} ${icon('link')}</a><small>Course reference</small></div></div>
   </aside>
-  <div class="workspace"><header class="topbar"><div class="crumb"><span>Workspace</span>${icon('chevron')}<strong>${escape(label)}</strong></div><div class="course-top-actions"><a class="tool-menu-trigger" href="../../directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a><span class="exam-badge">${course.label}</span><a class="course-support" href="${escape(document.body.dataset.support)}" target="_blank" rel="noopener">Support on Ko-fi</a></div></header>
+  <div class="workspace"><header class="topbar"><div class="crumb"><span>Workspace</span>${icon('chevron')}<strong>${escape(label)}</strong></div><span class="exam-badge">${escape(course.label)}</span></header>
   <main id="content" tabindex="-1">${persistenceAvailable ? '' : '<p class="notice" role="status">Browser storage is unavailable. Progress will last until this page closes.</p>'}${content}</main></div>`;
 }
 
@@ -90,16 +90,21 @@ function dashboard() {
   const handled = score();
   const end = progress.latest;
   const latest = end && percent(end.results.filter(item => item.correct).length, end.results.length);
+  const learningLabel = next
+    ? completed() || progress.runs[next.id]?.started ? 'Continue learning' : 'Start learning'
+    : 'Review skills';
   const metric = (symbol, title, value, caption, tone) => `<article class="metric"><span class="square ${tone}">${icon(symbol)}</span><div><div class="muted">${title}</div><div class="metric-value">${value}</div><div class="metric-note">${caption}</div></div></article>`;
   return `<section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy"><div class="eyebrow"><span></span> ${course.eyebrow}</div>
     <h1 id="hero-title">${course.headline[0]}<br>${course.headline[1]}<span>.</span></h1>
     <p>${course.summary}</p>
-    <div class="actions">${link(icon('play') + (next ? completed() ? 'Continue learning' : 'Start learning' : 'Review skills'), next ? 'lesson/' + next.id : 'review', 'primary')}${link(icon('target') + examModes.diagnostic.title, 'diagnostic', 'hero-secondary')}</div></div>
+    <div class="actions">${link(icon('play') + learningLabel, next ? 'lesson/' + next.id : 'review', 'primary')}${link(icon('target') + examModes.diagnostic.title, 'diagnostic', 'hero-secondary')}</div>
+    ${next ? `<p class="hero-next">Next mission <strong>${escape(next.title)}</strong></p>` : ''}
+    </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-orbit orbit-outer"></div><div class="art-orbit orbit-inner"></div><div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="orbit-dot dot-three"></div>
       <div class="art-node node-cloud">${icon('cloud')}</div><div class="art-node node-layers">${icon('layers')}</div><div class="art-node node-shield">${icon('shield')}</div>
-      <div class="art-core"><div>${icon('cloud')}</div></div><div class="art-dot-grid"></div>
+      <div class="art-core"><div>${icon(domains[0]?.icon ?? 'book')}</div></div><div class="art-dot-grid"></div>
     </div>
   </section>
   <section class="metrics" aria-label="Study progress">

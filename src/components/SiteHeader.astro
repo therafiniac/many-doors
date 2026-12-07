@@ -1,10 +1,23 @@
 ---
 import { brand } from '../catalog.mjs';
 
+interface Props {
+  prefix: string;
+}
+
 const { prefix } = Astro.props;
+const home = prefix + 'index.html';
 ---
-<header class="site-header"><div class="wrap header-inner">
-  <a class="wordmark" href={prefix + 'index.html'}><img src={prefix + 'assets/many-doors-logo.svg'} width="40" height="40" alt="">Many Doors</a>
-  <a class="tool-menu-trigger" href={prefix + 'directory.html'} data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
-  <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
-</div></header>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href={home}><img src={prefix + 'assets/many-doors-logo.svg'} width="40" height="40" alt="">Many Doors</a>
+    <nav aria-label="Main navigation">
+      <a class="tool-menu-trigger" href={prefix + 'directory.html'} data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
+      <a href={home + '?view=courses#explore'}>Courses</a>
+      <a href={prefix + 'collections.html'}>Collections</a>
+      <a href={home + '#progress'}>My progress</a>
+      <a href={prefix + 'contribute.html'}>Contribute</a>
+    </nav>
+    <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
+  </div>
+</header>

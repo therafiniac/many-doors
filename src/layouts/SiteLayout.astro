@@ -1,5 +1,5 @@
 ---
-import { brand } from '../catalog.mjs';
+import SiteHeader from '../components/SiteHeader.astro';
 import ToolMenu from '../components/ToolMenu.astro';
 import '../navigation.css';
 
@@ -23,8 +23,9 @@ const { title, description, prefix, experience, theme = '#101328' } = Astro.prop
     <title>{title}</title>
     <link rel="icon" href={prefix + 'assets/many-doors-logo.svg'} type="image/svg+xml">
   </head>
-  <body data-support={brand.support} data-experience={experience}>
+  <body data-experience={experience}>
     <a class="skip" href="#content">Skip to content</a>
+    <SiteHeader prefix={prefix} />
     <slot />
     <ToolMenu prefix={prefix} />
   </body>

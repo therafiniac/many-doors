@@ -1,19 +1,31 @@
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { EncryptedPDFError, PDFBool, PDFDocument, PDFName, PDFRef, StandardFonts, rgb } from 'pdf-lib';
 import { $ } from '../app/playground-ui.mjs';
-import { downloadBrowserFile } from '../app/browser-output.mjs';
 
 const fileInput = $('#pdf-file');
 const pageList = $('#pdf-pages');
 const status = $('#pdf-status');
 const save = $('#pdf-export');
+const download = $('#pdf-download');
+const previewStatus = $('#pdf-preview-status');
 const reset = $('#pdf-reset');
 const maxBytes = 50_000_000;
 const maxPages = 100;
 let documentState;
 let request = 0;
 let previewTask;
+let downloadUrl;
+let exportVersion = 0;
+
+function clearDownload() {
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = undefined;
+  download.hidden = true;
+  download.removeAttribute('href');
+  exportVersion++;
+}
 
 function syncPages() {
+  clearDownload();
   const selected = documentState.pages.filter(page => page.selected).length;
   for (const [index, page] of documentState.pages.entries()) {
     page.up.disabled = index === 0;
@@ -75,6 +87,12 @@ function makePage(index) {
   return page;
 }
 
+function showPreviewError(token) {
+  if (token !== request) return;
+  previewStatus.textContent = 'Some page previews could not be drawn. You can still select, reorder, and export pages.';
+  previewStatus.hidden = false;
+}
+
 async function showThumbnails(bytes, pages, token) {
   let task;
   try {
@@ -90,11 +108,11 @@ async function showThumbnails(bytes, pages, token) {
         page.canvas.hidden = false;
         page.placeholder.hidden = true;
       } catch {
-        // Page labels and export stay usable when a thumbnail cannot be drawn.
+        showPreviewError(token);
       }
     }
   } catch {
-    // Rendering is optional. The page controls operate on the original PDF.
+    showPreviewError(token);
   } finally {
     if (task && previewTask === task) {
       previewTask = undefined;
@@ -103,15 +121,21 @@ async function showThumbnails(bytes, pages, token) {
   }
 }
 
-async function openPdf(read, name) {
+async function openPdf(read, name, size) {
   const token = ++request;
   if (previewTask) {
     void previewTask.destroy().catch(() => {});
     previewTask = undefined;
   }
   documentState = undefined;
+  clearDownload();
+  previewStatus.hidden = true;
   pageList.replaceChildren();
   save.disabled = reset.disabled = true;
+  if (size !== undefined && (!size || size > maxBytes)) {
+    status.textContent = 'Choose a nonempty PDF up to 50 MB.';
+    return;
+  }
   status.textContent = 'Opening PDF…';
   try {
     const bytes = await read();
@@ -123,14 +147,23 @@ async function openPdf(read, name) {
       status.textContent = 'Choose a PDF with 1 to ' + maxPages + ' pages.';
       return;
     }
+    const form = source.catalog.AcroForm();
+    if (form?.has(PDFName.of('XFA'))) {
+      status.textContent = 'This PDF uses an XFA form. Save a flattened copy in your PDF viewer and try again.';
+      return;
+    }
     const pages = source.getPageIndices().map(makePage);
-    documentState = { source, name, pages, exporting: false };
+    const hasForm = Boolean(form && source.getForm().getFields().length);
+    documentState = { bytes, source, name, pages, hasForm, exporting: false };
     pageList.append(...pages.map(page => page.row));
     reset.disabled = false;
     syncPages();
     void showThumbnails(bytes.slice(), [...pages], token);
-  } catch {
-    if (token === request) status.textContent = 'This PDF could not be opened. Try a valid, unlocked PDF.';
+  } catch (error) {
+    if (token !== request) return;
+    status.textContent = error instanceof EncryptedPDFError
+      ? 'This PDF is password-protected. Open an unlocked copy to extract its pages.'
+      : 'This file could not be read as a PDF. Try another copy.';
   }
 }
 
@@ -150,11 +183,8 @@ async function samplePdf() {
 fileInput.addEventListener('change', () => {
   const [file] = fileInput.files;
   if (!file) return;
-  if (!file.size || file.size > maxBytes) {
-    status.textContent = 'Choose a nonempty PDF up to 50 MB.';
-    return;
-  }
-  openPdf(async () => new Uint8Array(await file.arrayBuffer()), file.name);
+  fileInput.value = '';
+  openPdf(async () => new Uint8Array(await file.arrayBuffer()), file.name, file.size);
 });
 $('#pdf-sample').addEventListener('click', () => {
   fileInput.value = '';
@@ -168,26 +198,63 @@ reset.addEventListener('click', () => {
   }
   syncPages();
 });
+function flattenForm(source) {
+  const form = source.getForm();
+  if (form.acroForm.dict.lookup(PDFName.of('NeedAppearances')) === PDFBool.True) {
+    for (const field of form.getFields()) form.markFieldAsDirty(field.ref);
+  }
+  form.flatten();
+  for (const page of source.getPages()) {
+    const annotations = page.node.Annots();
+    if (!annotations) continue;
+    // Some form widgets leave a reference to an object deleted during flattening.
+    for (let index = annotations.size() - 1; index >= 0; index--) {
+      const annotation = annotations.get(index);
+      if (annotation instanceof PDFRef && !source.context.lookup(annotation)) annotations.remove(index);
+    }
+    if (!annotations.size()) page.node.delete(PDFName.of('Annots'));
+  }
+}
+
 save.addEventListener('click', async () => {
   const current = documentState;
   const indices = current.pages.filter(page => page.selected).map(page => page.index);
   if (!indices.length || current.exporting) return;
+  clearDownload();
+  const version = exportVersion;
   current.exporting = true;
   save.disabled = true;
   status.textContent = 'Preparing download…';
   try {
     const output = await PDFDocument.create();
-    const pages = await output.copyPages(current.source, indices);
+    let source = current.source;
+    if (current.hasForm) {
+      source = await PDFDocument.load(current.bytes);
+      flattenForm(source);
+    }
+    const pages = await output.copyPages(source, indices);
     for (const page of pages) output.addPage(page);
     const bytes = await output.save();
-    if (current !== documentState) return;
-    const name = current.name.replace(/\.pdf$/i, '') + '-selected.pdf';
-    downloadBrowserFile(name, bytes, 'application/pdf');
-    status.textContent = 'Downloaded ' + pages.length + (pages.length === 1 ? ' page.' : ' pages.');
+    if (current !== documentState || version !== exportVersion) return;
+    downloadUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    download.href = downloadUrl;
+    download.download = current.name.replace(/\.pdf$/i, '') + '-selected.pdf';
+    download.hidden = false;
+    download.click();
+    status.textContent = 'Your ' + pages.length + '-page PDF is ready. '
+      + 'Use Save PDF if the download didn’t start.'
+      + (current.hasForm ? ' Form values are printed into the exported pages.' : '');
   } catch {
-    if (current === documentState) status.textContent = 'The selection could not be exported. Try fewer pages.';
+    if (current === documentState && version === exportVersion) {
+      status.textContent = current.hasForm
+        ? 'The filled form could not be saved. Try exporting a flattened copy from your PDF viewer first.'
+        : 'The selection could not be exported. Try a different PDF or fewer pages.';
+    }
   } finally {
     current.exporting = false;
     if (current === documentState) save.disabled = !current.pages.some(page => page.selected);
   }
+});
+window.addEventListener('pagehide', event => {
+  if (!event.persisted && downloadUrl) URL.revokeObjectURL(downloadUrl);
 });
