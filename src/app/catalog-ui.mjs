@@ -92,7 +92,7 @@ function showResume() {
       if (done || underway) {
         const action = card.querySelector('.card-action');
         action.textContent = 'Resume course';
-        action.setAttribute('aria-label', 'Resume course · ' + card.querySelector('h3').textContent.trim());
+        card.querySelector('.catalog-card-link').setAttribute('aria-label', 'Resume course · ' + card.querySelector('h3').textContent.trim());
       }
       if (done) card.querySelector('.progress-caption').textContent = done + (done === 1 ? ' mission completed' : ' missions completed');
     } catch {

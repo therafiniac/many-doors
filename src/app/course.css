@@ -119,6 +119,8 @@ button:disabled { cursor: default; }
 .text-link svg { width: 15px; height: 15px; }
 .domains, .test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
 .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.domain-card:is(:hover, :focus-visible) { border-color: var(--blue); }
+.domain-card:is(:hover, :focus-visible) .text-link { text-decoration: underline; text-underline-offset: 3px; }
 .domain-card { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 17px; }
 .card-top { display: flex; gap: 7px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .pill { display: inline-flex; align-items: center; border: 1px solid #394967; border-radius: 100px; padding: 4px 8px; background: #222e47; color: #d0daf2; font-size: .77rem; font-weight: 580; line-height: 1.25; }

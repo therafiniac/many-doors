@@ -1,0 +1,36 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Edit the sample</h2>
+    <p>Move any value between 0 and 100. Use the sliders with a mouse, touch, or arrow keys.</p>
+    <div class="lab-actions"><button class="button button-subtle" id="stats-sample" type="button">Try an example</button></div>
+    <div class="field-list stats-controls" id="stats-controls">
+      <label>Value 1 <output for="stats-value-1">12</output><input type="range" id="stats-value-1" min="0" max="100" value="12"></label>
+      <label>Value 2 <output for="stats-value-2">18</output><input type="range" id="stats-value-2" min="0" max="100" value="18"></label>
+      <label>Value 3 <output for="stats-value-3">20</output><input type="range" id="stats-value-3" min="0" max="100" value="20"></label>
+      <label>Value 4 <output for="stats-value-4">24</output><input type="range" id="stats-value-4" min="0" max="100" value="24"></label>
+      <label>Value 5 <output for="stats-value-5">26</output><input type="range" id="stats-value-5" min="0" max="100" value="26"></label>
+    </div>
+    <form id="stats-experiment" class="field-list">
+      <h2>Predict what 100 will change</h2>
+      <label>Which will move farther from its current value?
+        <select id="stats-prediction" required>
+          <option value="">Choose a prediction</option>
+          <option value="mean">The mean</option>
+          <option value="median">The median</option>
+          <option value="tie">Both by the same amount</option>
+        </select>
+      </label>
+      <button class="button button-bright" type="submit">Add 100 and check</button>
+    </form>
+  </section>
+  <section class="prose-panel">
+    <h2>See the distribution</h2>
+    <div class="stats-chart" id="stats-chart" aria-hidden="true"></div>
+    <p class="stats-axis" aria-hidden="true"><span>0</span><span>100</span></p>
+    <p id="stats-values"></p>
+    <dl class="result-list" id="stats-summary"></dl>
+    <p class="lab-note">The mean uses every value. The median is the middle of the sorted values. Standard deviation measures spread around the mean.</p>
+    <p class="lab-message" id="stats-feedback" role="status"></p>
+    <div class="lab-actions"><button class="button button-subtle" id="stats-remove" type="button" hidden>Remove added 100</button></div>
+  </section>
+</div>
