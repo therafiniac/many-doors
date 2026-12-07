@@ -9,10 +9,11 @@ import '../styles.css';
 import '../platform.css';
 
 const entries = await getExperiences();
+const toolsFirst = [...entries.filter(entry => entry.kind === 'tool'), ...entries.filter(entry => entry.kind === 'course')];
 const categories = [...new Set(entries.map(entry => entry.category))].sort();
 const description = 'Practice a subject with an interactive course or use an everyday tool right in your browser.';
 ---
-<SiteLayout title="Many Doors — Learn by doing" description={description} prefix="./">
+<SiteLayout title="Many Doors — Interactive courses and everyday tools" description={description} prefix="./">
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="40" height="40" alt="">Many Doors</a>
@@ -28,11 +29,11 @@ const description = 'Practice a subject with an interactive course or use an eve
   <main id="content">
     <section class="hero wrap">
       <div class="hero-copy">
-        <h1>Open a door.<br><em>Learn by doing.</em></h1>
+        <h1>Practice a skill.<br><em>Get things done.</em></h1>
         <p>Practice a new skill with an interactive course or use an everyday tool to get something done.</p>
         <div class="hero-links">
           <a class="button button-bright" href="./directory.html" data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Browse all tools</a>
-          <a class="button button-subtle" href="./collections.html">Browse collections</a>
+          <a class="button button-subtle" href="#explore" id="browse-courses">Browse courses</a>
         </div>
       </div>
       <div class="hero-visual"><img src="./assets/doorways.webp" alt="" width="960" height="640" fetchpriority="high"></div>
@@ -43,17 +44,27 @@ const description = 'Practice a subject with an interactive course or use an eve
         <label class="search"><span class="visually-hidden">Search the collection</span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="search" placeholder="Find an experience"></label>
       </div>
       <div class="catalog-controls"><div class="filters" role="group" aria-label="Filter experiences">
-        <button type="button" aria-pressed="true" data-filter="all">All experiences</button>
-        <button type="button" aria-pressed="false" data-filter="course">Courses</button>
         <button type="button" aria-pressed="false" data-filter="tool">Tools</button>
+        <button type="button" aria-pressed="false" data-filter="course">Courses</button>
+        <button type="button" aria-pressed="true" data-filter="all">All experiences</button>
         <button type="button" aria-pressed="false" data-filter="everyday">Everyday tools</button>
         <button type="button" aria-pressed="false" data-filter="saved">Saved</button>
       </div>
-      <label class="category-picker"><span class="visually-hidden">Filter by category</span>
-        <select id="catalog-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
-      </label></div>
+      <div class="catalog-pickers">
+        <label><span class="visually-hidden">Filter by category</span>
+          <select id="catalog-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
+        </label>
+        <label>Sort
+          <select id="catalog-sort">
+            <option value="tools-first">Tools first</option>
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="category">Category</option>
+          </select>
+        </label>
+      </div></div>
       <p class="visually-hidden" id="results-count" role="status"></p>
-      <div class="cards" id="cards">{entries.map(entry => <CatalogCard entry={entry} />)}</div>
+      <div class="cards" id="cards">{toolsFirst.map(entry => <CatalogCard entry={entry} />)}</div>
       <div class="empty" id="empty" hidden><h3>No experiences match</h3><p>Try another search or clear the filters.</p><button class="button button-subtle" type="button" id="clear">Clear filters</button></div>
     </section>
     <section id="progress" class="wrap" aria-labelledby="progress-title">

@@ -1,16 +1,19 @@
 # Many Doors
 
-An open collection of interactive experiences.
+**Practice a skill. Get things done.**
+
+Many Doors is an open-source collection of interactive courses, hands-on practice, and practical browser tools. Work through a course at your own pace, or open a tool to finish an everyday task.
 
 - **AZ-900 Mission Lab** covers Microsoft's Azure Fundamentals syllabus with 14 missions, browser simulations, spaced review, and a timed mock exam.
 - **JavaScript Fundamentals** starts with three missions on values, conditions, and arrays.
 - **Playgrounds** cover color contrast, CSS layouts, probability, Git branching, rhythm, map scale, and the JavaScript event loop. **Everyday tools** can split a bill, estimate paint, resize a recipe, or convert measurements. **Memory Match** offers three board sizes and personal records.
-- **My progress** collects challenge XP, levels, and badges. Challenges and course milestones give XP once.
 - **Planning and productivity** include time zones, weighted decisions, a focus timer, printable checklists, and a text workbench.
 - **More everyday tools** cover checkout prices, monthly budgets, fuel estimates, and drawing a random choice.
 - **Study and play** include editable flashcards, Typing Sprint, and Number Target. Use the category picker and save favorites for frequent use.
 - **Explore tools** opens a wide, searchable navigation menu grouped by purpose. It works from the catalog, courses, and playgrounds. The full directory is also available as a separate list.
 - **Additional tools** cover date math, shift hours, package prices, savings arithmetic, percentages, weighted grades, aspect ratios, JSON, CSV, and image resizing.
+
+Optional challenges and course milestones earn XP. Favorites, course progress, and challenge rewards are saved in your browser.
 
 ## Tech stack
 
