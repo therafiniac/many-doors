@@ -1,4 +1,5 @@
 import { $ } from './playground-ui.mjs';
+import { copyBrowserText } from './browser-output.mjs';
 
 const sizes = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 export function fileSize(bytes) {
@@ -15,6 +16,8 @@ export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxByte
   const input = $('#source-files');
   const list = $('#file-order');
   const output = $('#file-results');
+  const outputText = $('#file-output-text');
+  const copy = $('#file-copy');
   const status = $('#file-status');
   const submit = $('button[type="submit"]', form);
   const urls = [];
@@ -24,7 +27,19 @@ export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxByte
   function clearOutput() {
     urls.splice(0).forEach(url => URL.revokeObjectURL(url));
     output.replaceChildren();
+    if (outputText) {
+      outputText.value = '';
+      outputText.hidden = true;
+      copy?.setAttribute('hidden', '');
+    }
   }
+
+  copy?.addEventListener('click', async () => {
+    const value = outputText?.value;
+    if (!value) return;
+    const copied = await copyBrowserText(value, outputText);
+    if (outputText.value === value) status.textContent = copied ? 'Copied.' : 'Output selected. Use your device’s Copy command.';
+  });
 
   function showFiles(focus) {
     if (!list) return;
@@ -90,6 +105,12 @@ export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxByte
     status.textContent = 'Processing files…';
     try {
       const result = await process(files, values, message => { status.textContent = message; });
+      if (result.preview) output.append(result.preview);
+      if (outputText && result.text) {
+        outputText.value = result.text;
+        outputText.hidden = false;
+        copy?.removeAttribute('hidden');
+      }
       for (const { name, blob } of result.downloads) {
         const link = document.createElement('a');
         const url = URL.createObjectURL(blob);

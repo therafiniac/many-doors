@@ -13,7 +13,7 @@ const type = entry.playground ? 'playground' : entry.kind;
 const action = 'Open ' + type;
 const thumbnail = art[entry.theme as keyof typeof art];
 ---
-<article class="catalog-card" data-kind={entry.kind} data-type={type} data-order={entry.order} data-id={entry.id} data-category={entry.category}>
+<article class="catalog-card" data-kind={entry.kind} data-type={type} data-id={entry.id} data-category={entry.category}>
   <a class="catalog-card-link" href={href} aria-label={action + ' · ' + entry.title}>
     <div class:list={['thumb', 'thumb-' + entry.theme]} aria-hidden="true" set:html={thumbnail}></div>
     <div class="card-content">

@@ -1,0 +1,20 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Page numbers</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose a PDF <input type="file" id="source-files" accept=".pdf,application/pdf"></label>
+        <label>Start numbering at <input name="start" type="number" min="1" max="9999" value="1" required></label>
+        <label>Position <select name="position"><option value="bottom">Bottom center</option><option value="top">Top center</option></select></label>
+        <button class="button button-bright" type="submit" disabled>Add page numbers</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Numbers are printed on every page. Use an unlocked PDF up to 50 MB and 100 pages. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose a PDF to number.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

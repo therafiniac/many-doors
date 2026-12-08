@@ -15,7 +15,7 @@ export function mountImageEditor(mode) {
   const submit = $('button[type="submit"]', form);
   const format = $('[name="format"]', settings);
   const quality = $('[name="quality"]', settings);
-  const crop = mode === 'crop' ? mountCrop($('#crop-area')) : null;
+  const region = mode === 'crop' || mode === 'blur' ? mountRegion($('#crop-area')) : null;
   let source;
   let outputUrl;
   let revision = 0;
@@ -50,7 +50,7 @@ export function mountImageEditor(mode) {
         format.value = file.type === 'image/png' ? 'image/webp' : 'image/png';
         quality.disabled = format.value === 'image/png';
       }
-      if (crop) crop.open(image);
+      if (region) region.open(image);
       else sourceFrame.replaceChildren(image);
       sourceFrame.hidden = settings.disabled = submit.disabled = false;
       status.textContent = image.naturalWidth + ' × ' + image.naturalHeight + ' px · ' + fileSize(file.size);
@@ -73,9 +73,9 @@ export function mountImageEditor(mode) {
     clearOutput();
     const token = ++revision;
     const { file, image } = source;
-    const selection = crop?.selection() ?? [0, 0, image.naturalWidth, image.naturalHeight];
+    const selection = region?.selection() ?? [0, 0, image.naturalWidth, image.naturalHeight];
     if (selection.some(value => !Number.isInteger(value))) {
-      status.textContent = 'Enter a crop rectangle within the image.';
+      status.textContent = 'Enter a rectangle within the image.';
       return;
     }
     const [left, top, width, height] = selection;
@@ -84,8 +84,8 @@ export function mountImageEditor(mode) {
     const swap = angle === 90 || angle === 270;
     const type = values.get('format');
     const canvas = document.createElement('canvas');
-    canvas.width = swap ? height : width;
-    canvas.height = swap ? width : height;
+    canvas.width = mode === 'blur' ? image.naturalWidth : swap ? height : width;
+    canvas.height = mode === 'blur' ? image.naturalHeight : swap ? width : height;
     submit.disabled = true;
     status.textContent = 'Preparing image…';
     try {
@@ -95,15 +95,20 @@ export function mountImageEditor(mode) {
         context.fillStyle = '#fff';
         context.fillRect(0, 0, canvas.width, canvas.height);
       }
-      context.translate(canvas.width / 2, canvas.height / 2);
-      context.scale(values.has('flip-x') ? -1 : 1, values.has('flip-y') ? -1 : 1);
-      context.rotate(angle * Math.PI / 180);
-      context.drawImage(image, left, top, width, height, -width / 2, -height / 2, width, height);
+      if (mode === 'blur') {
+        context.drawImage(image, 0, 0);
+        blurRegion(context, image, selection, Number(values.get('blur')), type === 'image/jpeg');
+      } else {
+        context.translate(canvas.width / 2, canvas.height / 2);
+        context.scale(values.has('flip-x') ? -1 : 1, values.has('flip-y') ? -1 : 1);
+        context.rotate(angle * Math.PI / 180);
+        context.drawImage(image, left, top, width, height, -width / 2, -height / 2, width, height);
+      }
       const blob = await encodeImage(canvas, type, Number(values.get('quality') ?? 90) / 100);
       if (token !== revision) return;
       outputUrl = URL.createObjectURL(blob);
       resultImage.src = download.href = outputUrl;
-      const suffix = { crop: '-cropped', rotate: '-rotated', convert: '-converted' }[mode];
+      const suffix = { crop: '-cropped', rotate: '-rotated', convert: '-converted', blur: '-blurred' }[mode];
       download.download = fileStem(file.name) + suffix + '.' + imageExtensions[type];
       resultFrame.hidden = download.hidden = false;
       putRows(details, [
@@ -123,7 +128,22 @@ export function mountImageEditor(mode) {
   window.addEventListener('pagehide', event => { if (!event.persisted) clearOutput(); });
 }
 
-function mountCrop(area) {
+function blurRegion(context, image, [left, top, width, height], strength, opaque) {
+  // Average nearby pixels by downsampling the selected region, then interpolate smoothly.
+  const sample = document.createElement('canvas');
+  sample.width = Math.max(1, Math.ceil(width / strength));
+  sample.height = Math.max(1, Math.ceil(height / strength));
+  const sampling = sample.getContext('2d');
+  sampling.imageSmoothingQuality = 'high';
+  sampling.drawImage(image, left, top, width, height, 0, 0, sample.width, sample.height);
+  context.clearRect(left, top, width, height);
+  if (opaque) context.fillRect(left, top, width, height);
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(sample, left, top, width, height);
+  sample.width = sample.height = 0;
+}
+
+function mountRegion(area) {
   const rectangle = $('#crop-box');
   const fields = ['left', 'top', 'width', 'height'].map(name => $('#crop-' + name));
   let image;

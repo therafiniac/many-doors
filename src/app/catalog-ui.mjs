@@ -1,5 +1,8 @@
 import { createSearchIndex, searchCatalog } from './catalog-search.mjs';
 import { setupCatalogSuggestions } from './catalog-suggestions.mjs';
+import { experienceScore, gameStorage, readWins } from './game-progress.mjs';
+import { recentExperiences, recentExperiencesKey } from './recent-experiences.mjs';
+import { enhanceCatalogPicker } from './catalog-picker.mjs';
 
 const search = document.querySelector('#search');
 const filters = [...document.querySelectorAll('[data-filter]')];
@@ -23,6 +26,8 @@ const resultsCount = document.querySelector('#results-count');
 const categoryPicker = document.querySelector('#catalog-category');
 const categoryControl = document.querySelector('#catalog-category-control');
 const sortPicker = document.querySelector('#catalog-sort');
+const syncCategoryPicker = enhanceCatalogPicker(categoryPicker);
+const syncSortPicker = enhanceCatalogPicker(sortPicker);
 const more = document.querySelector('#catalog-more');
 const showMore = document.querySelector('#show-more');
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
@@ -35,13 +40,24 @@ const sortComparators = {
 };
 const savedPrefix = 'many-doors:saved:v1:';
 const savedInSession = new Map();
-const views = new Map([['tools', 'tool'], ['courses', 'course'], ['all', 'all'], ['playgrounds', 'playground'], ['saved', 'saved']]);
-let browseView = views.get(new URLSearchParams(location.search).get('view')) ?? 'tool';
+const views = new Map([['tools', 'tool'], ['courses', 'course'], ['all', 'all'], ['playgrounds', 'playground'], ['saved', 'saved'], ['recent', 'recent']]);
+const initialParams = new URLSearchParams(location.search);
+let browseView = views.get(initialParams.get('view')) ?? 'tool';
 let selectedFilter = browseView;
+const initialCategory = initialParams.get('category');
+if (browseView === 'tool' && [...categoryPicker.options].some(option => option.value === initialCategory)) {
+  categoryPicker.value = initialCategory;
+}
 let searching = false;
 let pageSize = cardsPerBatch();
 let batches = 1;
 let orderedCards = cards;
+let recentOrder = new Map();
+
+function refreshRecent() {
+  recentOrder = new Map(recentExperiences().map((id, index) => [id, index]));
+}
+refreshRecent();
 
 function cardsPerBatch() {
   const columns = Number(getComputedStyle(grid).getPropertyValue('--catalog-columns')) || 1;
@@ -87,6 +103,7 @@ syncSavedCards();
 
 function matchesView(card) {
   if (selectedFilter === 'saved') return isSaved(card.dataset.id);
+  if (selectedFilter === 'recent') return recentOrder.has(card.dataset.id);
   return selectedFilter === 'all' || selectedFilter === card.dataset.type;
 }
 
@@ -99,7 +116,10 @@ function filterCatalog() {
   categoryControl.hidden = selectedFilter !== 'tool';
   if (categoryControl.hidden) categoryPicker.value = '';
   const matches = (query ? resultsFor(query) : cards).filter(matchesFilters);
-  const compare = sortComparators[sortPicker.value];
+  const latestFirst = selectedFilter === 'recent' && !query;
+  const compare = sortComparators[sortPicker.value] ?? (latestFirst
+    ? (first, second) => recentOrder.get(first.dataset.id) - recentOrder.get(second.dataset.id)
+    : undefined);
   if (compare) matches.sort(compare);
 
   const displayed = matches.slice(0, pageSize * batches);
@@ -116,15 +136,19 @@ function filterCatalog() {
 
   const count = matches.length;
   const nothingSaved = selectedFilter === 'saved' && !cards.some(matchesView);
+  const nothingRecent = selectedFilter === 'recent' && !cards.some(matchesView);
   empty.hidden = count !== 0;
-  emptyTitle.textContent = nothingSaved ? 'Nothing saved yet' : 'No results found';
-  emptyMessage.textContent = nothingSaved ? 'Use the star on a card to save it here.' : 'Try another search or clear the filters.';
-  clearFilters.hidden = nothingSaved;
+  emptyTitle.textContent = nothingSaved ? 'Nothing saved yet' : nothingRecent ? 'Nothing used yet' : 'No results found';
+  emptyMessage.textContent = nothingSaved ? 'Use the star on a card to save it here.'
+    : nothingRecent ? 'Open a tool, course, or playground and it will appear here.' : 'Try another search or clear the filters.';
+  clearFilters.hidden = nothingSaved || nothingRecent;
   more.hidden = displayed.length === count;
   resultsCount.textContent = displayed.length < count ? displayed.length + ' of ' + count + ' results'
     : count + (count === 1 ? ' result' : ' results');
-  sortPicker.options[0].textContent = query ? 'Best match' : 'Featured first';
+  sortPicker.options[0].textContent = query ? 'Best match' : latestFirst ? 'Most recent first' : 'Featured first';
   sortPicker.disabled = count < 2;
+  syncCategoryPicker();
+  syncSortPicker();
   for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.filter === selectedFilter));
   return displayed;
 }
@@ -138,7 +162,7 @@ function syncSearchView() {
   const hasQuery = Boolean(search.value.trim());
   if (hasQuery === searching) return;
   searching = hasQuery;
-  selectedFilter = searching && browseView !== 'saved' ? 'all' : browseView;
+  selectedFilter = searching && !['saved', 'recent'].includes(browseView) ? 'all' : browseView;
 }
 
 search.addEventListener('input', () => {
@@ -157,8 +181,18 @@ showMore.addEventListener('click', () => {
   filterCatalog()[firstNew]?.querySelector('.catalog-card-link').focus();
 });
 window.addEventListener('storage', event => {
+  if (event.key === null || event.key.startsWith(gameStorage + ':')) showChallengeProgress();
+  if (event.key === null || event.key === recentExperiencesKey) {
+    refreshRecent();
+    filterCatalog();
+  }
   if (event.key !== null && !event.key.startsWith(savedPrefix)) return;
   syncSavedCards();
+  filterCatalog();
+});
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  refreshRecent();
   filterCatalog();
 });
 for (const filter of filters) {
@@ -194,6 +228,15 @@ clearFilters.addEventListener('click', () => {
   search.focus();
 });
 
+function showChallengeProgress() {
+  const wins = readWins();
+  for (const card of cards) {
+    if (card.dataset.kind !== 'tool') continue;
+    const { earned, total } = experienceScore(card.dataset.id, wins);
+    if (total) card.querySelector('.progress-caption').textContent = earned + ' of ' + total + ' challenges';
+  }
+}
+
 function showResume() {
   for (const card of cards.filter(entry => entry.dataset.kind === 'course')) {
     const id = card.dataset.id;
@@ -214,6 +257,7 @@ function showResume() {
   }
 }
 showResume();
+showChallengeProgress();
 filterCatalog();
 new ResizeObserver(() => {
   const next = cardsPerBatch();
@@ -223,6 +267,7 @@ new ResizeObserver(() => {
 }).observe(grid);
 window.addEventListener('pageshow', () => {
   showResume();
+  showChallengeProgress();
   syncSearchView();
   syncSavedCards();
   filterCatalog();

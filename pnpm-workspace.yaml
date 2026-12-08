@@ -1,5 +1,7 @@
 allowBuilds:
   esbuild: true
+  # OCR ships a prebuilt worker. Its postinstall only prints a sponsorship message.
+  tesseract.js: false
 
 # The PDF viewer uses browser canvas and streams.
 overrides:

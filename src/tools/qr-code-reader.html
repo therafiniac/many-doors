@@ -1,0 +1,20 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>QR code image</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source image</legend>
+        <label>Choose a PNG, JPG, or WebP image <input id="source-files" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"></label>
+        <button class="button button-bright" type="submit" disabled>Read QR code</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use a screenshot or photo up to 20 MB and 36 megapixels. The image stays in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Decoded content</h2>
+    <p id="file-status" class="lab-message" role="status">Choose an image containing a QR code.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+    <textarea id="file-output-text" class="file-output-text" aria-label="Decoded QR content" rows="5" readonly hidden></textarea>
+    <div class="lab-actions"><button id="file-copy" class="button button-bright" type="button" hidden>Copy decoded content</button></div>
+  </section>
+</div>

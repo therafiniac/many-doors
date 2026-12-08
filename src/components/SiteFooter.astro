@@ -1,0 +1,60 @@
+---
+import { brand } from '../catalog.mjs';
+
+interface Props {
+  prefix: string;
+  supportWidget?: boolean;
+}
+
+const { prefix, supportWidget = false } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href={prefix + 'index.html'}>
+      <img src={prefix + 'assets/many-doors-logo.svg'} width="33" height="33" alt="">
+      Many Doors
+    </a>
+    <nav aria-label="Footer navigation">
+      <a href={prefix + 'directory.html'}>Full directory</a>
+      <a href={prefix + 'request.html'}>Request a tool</a>
+      <a id="contribute" href={prefix + 'contribute.html'}>Contribute</a>
+    </nav>
+    {supportWidget
+      ? <iframe src={prefix + 'support-widget.html'} title="Support Many Doors on Ko-fi" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" width="226" height="51"></iframe>
+      : <a class="footer-support" href={brand.support} target="_blank" rel="noopener">Support on Ko-fi</a>}
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-block-start: auto; border-block-start: 1px solid var(--layout-rule); }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: var(--layout-tracks);
+    align-items: center;
+    width: var(--site-content-width);
+    min-height: 76px;
+    margin-inline: auto;
+    padding-block: 12px;
+    gap: 12px var(--layout-gap);
+  }
+  .footer-brand { grid-column: span 3; justify-self: start; display: inline-flex; align-items: center; gap: 8px; font-weight: 760; white-space: nowrap; }
+  .footer-brand img { flex: none; }
+  .footer-inner nav {
+    grid-column: span 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+    margin-inline-start: calc(var(--layout-gap) / -2);
+    padding-inline-start: calc(var(--layout-gap) / 2);
+    border-inline-start: 1px solid var(--layout-rule);
+  }
+  .footer-inner > :is(iframe, .footer-support) { grid-column: span 3; justify-self: end; }
+  .footer-inner nav a { color: var(--muted); font-size: .9rem; padding-block: 7px; }
+  .footer-inner nav a:hover { color: inherit; text-decoration: underline; }
+  .footer-support { color: #edf89b; font-size: .9rem; font-weight: 690; padding-block: 7px; }
+  .footer-support:hover { text-decoration: underline; }
+  .footer-inner iframe { display: block; max-width: 100%; border: 0; background: transparent; }
+  @media (max-width: 735px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 5px; padding-block: 15px; }
+    .footer-inner > :is(.footer-brand, nav, iframe, .footer-support) { grid-column: 1; justify-self: start; }
+    .footer-inner nav { gap: 4px 15px; margin: 0; padding: 0; border: 0; }
+  }
+  @media print { .site-footer { display: none; } }
+</style>

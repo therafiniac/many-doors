@@ -89,7 +89,7 @@ export function submitTest(progress, now = Date.now()) {
   const stats = domains.map(domain => {
     const entries = results.filter(item => byQuestion.get(item.id).domain === domain.id);
     return { id: domain.id, total: entries.length, correct: entries.filter(item => item.correct).length };
-  });
+  }).filter(stat => stat.total);
   progress.latest = { mode: test.mode, results, stats, date: now };
   progress.test = null;
   return progress.latest;

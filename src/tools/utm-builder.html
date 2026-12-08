@@ -1,0 +1,24 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Campaign details</h2>
+    <form id="utm-form" class="field-list">
+      <label>Website URL <input type="url" class="tool-text-input" name="url" placeholder="https://example.com/page" maxlength="4000" required></label>
+      <div class="field-pairs">
+        <label>Source <input class="tool-text-input" name="source" placeholder="newsletter" maxlength="150" required></label>
+        <label>Medium <input class="tool-text-input" name="medium" placeholder="email" maxlength="150" required></label>
+      </div>
+      <label>Campaign <input class="tool-text-input" name="campaign" placeholder="winter-launch" maxlength="150" required></label>
+      <div class="field-pairs">
+        <label>Term (optional) <input class="tool-text-input" name="term" maxlength="150"></label>
+        <label>Content (optional) <input class="tool-text-input" name="content" placeholder="hero-link" maxlength="150"></label>
+      </div>
+      <button class="button button-bright" type="submit">Build campaign URL</button>
+    </form>
+  </section>
+  <section class="prose-panel">
+    <h2>Campaign URL</h2>
+    <p id="utm-status" class="lab-message" role="status">Enter a website URL and campaign details.</p>
+    <textarea id="utm-result" class="file-output-text" aria-label="Campaign URL" rows="4" readonly hidden></textarea>
+    <div class="lab-actions"><button id="utm-copy" class="button button-bright" type="button" hidden>Copy campaign URL</button></div>
+  </section>
+</div>

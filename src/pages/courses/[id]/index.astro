@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 ---
-<SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../" theme="#0d1425" experience={entry.id}>
+<SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../" experience={entry.id}>
   <div id="shell"></div>
   <noscript>Enable JavaScript to use the course.</noscript>
   <PageData id="course-data" value={courseDefinitions.get(entry.id)} />

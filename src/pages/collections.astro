@@ -8,7 +8,7 @@ const entries = new Map((await getExperiences()).map(entry => [entry.id, entry])
 const description = 'Follow a short set of tools to finish a real task.';
 ---
 <PlatformLayout title="Collections" heading="Collections" description={description}>
-  <div class="collections-grid">
+  <div class="collections-grid joined-grid">
     {collections.map(collection => (
       <section class="prose-panel collection-card" id={collection.id}>
         <h2>{collection.title}</h2><p>{collection.summary}</p>

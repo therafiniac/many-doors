@@ -12,8 +12,8 @@ export const catalog = [
   },
   {
     id: 'javascript', title: 'JavaScript Fundamentals', kind: 'course', category: 'Programming',
-    description: 'Start with values, conditions, and arrays. Change a few inputs and see what your code does.',
-    meta: '3 starter missions', theme: 'javascript',
+    description: 'Practice values, conditions, and arrays, then trace the event loop, closures, and shared objects.',
+    meta: '4 missions', theme: 'javascript',
   },
   {
     id: 'color-contrast', title: 'Color Contrast Lab', kind: 'tool', playground: true, category: 'Design',
@@ -54,6 +54,16 @@ export const catalog = [
     id: 'event-loop', title: 'JavaScript Event Loop Lab', kind: 'tool', playground: true, category: 'Programming',
     description: 'Predict what prints first, then step through synchronous code, microtasks, and timers.',
     meta: 'Live playground', theme: 'event',
+  },
+  {
+    id: 'objects-references', title: 'Objects & References Lab', kind: 'tool', playground: true, category: 'Programming',
+    description: 'Trace shared objects, reassignment, and shallow copies one line at a time.',
+    meta: 'Live playground', theme: 'git',
+  },
+  {
+    id: 'scope-closures', title: 'Scope & Closures Lab', kind: 'tool', playground: true, category: 'Programming',
+    description: 'Follow a variable lookup through nested scopes and see what a closure keeps after the outer function returns.',
+    meta: 'Live playground', theme: 'layout',
   },
   {
     id: 'bill-splitter', title: 'Split a Bill', kind: 'tool', category: 'Everyday tools',
@@ -121,6 +131,11 @@ export const catalog = [
     meta: 'Browser tool', theme: 'recipe',
   },
   {
+    id: 'text-diff', title: 'Compare Text', kind: 'tool', category: 'Productivity',
+    description: 'Compare two versions line by line and highlight additions and removals.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
     id: 'random-picker', title: 'Random Picker', kind: 'tool', category: 'Everyday tools',
     description: 'Draw from your own list of names or choices, with an option to avoid repeats.',
     meta: 'Browser tool', theme: 'probability',
@@ -181,8 +196,23 @@ export const catalog = [
     meta: 'Browser tool', theme: 'event',
   },
   {
+    id: 'file-checksum', title: 'File Checksum', kind: 'tool', category: 'Developer tools',
+    description: 'Calculate and verify a SHA-256, SHA-384, or SHA-512 checksum for a file.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
+    id: 'uuid-generator', title: 'UUID Generator', kind: 'tool', category: 'Developer tools',
+    description: 'Generate up to 100 random version 4 UUIDs and copy or download the list.',
+    meta: 'Browser tool', theme: 'number',
+  },
+  {
     id: 'csv-viewer', title: 'CSV Table Viewer', kind: 'tool', category: 'Productivity',
     description: 'Open or paste a CSV, TSV, or semicolon-delimited file and search it as a table.',
+    meta: 'Browser tool', theme: 'layout',
+  },
+  {
+    id: 'csv-cleaner', title: 'CSV Cleaner', kind: 'tool', category: 'Productivity',
+    description: 'Clean CSV and TSV files by trimming cells and removing blank or duplicate rows.',
     meta: 'Browser tool', theme: 'layout',
   },
   {
@@ -221,6 +251,36 @@ export const catalog = [
     meta: 'Browser tool', theme: 'layout',
   },
   {
+    id: 'pdf-ocr', title: 'OCR PDF to Text', kind: 'tool', category: 'PDF tools',
+    description: 'Extract English text from selected pages of a scanned PDF and save it as a text file.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
+    id: 'number-pdf', title: 'Add PDF Page Numbers', kind: 'tool', category: 'PDF tools',
+    description: 'Add page numbers to a PDF at the top or bottom, with a custom starting number.',
+    meta: 'Browser tool', theme: 'number',
+  },
+  {
+    id: 'rotate-pdf', title: 'Rotate PDF Pages', kind: 'tool', category: 'PDF tools',
+    description: 'Rotate every page or just the pages you select and download a new PDF.',
+    meta: 'Browser tool', theme: 'layout',
+  },
+  {
+    id: 'watermark-pdf', title: 'Watermark PDF', kind: 'tool', category: 'PDF tools',
+    description: 'Add a diagonal text watermark to selected pages of a PDF.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
+    id: 'extract-pdf-text', title: 'Extract PDF Text', kind: 'tool', category: 'PDF tools',
+    description: 'Save selectable text from chosen PDF pages to a text file.',
+    meta: 'Browser tool', theme: 'layout',
+  },
+  {
+    id: 'searchable-pdf', title: 'Make PDF Searchable', kind: 'tool', category: 'PDF tools',
+    description: 'Add a searchable English text layer to scanned PDF pages while keeping the original page images.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
     id: 'crop-image', title: 'Crop Image', kind: 'tool', category: 'Image tools',
     description: 'Drag a crop rectangle or enter exact pixel coordinates, then save your crop as PNG, JPG, or WebP.',
     meta: 'Browser tool', theme: 'layout',
@@ -236,14 +296,64 @@ export const catalog = [
     meta: 'Browser tool', theme: 'contrast',
   },
   {
+    id: 'blur-image', title: 'Blur Parts of an Image', kind: 'tool', category: 'Image tools',
+    description: 'Draw a rectangle over part of an image, adjust the blur strength, and preview the result.',
+    meta: 'Browser tool', theme: 'contrast',
+  },
+  {
+    id: 'strip-image-metadata', title: 'Strip Photo Metadata', kind: 'tool', category: 'Image tools',
+    description: 'Export fresh copies of photos without the original EXIF, GPS, or camera metadata.',
+    meta: 'Browser tool', theme: 'contrast',
+  },
+  {
+    id: 'batch-image', title: 'Batch Resize & Convert Images', kind: 'tool', category: 'Image tools',
+    description: 'Resize a batch of images to fit within a pixel limit and download them as PNG, JPG, or WebP.',
+    meta: 'Browser tool', theme: 'layout',
+  },
+  {
+    id: 'watermark-image', title: 'Watermark Images', kind: 'tool', category: 'Image tools',
+    description: 'Stamp text on up to ten images and download new copies.',
+    meta: 'Browser tool', theme: 'contrast',
+  },
+  {
+    id: 'image-contact-sheet', title: 'Image Contact Sheet', kind: 'tool', category: 'Image tools',
+    description: 'Arrange photos in a printable grid with optional filenames.',
+    meta: 'Browser tool', theme: 'layout',
+  },
+  {
+    id: 'image-palette', title: 'Image Color Palette', kind: 'tool', category: 'Image tools',
+    description: 'Extract dominant colors from a photo and copy their HEX values.',
+    meta: 'Browser tool', theme: 'contrast',
+  },
+  {
+    id: 'image-to-base64', title: 'Image to Base64', kind: 'tool', category: 'Image tools',
+    description: 'Encode a PNG, JPG, or WebP as Base64 text or a data URL.',
+    meta: 'Browser tool', theme: 'event',
+  },
+  {
     id: 'password-generator', title: 'Password Generator', kind: 'tool', category: 'Everyday tools',
     description: 'Generate a random password in your browser and choose its length, letters, numbers, and symbols.',
     meta: 'Browser tool', theme: 'memory',
   },
   {
+    id: 'utm-builder', title: 'UTM Campaign URL Builder', kind: 'tool', category: 'Marketing',
+    description: 'Add campaign tracking parameters to a website URL and copy the result.',
+    meta: 'Browser tool', theme: 'event',
+  },
+  {
     id: 'qr-code-maker', title: 'QR Code Maker', kind: 'tool', category: 'Everyday tools',
     description: 'Create a QR code for a link, plain text, or Wi-Fi network, then download the PNG.',
     meta: 'Browser tool', theme: 'memory',
+  },
+  {
+    id: 'qr-code-reader', title: 'QR Code Reader', kind: 'tool', category: 'Everyday tools',
+    description: 'Read a QR code from a screenshot or photo and copy the decoded content.',
+    meta: 'Browser tool', theme: 'memory',
+  },
+  {
+    id: 'trim-audio', title: 'Trim Audio', kind: 'tool', category: 'Audio tools',
+    description: 'Choose a start and end time, preview the clip, and download it as a WAV file.',
+    meta: 'Browser tool', theme: 'rhythm',
   },
   {
     id: 'number-base', title: 'Number Base Converter', kind: 'tool', category: 'Converters',
@@ -301,8 +411,8 @@ export const catalogFamilies = [
   { id: 'everyday', label: 'Everyday tools', categories: ['Everyday tools'] },
   { id: 'converters', label: 'Converters', categories: ['Converters'] },
   { id: 'files', label: 'PDF & image tools', categories: ['PDF tools', 'Image tools'] },
-  { id: 'planning', label: 'Planning & productivity', categories: ['Planning', 'Productivity'] },
+  { id: 'planning', label: 'Planning & productivity', categories: ['Planning', 'Productivity', 'Marketing'] },
   { id: 'learning', label: 'Courses & learning', courses: true, categories: ['Cloud computing', 'Learning', 'Mathematics', 'Geography'] },
   { id: 'building', label: 'Design & development', categories: ['Design', 'Developer tools', 'Programming', 'Web design'] },
-  { id: 'play', label: 'Games & music', categories: ['Games', 'Music'] },
+  { id: 'play', label: 'Games & music', categories: ['Games', 'Music', 'Audio tools'] },
 ];
