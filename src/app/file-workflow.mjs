@@ -1,5 +1,6 @@
 import { $ } from './playground-ui.mjs';
 import { copyBrowserText } from './browser-output.mjs';
+import { bindFileHandoff, receiveFileHandoff } from './file-handoff.mjs';
 
 const sizes = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 export function fileSize(bytes) {
@@ -10,7 +11,9 @@ export function fileStem(name) {
   return name.replace(/\.[^.]*$/, '').slice(0, 100) || 'document';
 }
 
-export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxBytes = 50_000_000 } = {}) {
+export function mountFileWorkflow(process, {
+  minFiles = 1, maxFiles = 1, maxBytes = 50_000_000, zipName, nextTool, acceptHandoff = false,
+} = {}) {
   const form = $('#file-workflow');
   const controls = $('#file-controls');
   const input = $('#source-files');
@@ -40,6 +43,45 @@ export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxByte
     const copied = await copyBrowserText(value, outputText);
     if (outputText.value === value) status.textContent = copied ? 'Copied.' : 'Output selected. Use your device’s Copy command.';
   });
+
+  function makeDownload(name, blob, label = 'Download ' + name) {
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    urls.push(url);
+    link.href = url;
+    link.download = name;
+    link.className = 'button button-subtle';
+    link.textContent = label;
+    return link;
+  }
+
+  function addZipDownload(downloads) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button button-bright';
+    button.textContent = 'Download all as ZIP';
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = 'Packing ' + downloads.length + ' files…';
+      try {
+        const { zipResults } = await import('../lib/result-zip.mjs');
+        const archive = await zipResults(downloads);
+        if (button.isConnected) {
+          const link = makeDownload(zipName, archive, button.textContent);
+          link.className = button.className;
+          button.replaceWith(link);
+          link.focus();
+          link.click();
+          status.textContent = 'The ZIP is ready.';
+        }
+      } catch {
+        if (button.isConnected) status.textContent = 'Could not create a ZIP. The individual downloads are still available.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+    output.append(button);
+  }
 
   function showFiles(focus) {
     if (!list) return;
@@ -111,15 +153,16 @@ export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxByte
         outputText.hidden = false;
         copy?.removeAttribute('hidden');
       }
-      for (const { name, blob } of result.downloads) {
-        const link = document.createElement('a');
-        const url = URL.createObjectURL(blob);
-        urls.push(url);
-        link.href = url;
-        link.download = name;
-        link.className = 'button button-subtle';
-        link.textContent = 'Download ' + name;
-        output.append(link);
+      const { downloads } = result;
+      if (zipName && downloads.length > 1) addZipDownload(downloads);
+      for (const { name, blob } of downloads) output.append(makeDownload(name, blob));
+      if (nextTool && downloads.length === 1 && downloads[0].blob.size <= nextTool.maxBytes) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button button-bright';
+        button.textContent = 'Send to ' + nextTool.label;
+        bindFileHandoff(button, { ...nextTool, getFile: () => downloads[0], status });
+        output.append(button);
       }
       status.textContent = result.message;
     } catch (error) {
@@ -131,4 +174,5 @@ export function mountFileWorkflow(process, { minFiles = 1, maxFiles = 1, maxByte
   });
 
   window.addEventListener('pagehide', event => { if (!event.persisted) clearOutput(); });
+  if (acceptHandoff) receiveFileHandoff(input, status);
 }

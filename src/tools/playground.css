@@ -333,3 +333,13 @@
 .audio-preview { margin-block-start: 14px; border: 1px solid var(--line); padding: 12px; background: var(--bg); }
 .audio-preview h3 { font-size: .95rem; margin-block-end: 9px; }
 .audio-preview audio { display: block; width: 100%; max-width: 100%; }
+
+.playground .pdf-check { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.event-nesting { display: grid; gap: 10px; margin-block-start: 10px; border: 1px solid var(--line); background: var(--bg); padding: clamp(8px, 1.4vw, 15px); }
+.event-nesting .event-nesting { background: var(--panel); }
+.event-nesting-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.event-nesting .event-node-active, .event-nesting.event-node-active { outline: 2px solid var(--lime); outline-offset: -2px; }
+.event-call-order { padding-inline-start: 25px; color: var(--muted); }
+.event-call-order li { padding: 5px 7px; }
+.event-call-order [aria-current="step"] { background: #252b4d; color: var(--lime); }
+:is(#dom-event-step, #dom-event-back)[aria-disabled="true"] { opacity: .55; cursor: default; }

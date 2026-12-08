@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import '../styles.css';
+import '../platform.css';
+
+const prefix = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const description = 'The address may have changed. Browse the collection or use the directory to find what you need.';
+---
+<SiteLayout title="Page not found | Many Doors" description={description} prefix={prefix}>
+  <main id="content" class="simple-page wrap">
+    <PageIntro title="Page not found" category="Error 404" summary={description} />
+    <div class="recovery-links joined-grid" aria-label="Find a page">
+      <a href={prefix + 'index.html'}><strong>Go home</strong><span>Search tools, courses, and playgrounds</span></a>
+      <a href={prefix + 'collections.html'}><strong>Browse collections</strong><span>Find a workflow for your task</span></a>
+      <a href={prefix + 'directory.html'}><strong>Open the directory</strong><span>See the full list of experiences</span></a>
+    </div>
+  </main>
+</SiteLayout>
+<style>
+  .recovery-links { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: -1px; }
+  .recovery-links a { display: grid; gap: 4px; padding: clamp(14px, 2.1vw, 26px); border: 1px solid var(--line); background: var(--panel); }
+  .recovery-links a:hover, .recovery-links a:focus-visible { color: var(--lime); background: #25294a; }
+  .recovery-links a:focus-visible { outline-offset: -3px; }
+  .recovery-links span { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 720px) { .recovery-links { grid-template-columns: 1fr; } }
+</style>

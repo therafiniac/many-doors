@@ -1,6 +1,6 @@
 import {
   degrees, EncryptedPDFError, PDFDocument, PDFName, popGraphicsState,
-  pushGraphicsState, rgb, setTextRenderingMode, StandardFonts, TextRenderingMode,
+  PDFSignature, pushGraphicsState, rgb, setTextRenderingMode, StandardFonts, TextRenderingMode,
 } from 'pdf-lib';
 import { fileSize, fileStem } from '../app/file-workflow.mjs';
 import { encodeImage, imageExtensions, openImage } from './image-files.mjs';
@@ -29,6 +29,19 @@ async function readPdf(file, { flatten = true } = {}) {
 
 function checkPageCount(count) {
   if (count < 1 || count > 100) throw new Error('Choose PDF files with 1 to 100 pages in total.');
+}
+
+export async function readPdfForm(file) {
+  const pdf = await readPdf(file, { flatten: false });
+  checkPageCount(pdf.getPageCount());
+  if (pdf.catalog.AcroForm()?.has(PDFName.of('XFA'))) {
+    throw new Error('This tool accepts interactive AcroForms. This document uses XFA.');
+  }
+  const form = pdf.getForm();
+  if (form.getFields().some(field => field instanceof PDFSignature && field.acroField.V())) {
+    throw new Error('This PDF contains a digital signature. Use an unsigned copy to fill the form.');
+  }
+  return { pdf, form };
 }
 
 function pdfDownload(name, bytes) {

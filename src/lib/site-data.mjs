@@ -1,6 +1,6 @@
 import { brand, catalog, catalogFamilies } from '../catalog.mjs';
 import { art } from '../catalog-art.mjs';
-import { collections } from '../collections.mjs';
+import { collectionTopics, collections } from '../collections.mjs';
 import { challenges } from '../app/challenges.mjs';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -60,8 +60,10 @@ export const gameCatalog = Object.fromEntries(Object.entries(challenges).map(([i
 ]));
 
 unique(catalogFamilies, 'navigation category');
+const collectionTopicIds = unique(collectionTopics, 'collection topic');
 unique(collections, 'collection');
 for (const collection of collections) {
+  requireValid(collectionTopicIds.has(collection.topic), 'Unknown collection topic: ' + collection.id);
   requireValid(collection.tools.every(id => catalogIds.has(id)), 'Unknown tool in collection: ' + collection.id);
 }
 

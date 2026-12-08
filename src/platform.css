@@ -1,4 +1,4 @@
-.platform-form-grid, .collections-grid { grid-template-columns: repeat(2, minmax(0,1fr)); margin-block-start: -1px; }
+.platform-form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); margin-block-start: -1px; }
 .platform-form-grid .field-list { display: grid; gap: 10px; margin: 10px 0; }
 .platform-form-grid label { display: grid; gap: 6px; font-size: .91rem; color: var(--muted); }
 .platform-form-grid input[type="file"] { width: 100%; min-width: 0; }
@@ -13,12 +13,6 @@
 .platform-status { min-height: 1.4em; margin-top: 10px; color: var(--lime); }
 .progress-page .game-board { margin-block: -1px 0; }
 .progress-page .daily-panel { margin-block-start: -1px; }
-.collection-card ol { margin: 12px 0 0; padding-left: 25px; }
-.collection-card li { border-top: 1px solid var(--line); }
-.collection-card li a { display: block; padding: 7px 0; color: var(--lavender); }
-.collection-card li a:hover { color: var(--lime); text-decoration: none; }
-.collection-card li a:hover strong { text-decoration: underline; }
-.collection-card li span { display: block; color: var(--muted); font-size: .89rem; line-height: 1.45; margin-top: 2px; }
 .daily-panel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 13px 18px; margin-bottom: 20px; background: #242849; border: 1px solid #636087; }
 .daily-panel h2 { font-size: 1.2rem; margin-bottom: 4px; }
 .game-backup { display: inline-flex; margin-top: 8px; color: var(--lavender); font-size: .9rem; font-weight: 680; }
@@ -27,4 +21,4 @@
 .result-share-status { flex: 1 0 100%; color: var(--lime); }
 .result-share-status:empty { display: none; }
 .result-share textarea { flex: 1 0 100%; }
-@media(max-width: 720px) { .platform-form-grid, .collections-grid { grid-template-columns: 1fr; } }
+@media(max-width: 720px) { .platform-form-grid { grid-template-columns: 1fr; } }

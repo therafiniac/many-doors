@@ -66,6 +66,11 @@ export const catalog = [
     meta: 'Live playground', theme: 'layout',
   },
   {
+    id: 'dom-events', title: 'DOM Events Lab', kind: 'tool', playground: true, category: 'Programming',
+    description: 'Click nested elements and step through event capture, the target handlers, and bubbling.',
+    meta: 'Live playground', theme: 'event',
+  },
+  {
     id: 'bill-splitter', title: 'Split a Bill', kind: 'tool', category: 'Everyday tools',
     description: 'Split a shared bill with an optional tip and see exactly who pays any leftover cents.',
     meta: 'Browser tool', theme: 'receipt',
@@ -278,6 +283,11 @@ export const catalog = [
   {
     id: 'searchable-pdf', title: 'Make PDF Searchable', kind: 'tool', category: 'PDF tools',
     description: 'Add a searchable English text layer to scanned PDF pages while keeping the original page images.',
+    meta: 'Browser tool', theme: 'checklist',
+  },
+  {
+    id: 'fill-pdf-form', title: 'Fill PDF Forms', kind: 'tool', category: 'PDF tools',
+    description: 'Edit PDF text fields, checkboxes, and dropdowns and save an editable or flattened copy.',
     meta: 'Browser tool', theme: 'checklist',
   },
   {

@@ -1,0 +1,32 @@
+---
+import PlatformLayout from '../layouts/PlatformLayout.astro';
+import { repository } from '../lib/repository.mjs';
+
+const title = 'About Many Doors';
+const description = 'An open-source collection of practical browser tools, self-paced courses, and interactive playgrounds.';
+---
+<PlatformLayout title={title} heading={title} description={description}>
+  <div class="platform-form-grid joined-grid">
+    <section class="prose-panel">
+      <h2>Get things done</h2>
+      <p>Work with PDFs and images, clean up data, or finish an everyday task. Collections bring related tools together into short workflows.</p>
+      <div class="platform-actions"><a class="button button-bright" href="./collections.html">Explore collections</a><a class="button button-subtle" href="./directory.html">Full directory</a></div>
+    </section>
+    <section class="prose-panel">
+      <h2>Learn by doing</h2>
+      <p>Follow a course or open a playground to test an idea. The JavaScript labs let you step through code, and AZ-900 Mission Lab offers practice for Azure Fundamentals.</p>
+      <div class="platform-actions"><a class="button button-subtle" href="./index.html?view=courses#explore">Browse courses</a><a class="button button-subtle" href="./index.html?view=playgrounds#explore">Browse playgrounds</a></div>
+    </section>
+    <section class="prose-panel">
+      <h2>Share feedback</h2>
+      <p>Suggest a tool or workflow that would help with a task you do regularly.</p>
+      <div class="platform-actions"><a class="button button-subtle" href="./request.html">Request a tool</a><a class="button button-subtle" href="./contribute.html">Contribute</a>
+        {repository && <a class="button button-subtle" href={'https://github.com/' + repository}>Source on GitHub</a>}</div>
+    </section>
+    <section class="prose-panel">
+      <h2>Files and progress</h2>
+      <p>File tools process your documents in your browser. Your saved tools and course progress are stored there too.</p>
+      <div class="platform-actions"><a class="button button-subtle" href="./privacy.html">Privacy information</a><a class="button button-subtle" href="./backup.html">Backup and restore</a></div>
+    </section>
+  </div>
+</PlatformLayout>

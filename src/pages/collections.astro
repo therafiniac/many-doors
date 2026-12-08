@@ -1,22 +1,67 @@
 ---
 import PlatformLayout from '../layouts/PlatformLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import { getExperiences } from '../app/astro-catalog';
 import { experienceHref } from '../catalog-routing.mjs';
-import { collections } from '../collections.mjs';
+import { collectionTopics, collections } from '../collections.mjs';
+import '../collections.css';
 
 const entries = new Map((await getExperiences()).map(entry => [entry.id, entry]));
-const description = 'Follow a short set of tools to finish a real task.';
+const description = 'Find a short workflow for the task you want to finish.';
+const topics = collectionTopics.map(topic => ({
+  ...topic,
+  workflows: collections.filter(collection => collection.topic === topic.id).map(collection => ({
+    ...collection,
+    entries: collection.tools.map(id => entries.get(id)!),
+  })),
+}));
 ---
-<PlatformLayout title="Collections" heading="Collections" description={description}>
-  <div class="collections-grid joined-grid">
-    {collections.map(collection => (
-      <section class="prose-panel collection-card" id={collection.id}>
-        <h2>{collection.title}</h2><p>{collection.summary}</p>
-        <ol>{collection.tools.map(id => {
-          const entry = entries.get(id)!;
-          return <li><a href={experienceHref(entry)}><strong>{entry.title}</strong><span>{entry.description}</span></a></li>;
-        })}</ol>
+<PlatformLayout title="Collections" description={description} mainClass="collections-page">
+  <PageIntro title="Collections" summary={description}>
+    <form class="collection-search-form" id="collection-search-form" role="search" aria-label="Search collections" slot="aside" hidden>
+      <label for="collection-search" class="visually-hidden">Search collections</label>
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="collection-search" type="search" placeholder="Search tasks, tools, or topics">
+      </div>
+    </form>
+  </PageIntro>
+  <nav class="collection-topics" aria-label="Collection topics">
+    {topics.map(topic => <a href={'#' + topic.id} data-topic-link={topic.id}>{topic.title}</a>)}
+  </nav>
+  <p class="collections-count" id="collections-count" role="status">{collections.length} collections</p>
+  <div class="collection-groups">
+    {topics.map(topic => (
+      <section class="collection-topic" id={topic.id} aria-labelledby={topic.id + '-title'} data-collection-topic>
+        <h2 id={topic.id + '-title'}>{topic.title}</h2>
+        <div class="collections-grid joined-grid">
+          {topic.workflows.map(workflow => (
+            <article class="collection-card" id={workflow.id}
+              data-collection-search={[topic.title, workflow.title, workflow.summary, ...workflow.entries.map(entry => entry.title)].join(' ')}>
+              <div class="collection-card-heading">
+                <h3>{workflow.title}</h3>
+                <p>{workflow.summary}</p>
+              </div>
+              <ol>
+                {workflow.entries.map(entry => (
+                  <li><a href={experienceHref(entry)}>
+                    <span>{entry.title}</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+                  </a></li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
       </section>
     ))}
   </div>
+  <section class="prose-panel" id="collection-empty" hidden>
+    <h2>No matching collections</h2>
+    <p>Try a different search or find the tool in the full directory.</p>
+    <div class="platform-actions">
+      <button class="button button-bright" type="button" id="collection-reset">Clear search</button>
+      <a class="button button-subtle" href="./directory.html">Full directory</a>
+    </div>
+  </section>
 </PlatformLayout>
+<script src="../app/collections-ui.mjs"></script>
