@@ -8,6 +8,7 @@ const experiences = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     kind: z.enum(['course', 'tool']),
+    playground: z.boolean().optional(),
     category: z.string().min(1),
     description: z.string().min(1),
     meta: z.string().min(1),

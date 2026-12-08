@@ -1,0 +1,19 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>PDF files</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose 2–20 PDFs<input type="file" id="source-files" accept=".pdf,application/pdf" multiple></label>
+        <ol id="file-order" class="file-order" aria-label="Output file order"></ol>
+        <button class="button button-bright" type="submit" disabled>Merge PDFs</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use unlocked PDFs totaling up to 50 MB and 100 pages. Form values become static in the merged copy. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose at least two PDFs and put them in the order you want.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

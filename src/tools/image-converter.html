@@ -1,0 +1,33 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Image settings</h2>
+    <form id="image-edit-form" class="field-list">
+      <label>Choose a PNG, JPG, or WebP image
+        <input id="edit-source" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+      </label>
+      <fieldset id="edit-settings" class="utility-fieldset field-list" disabled>
+        <legend>Convert image</legend>
+        <label>Output format
+          <select name="format">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </label>
+        <label>JPG and WebP quality (%)
+          <input id="edit-quality" type="number" name="quality" min="10" max="100" value="90" required>
+        </label>
+        <button class="button button-bright" type="submit">Convert image</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use images up to 20 MB and 36 megapixels. Images stay in your browser. JPG fills transparent areas with white.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Preview and download</h2>
+    <p id="edit-status" class="lab-message" role="status">Choose an image to begin.</p>
+    <div class="image-preview" id="edit-original" hidden></div>
+    <div class="image-preview" id="edit-preview" hidden><img id="edit-result" alt="Output image"></div>
+    <dl class="result-list" id="edit-details"></dl>
+    <div class="lab-actions"><a class="button button-bright" id="edit-download" download hidden>Download image</a></div>
+  </section>
+</div>

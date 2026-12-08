@@ -19,7 +19,7 @@ export function setupCatalogSuggestions(search, resultsFor) {
     clear.hidden = !search.value;
     suggestions = query.length >= 2 ? resultsFor(query).slice(0, 6) : [];
     feedback.textContent = query.length >= 2
-      ? suggestions.length ? suggestions.length + ' suggestions available.' : 'No matching tools or courses.'
+      ? suggestions.length ? suggestions.length + ' suggestions available.' : 'No matching results.'
       : '';
     list.replaceChildren(...suggestions.map((card, index) => {
       const link = document.createElement('a');
@@ -31,7 +31,8 @@ export function setupCatalogSuggestions(search, resultsFor) {
       const title = document.createElement('strong');
       title.textContent = card.querySelector('h3').textContent.trim();
       const meta = document.createElement('small');
-      meta.textContent = (card.dataset.kind === 'course' ? 'Course · ' : '') + card.dataset.category;
+      const type = card.dataset.type;
+      meta.textContent = (type === 'tool' ? '' : type[0].toUpperCase() + type.slice(1) + ' · ') + card.dataset.category;
       link.append(title, meta);
       return link;
     }));

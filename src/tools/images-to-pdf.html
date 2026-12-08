@@ -1,0 +1,26 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Image order and page size</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose up to 30 images<input type="file" id="source-files" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></label>
+        <ol id="file-order" class="file-order" aria-label="Output file order"></ol>
+        <label>Page size
+          <select name="paper">
+            <option value="fit">Fit to each image</option>
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+          </select>
+        </label>
+        <button class="button button-bright" type="submit" disabled>Create PDF</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use JPG, PNG, or WebP up to 20 MB each and 50 MB total. Transparent areas become white. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose images and put them in the order you want.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>
