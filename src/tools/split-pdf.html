@@ -1,0 +1,22 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Page ranges</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose a PDF<input type="file" id="source-files" accept=".pdf,application/pdf"></label>
+        <label>Pages or ranges
+          <input class="tool-text-input" name="ranges" type="text" maxlength="800" placeholder="1-3, 5, 7-9" aria-describedby="split-ranges-help">
+        </label>
+        <p id="split-ranges-help">Each range creates a separate PDF. Leave this blank for one PDF per page.</p>
+        <button class="button button-bright" type="submit" disabled>Split PDF</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use an unlocked PDF up to 50 MB and 100 pages. Form values become static in the exported copies. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose a PDF to split.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

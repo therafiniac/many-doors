@@ -1,0 +1,24 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Compression settings</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose a PDF<input type="file" id="source-files" accept=".pdf,application/pdf"></label>
+        <label>Compression level
+          <select name="resolution">
+            <option value="150">Balanced (150 DPI)</option>
+            <option value="96">Strong (96 DPI)</option>
+          </select>
+        </label>
+        <button class="button button-bright" type="submit" disabled>Compress PDF</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Best for scans and photo-heavy PDFs up to 50 MB and 100 pages. The compressed copy uses images for its pages, so text selection, links, and interactive forms are lost. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose a PDF to compare sizes.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

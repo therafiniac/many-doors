@@ -1,9 +1,10 @@
 ---
+import BackToCollection from '../components/BackToCollection.astro';
 import PlatformLayout from '../layouts/PlatformLayout.astro';
 import { repository } from '../lib/repository.mjs';
 ---
 <PlatformLayout title="Contribute">
-  <a class="back" href="./index.html#explore">Back to the collection</a>
+  <BackToCollection href="./index.html#explore" />
   <h1>Contribute to Many Doors</h1>
   <p>Build a new course, add a standalone activity, or improve an experience you’ve tried.</p>
   <div class="prose-panel">

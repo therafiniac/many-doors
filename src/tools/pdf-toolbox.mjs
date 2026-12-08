@@ -1,4 +1,5 @@
-import { EncryptedPDFError, PDFBool, PDFDocument, PDFName, PDFRef, StandardFonts, rgb } from 'pdf-lib';
+import { EncryptedPDFError, PDFDocument, PDFName, StandardFonts, rgb } from 'pdf-lib';
+import { flattenPdfForm } from '../lib/pdf-pages.mjs';
 import { $ } from '../app/playground-ui.mjs';
 
 const fileInput = $('#pdf-file');
@@ -198,24 +199,6 @@ reset.addEventListener('click', () => {
   }
   syncPages();
 });
-function flattenForm(source) {
-  const form = source.getForm();
-  if (form.acroForm.dict.lookup(PDFName.of('NeedAppearances')) === PDFBool.True) {
-    for (const field of form.getFields()) form.markFieldAsDirty(field.ref);
-  }
-  form.flatten();
-  for (const page of source.getPages()) {
-    const annotations = page.node.Annots();
-    if (!annotations) continue;
-    // Some form widgets leave a reference to an object deleted during flattening.
-    for (let index = annotations.size() - 1; index >= 0; index--) {
-      const annotation = annotations.get(index);
-      if (annotation instanceof PDFRef && !source.context.lookup(annotation)) annotations.remove(index);
-    }
-    if (!annotations.size()) page.node.delete(PDFName.of('Annots'));
-  }
-}
-
 save.addEventListener('click', async () => {
   const current = documentState;
   const indices = current.pages.filter(page => page.selected).map(page => page.index);
@@ -230,7 +213,7 @@ save.addEventListener('click', async () => {
     let source = current.source;
     if (current.hasForm) {
       source = await PDFDocument.load(current.bytes);
-      flattenForm(source);
+      flattenPdfForm(source);
     }
     const pages = await output.copyPages(source, indices);
     for (const page of pages) output.addPage(page);

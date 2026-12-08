@@ -262,3 +262,27 @@
 .pdf-pages .inline-check { margin-top: 10px; }
 .pdf-pages .lab-actions { gap: 5px; margin-top: 8px; }
 .pdf-pages button { min-height: 34px; padding: 4px 8px; font-size: .82rem; }
+
+.tool-text-input {
+  background: #10152b;
+  border: 1px solid #626c98;
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 43px;
+  padding: 7px 9px;
+}
+.playground input.password-result { font-family: ui-monospace, monospace; margin-top: 6px; }
+.file-order { display: grid; gap: 9px; padding-inline-start: 24px; }
+.file-order li { overflow-wrap: anywhere; }
+.file-order .lab-actions { margin-block: 4px 0; }
+.file-results a { overflow-wrap: anywhere; max-width: 100%; }
+#edit-preview { margin-top: 12px; }
+.crop-area { position: relative; overflow: hidden; cursor: crosshair; touch-action: none; }
+.crop-area img { user-select: none; }
+.crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #111, 0 0 0 4000px #10152b90;
+  pointer-events: none;
+}
