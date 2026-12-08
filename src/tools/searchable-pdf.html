@@ -1,0 +1,19 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Scanned PDF</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose a PDF <input type="file" id="source-files" accept=".pdf,application/pdf"></label>
+        <label>Pages or ranges <input class="tool-text-input" name="ranges" type="text" maxlength="800" placeholder="All pages or e.g. 1-3, 5"></label>
+        <button class="button button-bright" type="submit" disabled>Make PDF searchable</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Adds a selectable English text layer to up to 10 selected scanned pages. Pages with selectable text are skipped. Use an unlocked PDF up to 50 MB and 100 pages. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose a scanned PDF to add a searchable text layer.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

@@ -1,0 +1,21 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Image and encoding</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose a PNG, JPG, or WebP image <input id="source-files" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label>Output format <select name="format"><option value="data">Data URL with MIME type</option><option value="base64">Base64 only</option></select></label>
+        <button class="button button-bright" type="submit" disabled>Encode image</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use an image up to 1 MB. Copy the encoded result or download it as a text file. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Result</h2>
+    <p id="file-status" class="lab-message" role="status">Choose a small image to encode.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+    <textarea id="file-output-text" class="file-output-text" aria-label="Encoded image" rows="4" readonly hidden></textarea>
+    <div class="lab-actions"><button id="file-copy" class="button button-bright" type="button" hidden>Copy result</button></div>
+  </section>
+</div>

@@ -1,11 +1,13 @@
 import { $, numberValue, putRows } from '../app/playground-ui.mjs';
 import { reportChallenge } from '../app/challenge-ui.mjs';
+import { bindFileHandoff } from '../app/file-handoff.mjs';
 
 const imageSettings = $('#image-settings');
 const imageWidth = $('#image-width');
 const imageHeight = $('#image-height');
 const imageLock = $('#image-lock');
 const imageDownload = $('#image-download');
+const imageWatermark = $('#image-watermark');
 const acceptedImages = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const maxImageDimension = 4096;
 let imageSource;
@@ -14,10 +16,18 @@ let resizeVersion = 0;
 let resizeTimer;
 let downloadUrl;
 let originalUrl;
+let handoffImage;
+
+bindFileHandoff(imageWatermark, {
+  href: '../watermark-image/index.html', label: 'Watermark Images',
+  getFile: () => handoffImage, status: $('#image-status'),
+});
 
 function clearImagePreview() {
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = undefined;
+  handoffImage = undefined;
+  imageWatermark.hidden = true;
   imageDownload.hidden = true;
   imageDownload.removeAttribute('href');
   $('#image-preview').hidden = true;
@@ -107,6 +117,10 @@ function resizeImage(version, width, height, type, quality) {
       imageDownload.href = downloadUrl;
       imageDownload.download = source.name + '-' + width + 'x' + height + '.' + acceptedImages[type];
       imageDownload.hidden = false;
+      if (blob.size <= 20_000_000) {
+        handoffImage = { name: imageDownload.download, blob };
+        imageWatermark.hidden = false;
+      }
       putRows($('#image-details'), [['Original', source.width + ' × ' + source.height + ' px'],
         ['Output', width + ' × ' + height + ' px'],
         ['Original file size', formatSize(source.size)], ['Output file size', formatSize(blob.size)],

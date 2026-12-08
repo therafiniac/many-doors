@@ -1,9 +1,12 @@
-import { EncryptedPDFError, PDFDocument, PDFName } from 'pdf-lib';
+import {
+  degrees, EncryptedPDFError, PDFDocument, PDFName, popGraphicsState,
+  PDFSignature, pushGraphicsState, rgb, setTextRenderingMode, StandardFonts, TextRenderingMode,
+} from 'pdf-lib';
 import { fileSize, fileStem } from '../app/file-workflow.mjs';
 import { encodeImage, imageExtensions, openImage } from './image-files.mjs';
 import { flattenPdfForm, parsePdfRanges } from './pdf-pages.mjs';
 
-async function readPdf(file) {
+async function readPdf(file, { flatten = true } = {}) {
   let source;
   try {
     source = await PDFDocument.load(await file.arrayBuffer());
@@ -11,6 +14,7 @@ async function readPdf(file) {
     if (error instanceof EncryptedPDFError) throw new Error('Open an unlocked copy of ' + file.name + '.');
     throw new Error('Could not open ' + file.name + ' as a PDF.');
   }
+  if (!flatten) return source;
   const form = source.catalog.AcroForm();
   if (form?.has(PDFName.of('XFA'))) throw new Error('Save a flattened copy of ' + file.name + ' from your PDF viewer first.');
   if (form && source.getForm().getFields().length) {
@@ -27,8 +31,149 @@ function checkPageCount(count) {
   if (count < 1 || count > 100) throw new Error('Choose PDF files with 1 to 100 pages in total.');
 }
 
+export async function readPdfForm(file) {
+  const pdf = await readPdf(file, { flatten: false });
+  checkPageCount(pdf.getPageCount());
+  if (pdf.catalog.AcroForm()?.has(PDFName.of('XFA'))) {
+    throw new Error('This tool accepts interactive AcroForms. This document uses XFA.');
+  }
+  const form = pdf.getForm();
+  if (form.getFields().some(field => field instanceof PDFSignature && field.acroField.V())) {
+    throw new Error('This PDF contains a digital signature. Use an unsigned copy to fill the form.');
+  }
+  return { pdf, form };
+}
+
 function pdfDownload(name, bytes) {
   return { name, blob: new Blob([bytes], { type: 'application/pdf' }) };
+}
+
+export async function rotatePdf([file], values) {
+  const pdf = await readPdf(file, { flatten: false });
+  const count = pdf.getPageCount();
+  checkPageCount(count);
+  const indices = parsePdfRanges(values.get('ranges'), count).flat();
+  const rotation = Number(values.get('rotation'));
+  for (const index of indices) {
+    const page = pdf.getPage(index);
+    const angle = page.getRotation().angle;
+    page.setRotation(degrees(((angle + rotation) % 360 + 360) % 360));
+  }
+  return {
+    downloads: [pdfDownload(fileStem(file.name) + '-rotated.pdf', await pdf.save({ updateFieldAppearances: false }))],
+    message: 'Rotated ' + indices.length + (indices.length === 1 ? ' page.' : ' pages.'),
+  };
+}
+
+export async function numberPdf([file], values) {
+  const pdf = await readPdf(file, { flatten: false });
+  const count = pdf.getPageCount();
+  checkPageCount(count);
+  const start = Number(values.get('start'));
+  if (!Number.isInteger(start) || start < 1 || start > 9999) throw new Error('Enter a starting number from 1 to 9,999.');
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  for (const [index, page] of pdf.getPages().entries()) {
+    const { width, height, position } = uprightPage(page, index);
+    if (width < 24 || height < 24) throw new Error('Page ' + (index + 1) + ' is too small for a page number.');
+    const text = String(start + index);
+    const size = Math.min(12, (width - 12) / font.widthOfTextAtSize(text, 1), height / 4);
+    const left = (width - font.widthOfTextAtSize(text, size)) / 2;
+    const margin = Math.min(18, height / 4);
+    const bottom = values.get('position') === 'top' ? height - margin - size : margin;
+    page.drawText(text, { ...position(left, bottom), size, font });
+  }
+  return {
+    downloads: [pdfDownload(fileStem(file.name) + '-numbered.pdf', await pdf.save({ updateFieldAppearances: false }))],
+    message: 'Added numbers to ' + count + (count === 1 ? ' page.' : ' pages.'),
+  };
+}
+
+function uprightPage(page, index) {
+  const box = page.getCropBox();
+  const angle = ((page.getRotation().angle % 360) + 360) % 360;
+  if (![0, 90, 180, 270].includes(angle)) throw new Error('Page ' + (index + 1) + ' has an unsupported rotation.');
+  const sideways = angle === 90 || angle === 270;
+  return {
+    width: sideways ? box.height : box.width,
+    height: sideways ? box.width : box.height,
+    position(left, bottom, rotation = 0) {
+      const [x, y] = {
+        0: [left, bottom], 90: [box.width - bottom, left],
+        180: [box.width - left, box.height - bottom], 270: [bottom, box.height - left],
+      }[angle];
+      return { x: box.x + x, y: box.y + y, rotate: degrees(angle + rotation) };
+    },
+  };
+}
+
+export async function watermarkPdf([file], values) {
+  const text = values.get('watermark').trim();
+  if (!text) throw new Error('Enter the watermark text.');
+  const pdf = await readPdf(file, { flatten: false });
+  const count = pdf.getPageCount();
+  checkPageCount(count);
+  const indices = parsePdfRanges(values.get('ranges'), count).flat();
+  const font = await pdf.embedFont(StandardFonts.HelveticaBold);
+  try {
+    font.encodeText(text);
+  } catch {
+    throw new Error('The standard PDF font cannot display some characters in this watermark.');
+  }
+  const opacity = Number(values.get('opacity')) / 100;
+  const shade = values.get('color') === 'light' ? 1 : .2;
+  for (const index of indices) {
+    const page = pdf.getPage(index);
+    const { width, height, position } = uprightPage(page, index);
+    const angle = Math.atan2(height, width);
+    const size = Math.min(Math.min(width, height) * .16, Math.hypot(width, height) * .72 / font.widthOfTextAtSize(text, 1));
+    const halfLength = font.widthOfTextAtSize(text, size) / 2;
+    const left = width / 2 - halfLength * Math.cos(angle) + size * .25 * Math.sin(angle);
+    const bottom = height / 2 - halfLength * Math.sin(angle) - size * .25 * Math.cos(angle);
+    page.drawText(text, {
+      ...position(left, bottom, angle * 180 / Math.PI), size, font, opacity, color: rgb(shade, shade, shade),
+    });
+  }
+  return {
+    downloads: [pdfDownload(fileStem(file.name) + '-watermarked.pdf', await pdf.save({ updateFieldAppearances: false }))],
+    message: 'Added a watermark to ' + indices.length + (indices.length === 1 ? ' page.' : ' pages.'),
+  };
+}
+
+export async function addSearchableText(file, scans) {
+  const pdf = await readPdf(file, { flatten: false });
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  let stamped = 0;
+  for (const scan of scans) {
+    if (!scan.words.length) continue;
+    const page = pdf.getPage(scan.index);
+    const { width, height, position } = uprightPage(page, scan.index);
+    const scaleX = width / scan.width;
+    const scaleY = height / scan.height;
+    let placed = 0;
+    page.pushOperators(pushGraphicsState(), setTextRenderingMode(TextRenderingMode.Invisible));
+    for (const { text, bbox } of scan.words) {
+      if (!text) continue;
+      const boxHeight = (bbox.y1 - bbox.y0) * scaleY;
+      let unitWidth;
+      try {
+        unitWidth = font.widthOfTextAtSize(text, 1);
+      } catch {
+        continue;
+      }
+      const size = Math.min(boxHeight / font.heightAtSize(1), (bbox.x1 - bbox.x0) * scaleX / unitWidth);
+      if (!Number.isFinite(size) || size <= 0) continue;
+      page.drawText(text, {
+        ...position(bbox.x0 * scaleX, height - bbox.y1 * scaleY + boxHeight * .15), font, size,
+      });
+      placed++;
+    }
+    page.pushOperators(popGraphicsState());
+    if (placed) stamped++;
+  }
+  return {
+    stamped,
+    download: stamped ? pdfDownload(fileStem(file.name) + '-searchable.pdf', await pdf.save({ updateFieldAppearances: false })) : null,
+  };
 }
 
 async function addPages(target, source, indices) {
@@ -110,7 +255,7 @@ export async function imagesToPdf(files, values) {
   };
 }
 
-async function withPdfRenderer(file, process) {
+export async function withPdfRenderer(file, process) {
   const { loadPdfThumbnails, renderPdfPage } = await import('./pdf-thumbnails.mjs');
   const task = loadPdfThumbnails(new Uint8Array(await file.arrayBuffer()), { stopAtErrors: true });
   try {
@@ -147,6 +292,36 @@ export function pdfToImages([file], values, progress) {
       canvas.width = canvas.height = 0;
     }
     return { downloads, message: downloads.length + (downloads.length === 1 ? ' image is ready.' : ' images are ready.') };
+  });
+}
+
+export function extractPdfText([file], values, progress) {
+  return withPdfRenderer(file, async pdf => {
+    const indices = parsePdfRanges(values.get('ranges'), pdf.numPages).flat();
+    const pages = [];
+    let letters = 0;
+    let pagesWithText = 0;
+    for (const index of indices) {
+      progress('Reading page ' + (index + 1) + '…');
+      const page = await pdf.getPage(index + 1);
+      let text;
+      try {
+        const { items } = await page.getTextContent();
+        text = items.map(item => 'str' in item ? item.str + (item.hasEOL ? '\n' : '') : '').join('').trim();
+      } finally {
+        page.cleanup();
+      }
+      letters += text.length;
+      if (letters > 1_000_000) throw new Error('The selection has over 1 million characters. Try fewer pages.');
+      if (text) pagesWithText++;
+      pages.push('Page ' + (index + 1) + '\n\n' + (text || '[No selectable text]'));
+    }
+    if (!pagesWithText) return { downloads: [], message: 'No selectable text found. Try OCR PDF to Text for scanned pages.' };
+    const text = pages.join('\n\n') + '\n';
+    return {
+      downloads: [{ name: fileStem(file.name) + '-text.txt', blob: new Blob([text], { type: 'text/plain;charset=utf-8' }) }],
+      message: 'Extracted text from ' + pagesWithText + ' of ' + indices.length + ' selected pages.',
+    };
   });
 }
 

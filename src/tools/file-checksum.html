@@ -1,0 +1,22 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Checksum settings</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose any file <input id="source-files" type="file"></label>
+        <label>Algorithm <select name="algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></label>
+        <label>Expected checksum (optional) <input class="tool-text-input" name="expected" maxlength="128" spellcheck="false"></label>
+        <button class="button button-bright" type="submit" disabled>Calculate checksum</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use a file up to 50 MB. Paste an expected checksum to check whether it matches. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Result</h2>
+    <p id="file-status" class="lab-message" role="status">Choose a file to calculate its checksum.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+    <textarea id="file-output-text" class="file-output-text" aria-label="Hexadecimal checksum" rows="4" readonly hidden></textarea>
+    <div class="lab-actions"><button id="file-copy" class="button button-bright" type="button" hidden>Copy result</button></div>
+  </section>
+</div>

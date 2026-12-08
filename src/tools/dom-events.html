@@ -1,0 +1,37 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Nested elements</h2>
+    <p>Click a button to send a real click event through its ancestors.</p>
+    <div class="event-nesting" data-event-node="Outer container">
+      <div class="event-nesting-head"><strong>Outer container</strong><button class="button button-subtle" type="button" data-event-node="Outer button">Outer button</button></div>
+      <div class="event-nesting" data-event-node="Middle container">
+        <div class="event-nesting-head"><strong>Middle container</strong><button class="button button-subtle" type="button" data-event-node="Middle button">Middle button</button></div>
+        <div class="event-nesting">
+          <button class="button button-bright" type="button" data-event-node="Inner button">Inner button</button>
+        </div>
+      </div>
+    </div>
+    <label class="field-list lab-note">Stop propagation at the middle container
+      <select id="event-stop">
+        <option value="">Allow propagation</option>
+        <option value="capture">Stop during capture</option>
+        <option value="bubble">Stop during bubble</option>
+      </select>
+    </label>
+  </section>
+  <section class="prose-panel">
+    <h2>Event replay</h2>
+    <p><code>target</code> is what was clicked. <code>currentTarget</code> is the element whose handler is running.</p>
+    <div class="lab-actions">
+      <button id="dom-event-back" class="button button-subtle" type="button" aria-disabled="true">Back</button>
+      <button id="dom-event-step" class="button button-bright" type="button" aria-disabled="true">Step</button>
+    </div>
+    <p class="lab-message" id="dom-event-status" role="status">Click a button inside the diagram to capture an event.</p>
+    <dl class="result-list" id="dom-event-detail" hidden>
+      <div><dt>Phase</dt><dd id="dom-event-phase"></dd></div>
+      <div><dt><code>target</code></dt><dd id="dom-event-target"></dd></div>
+      <div><dt><code>currentTarget</code></dt><dd id="dom-event-current"></dd></div>
+    </dl>
+    <ol id="dom-event-order" class="event-call-order" aria-label="Handler replay order" hidden></ol>
+  </section>
+</div>

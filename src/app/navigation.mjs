@@ -1,3 +1,40 @@
+import { rememberExperience } from './recent-experiences.mjs';
+
+rememberExperience(document.body.dataset.experience);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) rememberExperience(document.body.dataset.experience);
+});
+
+function setupMobileNavigation() {
+  const toggle = document.querySelector('#site-nav-toggle');
+  const links = document.querySelector('#site-navigation');
+  if (!toggle || !links) return;
+  const mobile = matchMedia('(max-width: 820px)');
+
+  function setExpanded(expanded) {
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+
+  toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
+  toggle.closest('header').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mobile.matches || toggle.getAttribute('aria-expanded') !== 'true') return;
+    event.preventDefault();
+    setExpanded(false);
+    toggle.focus();
+  });
+  links.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!mobile.matches || !link || link.matches('[data-tool-menu]') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    setExpanded(false);
+    toggle.focus({ preventScroll: true });
+  });
+  mobile.addEventListener('change', () => {
+    setExpanded(false);
+    if (mobile.matches && links.contains(document.activeElement)) toggle.focus();
+  });
+  toggle.hidden = false;
+}
+
 function setupToolMenu(menu) {
   if (!menu || typeof menu.showModal !== 'function') return;
   const search = menu.querySelector('#tool-menu-search');
@@ -82,4 +119,5 @@ function setupToolMenu(menu) {
     if (visible.length === 1) visible[0].querySelector('a').click();
   });
 }
+setupMobileNavigation();
 setupToolMenu(document.querySelector('#tool-menu'));

@@ -1,0 +1,21 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Photos</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose up to 10 PNG, JPG, or WebP files
+          <input type="file" id="source-files" accept="image/png,image/jpeg,image/webp" multiple>
+        </label>
+        <label>Output format <select name="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>
+        <button class="button button-bright" type="submit" disabled>Strip metadata</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Exports a fresh image from its pixels. The original EXIF, GPS, IPTC, and camera metadata is discarded. PNG keeps the decoded pixels without lossy compression. Use up to 20 MB and 36 megapixels per image, with a 50 MB total. JPG fills transparent areas with white.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose images to begin.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

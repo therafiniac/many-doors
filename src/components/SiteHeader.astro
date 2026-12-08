@@ -1,6 +1,4 @@
 ---
-import { brand } from '../catalog.mjs';
-
 interface Props {
   prefix: string;
 }
@@ -11,13 +9,16 @@ const home = prefix + 'index.html';
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href={home}><img src={prefix + 'assets/many-doors-logo.svg'} width="40" height="40" alt="">Many Doors</a>
-    <nav aria-label="Main navigation">
-      <a class="tool-menu-trigger" href={prefix + 'directory.html'} data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
-      <a href={home + '?view=courses#explore'}>Courses</a>
-      <a href={prefix + 'collections.html'}>Collections</a>
-      <a href={home + '#progress'}>My progress</a>
-      <a href={prefix + 'contribute.html'}>Contribute</a>
-    </nav>
-    <a class="support" href={brand.support} target="_blank" rel="noopener"><span aria-hidden="true">♡</span> Support on Ko-fi</a>
+    <button class="site-nav-toggle" id="site-nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>
+      <span class="site-nav-icon" aria-hidden="true"></span> Menu
+    </button>
+    <div class="header-navigation" id="site-navigation">
+      <nav aria-label="Main navigation">
+        <a class="tool-menu-trigger" href={prefix + 'directory.html'} data-tool-menu aria-controls="tool-menu" aria-haspopup="dialog" aria-expanded="false">Explore tools</a>
+        <a href={home + '?view=courses#explore'}>Courses</a>
+        <a href={prefix + 'collections.html'}>Collections</a>
+        <a href={prefix + 'progress.html'}>My progress</a>
+      </nav>
+    </div>
   </div>
 </header>

@@ -1,0 +1,20 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Form settings</h2>
+    <form id="fill-pdf-form" class="field-list">
+      <label>Choose a fillable PDF <input id="fill-pdf-source" type="file" accept=".pdf,application/pdf"></label>
+      <fieldset id="fill-pdf-controls" class="utility-fieldset field-list" disabled>
+        <legend>Form fields</legend>
+        <div id="fill-pdf-fields" class="field-list"></div>
+        <label class="pdf-check"><input id="fill-pdf-flatten" type="checkbox"> Flatten fields in the exported copy</label>
+        <button class="button button-bright" type="submit">Prepare filled PDF</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use an unlocked, unsigned PDF with AcroForm fields, up to 50 MB and 100 pages. A flattened copy keeps the field values visible on the page.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Filled PDF</h2>
+    <p id="fill-pdf-status" class="lab-message" role="status">Choose a fillable PDF to begin.</p>
+    <div class="lab-actions"><a id="fill-pdf-download" class="button button-bright" download hidden>Download filled PDF</a></div>
+  </section>
+</div>

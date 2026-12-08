@@ -1,0 +1,21 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Contact sheet settings</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose 2–24 PNG, JPG, or WebP images <input id="source-files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <ol class="file-order" id="file-order"></ol>
+        <label>Columns <select name="columns"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+        <div class="inline-check"><input id="sheet-captions" name="captions" type="checkbox" checked><label for="sheet-captions">Show filenames</label></div>
+        <button class="button button-bright" type="submit" disabled>Create contact sheet</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Reorder the photos before exporting the grid as a PNG. Use up to 20 MB and 36 megapixels per image, with a 50 MB total. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Result</h2>
+    <p id="file-status" class="lab-message" role="status">Choose at least two images.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>
