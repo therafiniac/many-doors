@@ -1,4 +1,6 @@
 ---
+import PageIntro from '../components/PageIntro.astro';
+import RelatedExperiences from '../components/RelatedExperiences.astro';
 import type { getExperiences } from '../app/astro-catalog';
 import SiteLayout from './SiteLayout.astro';
 import challengePanel from '../tools/challenge-panel.html?raw';
@@ -14,13 +16,9 @@ const { entry } = Astro.props;
 ---
 <SiteLayout title={entry.title + ' | Many Doors'} description={entry.description} prefix="../../" experience={entry.id}>
   <main id="content" class="wrap simple-page playground">
-    <a class="back" href="../../index.html#explore">Back to the collection</a>
-    <div class="playground-heading">
-      <p class="playground-category">{entry.category}</p>
-      <h1>{entry.title}</h1>
-      <p>{entry.description}</p>
-    </div>
+    <PageIntro class="playground-heading" title={entry.title} summary={entry.description} category={entry.category} backHref="../../index.html#explore" />
     <slot />
     <Fragment set:html={challengePanel} />
+    <RelatedExperiences id={entry.id} />
   </main>
 </SiteLayout>

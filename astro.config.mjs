@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 // Match the published .html URLs in development while Astro routes use extensionless names.
-const publishedPage = /\/(?:index|directory|collections|request|backup|contribute)\.html(?=\?|$)/;
+const publishedPage = /\/(?:index|directory|collections|request|backup|contribute|progress|about|privacy|404)\.html(?=\?|$)/;
 
 export default defineConfig({
   output: 'static',

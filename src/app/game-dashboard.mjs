@@ -1,4 +1,5 @@
 import { experienceScore, gameStorage, gameSummary, readWins } from './game-progress.mjs';
+import { readPageData } from './page-data.mjs';
 
 function updateGameDashboard() {
   const wins = readWins();
@@ -19,10 +20,6 @@ function updateGameDashboard() {
     item.classList.toggle('unlocked', unlocked);
     item.querySelector('.badge-state').textContent = unlocked ? 'Unlocked' : 'Locked';
   }
-  for (const card of document.querySelectorAll('[data-kind="tool"]')) {
-    const { earned, total } = experienceScore(card.dataset.id, wins);
-    if (total) card.querySelector('.progress-caption').textContent = earned + ' of ' + total + ' challenges';
-  }
 }
 
 updateGameDashboard();
@@ -30,12 +27,13 @@ window.addEventListener('pageshow', updateGameDashboard);
 window.addEventListener('storage', event => { if (event.key === null || event.key.startsWith(gameStorage + ':')) updateGameDashboard(); });
 
 document.querySelector('#surprise').addEventListener('click', () => {
-  const entries = [...document.querySelectorAll('[data-kind="tool"]')];
-  const pending = entries.filter(card => {
-    const { earned, total } = experienceScore(card.dataset.id);
+  const entries = readPageData('progress-tools');
+  const wins = readWins();
+  const pending = entries.filter(tool => {
+    const { earned, total } = experienceScore(tool.id, wins);
     return earned < total;
   });
   const choices = pending.length ? pending : entries;
   const choice = choices[Math.floor(Math.random() * choices.length)];
-  if (choice) location.href = choice.querySelector('.catalog-card-link').href;
+  if (choice) location.href = choice.href;
 });

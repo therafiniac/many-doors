@@ -1,0 +1,21 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Palette settings</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose a PNG, JPG, or WebP image <input id="source-files" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label>Maximum colors <input name="colors" type="number" min="2" max="8" value="5" required></label>
+        <button class="button button-bright" type="submit" disabled>Extract palette</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Finds the dominant visible colors. Use an image up to 20 MB and 36 megapixels. Files stay in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Result</h2>
+    <p id="file-status" class="lab-message" role="status">Choose an image to extract its colors.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+    <textarea id="file-output-text" class="file-output-text" aria-label="Palette HEX values" rows="4" readonly hidden></textarea>
+    <div class="lab-actions"><button id="file-copy" class="button button-bright" type="button" hidden>Copy result</button></div>
+  </section>
+</div>

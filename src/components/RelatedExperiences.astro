@@ -1,0 +1,78 @@
+---
+import { catalog, catalogFamilies } from '../catalog.mjs';
+import { experienceHref } from '../catalog-routing.mjs';
+import { collections } from '../collections.mjs';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = catalog.find(item => item.id === id);
+const commonNext = {
+  'merge-pdf': ['compress-pdf', 'number-pdf', 'pdf-toolbox'],
+  'split-pdf': ['rotate-pdf', 'compress-pdf', 'merge-pdf'],
+  'number-pdf': ['compress-pdf', 'rotate-pdf', 'pdf-toolbox'],
+  'rotate-pdf': ['number-pdf', 'compress-pdf', 'pdf-toolbox'],
+  'fill-pdf-form': ['merge-pdf', 'compress-pdf', 'extract-pdf-text'],
+  'dom-events': ['event-loop', 'scope-closures', 'javascript'],
+  'pdf-ocr': ['searchable-pdf', 'text-workbench', 'pdf-to-images'],
+  'searchable-pdf': ['pdf-ocr', 'extract-pdf-text', 'pdf-toolbox'],
+  'extract-pdf-text': ['pdf-ocr', 'text-workbench', 'text-diff'],
+  'watermark-pdf': ['number-pdf', 'compress-pdf', 'merge-pdf'],
+  'image-resizer': ['batch-image', 'image-converter', 'crop-image'],
+  'batch-image': ['strip-image-metadata', 'images-to-pdf', 'image-resizer'],
+  'crop-image': ['blur-image', 'image-resizer', 'rotate-image'],
+  'blur-image': ['strip-image-metadata', 'crop-image', 'image-converter'],
+  'strip-image-metadata': ['batch-image', 'blur-image', 'image-converter'],
+  'watermark-image': ['batch-image', 'strip-image-metadata', 'images-to-pdf'],
+  'image-contact-sheet': ['batch-image', 'image-palette', 'images-to-pdf'],
+  'image-palette': ['color-converter', 'color-contrast', 'image-contact-sheet'],
+  'image-to-base64': ['text-encoding', 'image-resizer', 'image-converter'],
+  'text-diff': ['text-workbench', 'json-workbench', 'extract-pdf-text'],
+  'utm-builder': ['qr-code-maker', 'text-encoding', 'watermark-image'],
+  'qr-code-maker': ['qr-code-reader', 'utm-builder', 'image-resizer'],
+  'qr-code-reader': ['qr-code-maker', 'crop-image', 'image-resizer'],
+  'csv-cleaner': ['csv-viewer', 'json-csv-converter', 'text-diff'],
+  'trim-audio': ['rhythm-grid', 'time-converter', 'file-checksum'],
+} as Record<string, string[]>;
+const collectionIds = collections.filter(group => group.tools.includes(id)).flatMap(group => group.tools);
+const family = catalogFamilies.find(group => entry && group.categories.includes(entry.category));
+const similar = catalog.filter(item => Boolean(item.playground) === Boolean(entry?.playground) && item.kind === 'tool');
+const candidates = new Set([
+  ...(commonNext[id] ?? []),
+  ...collectionIds,
+  ...similar.filter(item => item.category === entry?.category).map(item => item.id),
+  ...similar.filter(item => family?.categories.includes(item.category)).map(item => item.id),
+]);
+candidates.delete(id);
+const related = [...candidates].slice(0, 3).flatMap(candidate => catalog.filter(item => item.id === candidate));
+---
+{related.length > 0 && (
+  <section class="related-experiences" aria-labelledby="related-experiences-title">
+    <h2 id="related-experiences-title">Related {entry?.playground ? 'experiences' : 'tools'}</h2>
+    <ul>
+      {related.map(item => <li><a href={experienceHref(item, '../../')}>{item.title}<span aria-hidden="true">→</span></a></li>)}
+    </ul>
+  </section>
+)}
+<style>
+  .related-experiences { margin-block-start: 24px; border: 1px solid var(--line); background: var(--panel); }
+  .related-experiences h2 { padding: 12px 16px; font-size: 1rem; }
+  ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--line); }
+  li { display: flex; flex: 1 1 170px; }
+  li + li { border-inline-start: 1px solid var(--line); }
+  a {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+    min-height: 44px; padding: 9px 16px; font-size: .88rem; font-weight: 650;
+    transition: color var(--interaction-speed) ease, background-color var(--interaction-speed) ease;
+  }
+  a:hover { background-color: #24294a; color: var(--lime); }
+  a:focus-visible { outline-offset: -3px; }
+  a span { color: var(--lavender); }
+  @media (max-width: 735px) {
+    ul { display: grid; }
+    li + li { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  }
+  @media print { .related-experiences { display: none; } }
+</style>

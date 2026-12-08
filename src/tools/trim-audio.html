@@ -1,0 +1,30 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Audio and range</h2>
+    <form id="audio-form" class="field-list">
+      <label>Choose an audio file <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac"></label>
+      <fieldset id="audio-settings" class="utility-fieldset field-list" disabled>
+        <legend>Range in seconds</legend>
+        <div class="field-pairs">
+          <label>Start <input id="audio-start" type="number" min="0" step="any" required></label>
+          <label>End <input id="audio-end" type="number" min="0" step="any" required></label>
+        </div>
+        <button type="submit" class="button button-bright">Trim audio</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Choose an audio format your browser supports. Use a mono or stereo file up to 20 MB and 10 minutes. Audio stays in your browser.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Preview and download</h2>
+    <p id="audio-status" class="lab-message" role="status">Choose an audio file to begin.</p>
+    <div class="audio-preview" id="audio-original" hidden>
+      <h3>Original audio</h3>
+      <audio id="audio-player" aria-label="Original audio" controls preload="metadata"></audio>
+    </div>
+    <div class="audio-preview" id="audio-trimmed" hidden>
+      <h3>Trimmed audio</h3>
+      <audio id="audio-result" aria-label="Trimmed audio" controls preload="metadata"></audio>
+      <div class="lab-actions"><a id="audio-download" class="button button-bright" download>Download WAV</a></div>
+    </div>
+  </section>
+</div>

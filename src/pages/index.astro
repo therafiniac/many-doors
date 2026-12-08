@@ -4,118 +4,133 @@ import PageData from '../components/PageData.astro';
 import { gameCatalog } from '../lib/site-data.mjs';
 import CatalogCard from '../components/CatalogCard.astro';
 import { getExperiences } from '../app/astro-catalog';
-import { brand } from '../catalog.mjs';
-import { groupExperiences } from '../catalog-routing.mjs';
+import { catalogFamilies } from '../catalog.mjs';
 import '../styles.css';
 import '../platform.css';
+import '../home.css';
 
 const entries = await getExperiences();
-const tools = entries.filter(entry => entry.kind === 'tool');
-const toolsFirst = [...tools, ...entries.filter(entry => entry.kind === 'course')];
-const topics = groupExperiences(tools);
-const categories = [...new Set(entries.map(entry => entry.category))].sort();
-const description = 'Practice a subject with an interactive course or use an everyday tool right in your browser.';
+const featuredIds = ['merge-pdf', 'image-resizer', 'qr-code-maker', 'text-workbench', 'percentage-calculator', 'crop-image', 'password-generator', 'unit-converter'];
+const featured = featuredIds.flatMap(id => entries.filter(entry => entry.id === id));
+const orderedEntries = [...featured, ...entries.filter(entry => !featuredIds.includes(entry.id))];
+const utilities = entries.filter(entry => entry.kind === 'tool' && !entry.playground);
+const categories = [...new Set(utilities.map(entry => entry.category))].sort();
+const quickCategories = ['PDF tools', 'Image tools'].map(label => ({
+  label,
+  count: utilities.filter(entry => entry.category === label).length,
+  href: './index.html?' + new URLSearchParams({ view: 'tools', category: label }) + '#explore',
+}));
+const catalogViews = [
+  { value: 'tool', label: 'Tools', count: utilities.length },
+  { value: 'course', label: 'Courses', count: entries.filter(entry => entry.kind === 'course').length },
+  { value: 'playground', label: 'Playgrounds', count: entries.filter(entry => entry.playground).length },
+  { value: 'all', label: 'All', count: entries.length },
+];
+const categoryGroups = catalogFamilies.map(({ label, categories: group }) => ({
+  label,
+  categories: categories.filter(category => group.includes(category)),
+}));
+const otherCategories = categories.filter(category => !categoryGroups.some(group => group.categories.includes(category)));
+if (otherCategories.length) categoryGroups.push({ label: 'Other categories', categories: otherCategories });
+const description = 'Merge PDFs, edit images, and practice new skills with browser tools, interactive courses, and playgrounds.';
 ---
-<SiteLayout title="Many Doors — Interactive courses and everyday tools" description={description} prefix="./">
+<SiteLayout title="Many Doors — Interactive courses and everyday tools" description={description} prefix="./" pageClass="home-page" supportWidget>
   <main id="content">
-    <section class="hero wrap" aria-labelledby="home-title">
+    <section class="home-hero wrap" aria-labelledby="home-title">
+      <picture class="hero-visual" aria-hidden="true">
+        <source media="(max-width: 740px)" srcset="./assets/many-doors-open-door-small.webp">
+        <img src="./assets/many-doors-open-door.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </picture>
       <div class="hero-copy">
-        <h1 id="home-title">Practice a skill.<br><em>Get things done.</em></h1>
-        <p>Find a tool for an everyday task, or practice a new skill in an interactive course.</p>
+        <h1 id="home-title">Get things done.<br><em>Learn by doing.</em></h1>
+        <p>Merge a PDF, edit an image, or practice a new skill. Do it all in your browser.</p>
         <div class="hero-links">
-          <a class="button button-bright" href="#explore" id="browse-tools">Browse tools</a>
-          <a class="button button-subtle" href="#explore" id="browse-courses">Browse courses</a>
+          <a class="button button-bright" href="#explore" id="browse-tools">Explore tools <span class="link-arrow" aria-hidden="true"></span></a>
+          <a class="button hero-secondary" href="#explore" id="browse-courses">Browse courses</a>
         </div>
       </div>
-      <div class="hero-visual"><img src="./assets/doorways.webp" alt="" width="960" height="640" fetchpriority="high"></div>
     </section>
+    <nav class="home-shortcuts wrap" aria-label="Quick access">
+      <span class="shortcuts-label" aria-hidden="true">Quick access</span>
+      {quickCategories.map(({ label, count, href }) => (
+        <a href={href}>
+          <span class="shortcut-copy">{label}<small>{count} tools</small></span>
+          <span class="link-arrow" aria-hidden="true"></span>
+        </a>
+      ))}
+      <a href="./tools/qr-code-maker/index.html">Create QR code <span class="link-arrow" aria-hidden="true"></span></a>
+    </nav>
     <section class="collection wrap" id="explore" aria-labelledby="collection-title">
-      <div class="section-intro"><h2 id="collection-title">Find a tool or course</h2></div>
-      <div class="catalog-search" id="catalog-search">
-        <div class="search">
-          <label for="search" class="visually-hidden">Search tools and courses</label>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <input type="search" id="search" placeholder="Try “split a bill” or “AZ-900”" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="catalog-suggestions">
-          <button type="button" id="catalog-search-clear" class="catalog-search-clear" aria-label="Clear search" hidden>×</button>
-        </div>
-        <div class="catalog-suggestions" id="catalog-suggestions" role="listbox" aria-label="Suggested tools and courses" hidden></div>
-        <p class="visually-hidden" id="catalog-search-feedback" role="status"></p>
+      <div class="section-intro">
+        <h2 id="collection-title">The collection</h2>
+        <p class="catalog-count" id="results-count" role="status"></p>
       </div>
-      <div class="catalog-controls">
-        <div class="catalog-views" role="group" aria-label="Catalog view">
-          <button type="button" aria-pressed="true" data-filter="tool">Tools</button>
-          <button type="button" aria-pressed="false" data-filter="course">Courses</button>
-          {topics.map(topic => (
-            <button type="button" aria-pressed="false" data-filter={'topic-' + topic.id}
-              data-topic-categories={JSON.stringify([...new Set(topic.entries.map(entry => entry.category))])}>
-              {topic.id === 'learning' ? 'Learning' : topic.label}
-            </button>
-          ))}
+      <div class="catalog-views" role="group" aria-label="Browse by type">
+        {catalogViews.map(({ value, label, count }) => (
+          <button type="button" aria-pressed={value === 'tool' ? 'true' : 'false'}
+            data-filter={value} aria-labelledby={'catalog-label-' + value} aria-describedby={'catalog-total-' + value}>
+            <span id={'catalog-label-' + value} class="catalog-view-label">{label}</span>
+            <span id={'catalog-total-' + value} class="catalog-view-total">{count}<span class="visually-hidden"> available</span></span>
+          </button>
+        ))}
+        <div class="catalog-activity">
+          <button type="button" aria-pressed="false" data-filter="recent">Recently used</button>
           <button class="catalog-saved" type="button" aria-pressed="false" data-filter="saved"><span aria-hidden="true">☆</span> Saved</button>
         </div>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="catalog-search" id="catalog-search">
+          <div class="search">
+            <label for="search" class="visually-hidden">Search the catalog</label>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input type="search" id="search" placeholder="Try “merge PDF”" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="catalog-suggestions">
+            <button type="button" id="catalog-search-clear" class="catalog-search-clear" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div class="catalog-suggestions" id="catalog-suggestions" role="listbox" aria-label="Suggested results" hidden></div>
+          <p class="visually-hidden" id="catalog-search-feedback" role="status"></p>
+        </div>
         <div class="catalog-pickers">
-          <label><span class="visually-hidden">Filter by category</span>
-            <select id="catalog-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
-          </label>
-          <label>Sort
-            <select id="catalog-sort">
-              <option value="default">Default order</option>
+          <div id="catalog-category-control" class="catalog-picker">
+            <label id="catalog-category-label" class="visually-hidden" for="catalog-category">Tool category</label>
+            <select id="catalog-category" aria-labelledby="catalog-category-label">
+              <option value="">All categories</option>
+              {categoryGroups.filter(group => group.categories.length).map(group =>
+                group.categories.length === 1 && group.categories[0] === group.label
+                  ? <option value={group.label}>{group.label}</option>
+                  : (
+                    <optgroup label={group.label}>
+                      {group.categories.map(category => <option value={category}>{category}</option>)}
+                    </optgroup>
+                  )
+              )}
+            </select>
+          </div>
+          <div class="catalog-picker">
+            <label id="catalog-sort-label" class="visually-hidden" for="catalog-sort">Sort results</label>
+            <select id="catalog-sort" aria-labelledby="catalog-sort-label">
+              <option value="default">Featured first</option>
               <option value="name-asc">Name A–Z</option>
               <option value="name-desc">Name Z–A</option>
-              <option value="category">Category</option>
+              <option value="category">By category</option>
             </select>
-          </label>
+          </div>
         </div>
       </div>
-      <p class="visually-hidden" id="results-count" role="status"></p>
-      <div class="cards" id="cards">{toolsFirst.map(entry => <CatalogCard entry={entry} />)}</div>
-      <div class="empty" id="empty" hidden><h3 id="empty-title">No tools found</h3><p id="empty-message">Try another search or clear the filters.</p><button class="button button-subtle" type="button" id="clear">Clear filters</button></div>
-    </section>
-    <section id="progress" class="wrap" aria-labelledby="progress-title">
-      <div class="game-board">
-        <div class="game-board-main">
-          <div class="game-board-head"><h2 id="progress-title">My progress</h2><button class="button button-subtle" type="button" id="surprise">Surprise me</button></div>
-          <div class="game-stats"><strong id="level">Level 1</strong><strong id="total-xp">0 XP</strong><span id="challenge-total">0 challenges complete</span></div>
-          <progress id="level-progress" max="100" value="0" aria-label="Progress to next level"></progress>
-          <p id="next-level">100 XP to Level 2</p>
-          <a class="game-backup" href="./backup.html">Back up progress</a>
-        </div>
-        <ul class="game-badges" aria-label="Badges">
-          <li data-badge="first"><strong>First Door</strong><span>Complete a challenge</span><small class="badge-state">Locked</small></li>
-          <li data-badge="explorer"><strong>Explorer</strong><span>Complete a challenge in four experiences</span><small class="badge-state">Locked</small></li>
-          <li data-badge="master"><strong>Room Complete</strong><span>Finish an experience’s full challenge set</span><small class="badge-state">Locked</small></li>
-        </ul>
+      <div class="cards joined-grid" id="cards">{orderedEntries.map(entry => <CatalogCard entry={entry} />)}</div>
+      <div class="catalog-more" id="catalog-more" hidden>
+        <button class="button button-subtle" id="show-more" type="button" aria-controls="cards">Show more</button>
       </div>
+      <div class="empty" id="empty" hidden><h3 id="empty-title">No results found</h3><p id="empty-message">Try another search or clear the filters.</p><button class="button button-subtle" type="button" id="clear">Clear filters</button></div>
     </section>
-    <section class="wrap daily-panel" id="daily-challenge" hidden aria-labelledby="daily-heading">
-      <div><h2 id="daily-heading">Daily challenge</h2><p id="daily-title"></p></div>
-      <a class="button button-subtle" id="daily-link">Try today’s challenge</a>
-    </section>
-    <section class="wrap" id="contribute" aria-labelledby="contribute-title">
-      <div class="contribute">
-        <img src="./assets/many-doors-logo.svg" width="65" height="65" alt="">
-        <div><h2 id="contribute-title">Create another door</h2><p>Share a subject you know. Contribute a course, a playable experiment, or a correction.</p></div>
-        <a class="button button-subtle" href="./contribute.html">Contribution guide</a>
-      </div>
-    </section>
-    <section class="wrap" aria-labelledby="support-title">
-      <div class="support-panel">
-        <div><h2 id="support-title">Support Many Doors</h2><p>Help keep the collection free and open.</p></div>
-        <iframe class="support-widget" src="./support-widget.html" title="Support Many Doors on Ko-fi" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" width="226" height="51"></iframe>
-      </div>
-    </section>
+    <a class="legacy-progress wrap" id="progress" href="./progress.html">View my progress</a>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner">
-    <a class="wordmark" href="./index.html"><img src="./assets/many-doors-logo.svg" width="33" height="33" alt="">Many Doors</a>
-    <a href="./directory.html">Full directory</a>
-    <a href="./contribute.html">Open-source project</a>
-    <a href="./request.html">Request a tool</a>
-    <a href={brand.support} target="_blank" rel="noopener">Support on Ko-fi</a>
-  </div></footer>
   <PageData id="game-data" value={gameCatalog} />
 </SiteLayout>
 <script>
   import '../app/catalog-ui.mjs';
-  import '../app/game-dashboard.mjs';
-  import '../app/daily.mjs';
+  function forwardOldProgressLink() {
+    if (location.hash === '#progress') location.replace(new URL('./progress.html', location.href));
+  }
+  forwardOldProgressLink();
+  addEventListener('hashchange', forwardOldProgressLink);
 </script>

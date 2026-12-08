@@ -1,0 +1,25 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Images and dimensions</h2>
+    <form id="file-workflow">
+      <fieldset id="file-controls" class="utility-fieldset field-list">
+        <legend>Source and settings</legend>
+        <label>Choose up to 10 PNG, JPG, or WebP files
+          <input type="file" id="source-files" accept="image/png,image/jpeg,image/webp" multiple>
+        </label>
+        <div class="field-pairs">
+          <label>Maximum long edge (px) <input name="max-side" type="number" min="1" max="8192" value="1600" required></label>
+          <label>JPG or WebP quality (%) <input name="quality" type="number" min="1" max="100" value="90" required></label>
+        </div>
+        <label>Output format <select name="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>
+        <button class="button button-bright" type="submit" disabled>Prepare images</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Images keep their aspect ratio. Smaller images keep their original dimensions. Use up to 20 MB and 36 megapixels per image, with a 50 MB total. JPG fills transparent areas with white.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Downloads</h2>
+    <p id="file-status" class="lab-message" role="status">Choose images to begin.</p>
+    <div id="file-results" class="lab-actions file-results"></div>
+  </section>
+</div>

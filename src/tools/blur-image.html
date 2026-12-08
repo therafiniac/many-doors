@@ -1,0 +1,40 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Image settings</h2>
+    <form id="image-edit-form" class="field-list">
+      <label>Choose a PNG, JPG, or WebP image
+        <input id="edit-source" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+      </label>
+      <fieldset id="edit-settings" class="utility-fieldset field-list" disabled>
+        <legend>Blur image</legend>
+        <p>Drag over the preview or enter the area to blur in pixels.</p>
+        <div class="field-pairs">
+          <label>Left (px)<input type="number" id="crop-left" min="0" value="0" required></label>
+          <label>Top (px)<input type="number" id="crop-top" min="0" value="0" required></label>
+          <label>Width (px)<input type="number" id="crop-width" min="1" value="1" required></label>
+          <label>Height (px)<input type="number" id="crop-height" min="1" value="1" required></label>
+        </div>
+        <label>Blur strength
+          <select name="blur"><option value="8">Light</option><option value="16" selected>Medium</option><option value="32">Strong</option></select>
+        </label>
+        <label>Output format
+          <select name="format">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </label>
+        <button class="button button-bright" type="submit">Blur image</button>
+      </fieldset>
+    </form>
+    <p class="lab-note">Use images up to 20 MB and 36 megapixels. Images stay in your browser. The exported image keeps its original dimensions. JPG fills transparent areas with white.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Preview and download</h2>
+    <p id="edit-status" class="lab-message" role="status">Choose an image to begin.</p>
+    <div class="image-preview" id="edit-original" hidden><div id="crop-area" class="crop-area"><div id="crop-box" class="crop-box" aria-hidden="true"></div></div></div>
+    <div class="image-preview" id="edit-preview" hidden><img id="edit-result" alt="Output image"></div>
+    <dl class="result-list" id="edit-details"></dl>
+    <div class="lab-actions"><a class="button button-bright" id="edit-download" download hidden>Download image</a></div>
+  </section>
+</div>

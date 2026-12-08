@@ -1,0 +1,19 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>UUID settings</h2>
+    <form id="uuid-form" class="field-list">
+      <label>Number of UUIDs <input name="count" type="number" min="1" max="100" value="1" required></label>
+      <button class="button button-bright" type="submit">Generate UUIDs</button>
+    </form>
+    <p class="lab-note">Generates random version 4 UUIDs, one per line.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Generated UUIDs</h2>
+    <p id="uuid-status" class="lab-message" role="status">Choose how many UUIDs to generate.</p>
+    <textarea id="uuid-result" class="file-output-text" aria-label="Generated UUIDs" rows="5" readonly hidden></textarea>
+    <div class="lab-actions">
+      <button id="uuid-copy" class="button button-bright" type="button" hidden>Copy UUIDs</button>
+      <button id="uuid-download" class="button button-subtle" type="button" hidden>Download text</button>
+    </div>
+  </section>
+</div>

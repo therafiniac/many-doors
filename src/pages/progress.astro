@@ -1,0 +1,42 @@
+---
+import PageData from '../components/PageData.astro';
+import PlatformLayout from '../layouts/PlatformLayout.astro';
+import { getExperiences } from '../app/astro-catalog';
+import { experienceHref } from '../catalog-routing.mjs';
+import { gameCatalog } from '../lib/site-data.mjs';
+
+const tools = (await getExperiences()).filter(entry => entry.kind === 'tool').map(entry => ({
+  id: entry.id,
+  title: entry.title,
+  href: experienceHref(entry),
+}));
+---
+<PlatformLayout title="My progress" heading="My progress" mainClass="progress-page">
+  <section aria-labelledby="progress-title">
+    <div class="game-board">
+      <div class="game-board-main">
+        <div class="game-board-head"><h2 id="progress-title">Challenge progress</h2><button class="button button-subtle" type="button" id="surprise">Surprise me</button></div>
+        <div class="game-stats"><strong id="level">Level 1</strong><strong id="total-xp">0 XP</strong><span id="challenge-total">0 challenges complete</span></div>
+        <progress id="level-progress" max="100" value="0" aria-label="Progress to next level"></progress>
+        <p id="next-level">100 XP to Level 2</p>
+        <a class="game-backup" href="./backup.html">Back up progress</a>
+      </div>
+      <ul class="game-badges" aria-label="Badges">
+        <li data-badge="first"><strong>First Door</strong><span>Complete a challenge</span><small class="badge-state">Locked</small></li>
+        <li data-badge="explorer"><strong>Explorer</strong><span>Complete a challenge in four experiences</span><small class="badge-state">Locked</small></li>
+        <li data-badge="master"><strong>Room Complete</strong><span>Finish an experience’s full challenge set</span><small class="badge-state">Locked</small></li>
+      </ul>
+    </div>
+  </section>
+  <section class="daily-panel" id="daily-challenge" hidden aria-labelledby="daily-heading">
+    <div><h2 id="daily-heading">Daily challenge</h2><p id="daily-title"></p></div>
+    <a class="button button-subtle" id="daily-link">Try today’s challenge</a>
+  </section>
+
+  <PageData id="progress-tools" value={tools} />
+  <PageData id="game-data" value={gameCatalog} />
+</PlatformLayout>
+<script>
+  import '../app/game-dashboard.mjs';
+  import '../app/daily.mjs';
+</script>

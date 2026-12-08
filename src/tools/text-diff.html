@@ -1,0 +1,16 @@
+<div class="playground-grid">
+  <section class="prose-panel">
+    <h2>Compare two versions</h2>
+    <form id="diff-form" class="field-list">
+      <label>Original text <textarea name="before" rows="6" maxlength="50000" placeholder="Paste the original"></textarea></label>
+      <label>Updated text <textarea name="after" rows="6" maxlength="50000" placeholder="Paste the updated version"></textarea></label>
+      <button class="button button-bright" type="submit">Compare text</button>
+    </form>
+    <p class="lab-note">Compares up to 300 lines per version. Leading and trailing spaces count as changes.</p>
+  </section>
+  <section class="prose-panel">
+    <h2>Changes</h2>
+    <p id="diff-status" class="lab-message" role="status">Enter either version to see line-by-line changes.</p>
+    <ol class="text-diff-lines" id="diff-lines" aria-label="Line changes" hidden></ol>
+  </section>
+</div>

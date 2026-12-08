@@ -4,6 +4,8 @@ import { experienceId } from './page-data.mjs';
 import { challenges } from './challenges.mjs';
 import { gameSummary, goalKey, readWins, recordGoal } from './game-progress.mjs';
 import { javascriptDemos, javascriptSimulation, refreshJavascriptDemo } from './javascript-simulations.mjs';
+import { mountJavascriptTrace } from './javascript-trace-ui.mjs';
+import { javascriptTraces, runtimeExercises } from '../lib/javascript-traces.mjs';
 import {
   byMission, byQuestion, dueQuestions, examModes, loadProgress, optionsFor,
   record, saveProgress, startTest, submitTest,
@@ -81,7 +83,7 @@ function courseRewards() {
   const wins = readWins();
   return `<section class="panel course-rewards"><h2>Course challenges</h2><ul>${challengeGoals.map(goal =>
     `<li><strong>${goal.title}</strong><span>${wins[goalKey(experienceId, goal.id)] ? 'Complete · ' : ''}${goal.xp} XP</span><p>${goal.task}</p></li>`).join('')}</ul>
-    <a class="text-link" href="../../index.html#progress">View platform progress</a></section>`;
+    <a class="text-link" href="../../progress.html">View platform progress</a></section>`;
 }
 
 function dashboard() {
@@ -107,16 +109,42 @@ function dashboard() {
       <div class="art-core"><div>${icon(domains[0]?.icon ?? 'book')}</div></div><div class="art-dot-grid"></div>
     </div>
   </section>
-  <section class="metrics" aria-label="Study progress">
+  <section class="metrics joined-grid" aria-label="Study progress">
     ${metric('target', course.skillLabel, percent(handled, questions.length) + '%', handled + ' of ' + questions.length + ' skills answered correctly', 'cyan')}
-    ${metric('book', 'Missions complete', completed() + '<span> / ' + missions.length + '</span>', 'Across all three ' + course.domainLabel, 'purple')}
+    ${metric('book', 'Missions complete', completed() + '<span> / ' + missions.length + '</span>', 'Across ' + domains.length + ' ' + course.domainLabel, 'purple')}
     ${metric('review', 'Review due', due, due ? 'Skills ready for a refresher' : 'Answered skills will appear here', 'green')}
     ${metric('exam', 'Latest test score', end ? latest + '%' : '—', end ? examModes[end.mode].title : 'Take a quick check to get started', 'amber')}
   </section>
-  <section class="section-block"><div class="section-head"><div><h2>Learning path</h2><p>Work through all three ${course.domainLabel}.</p></div><a class="text-link" href="#syllabus">View syllabus ${icon('chevron')}</a></div>
-  <div class="domains">${domains.map(domainCard).join('')}</div></section>
-  <section class="section-block"><div class="section-head"><div><h2>Practice and assessments</h2><p>Check your understanding and revisit weaker areas.</p></div></div><div class="test-grid">${testCards()}</div></section>
+  <section class="section-block"><div class="section-head"><div><h2>Learning path</h2><p>Work through all ${domains.length} ${course.domainLabel}.</p></div><a class="text-link" href="#syllabus">View syllabus ${icon('chevron')}</a></div>
+  <div class="domains joined-grid${domains.length === 4 ? ' domains-four' : ''}">${domains.map(domainCard).join('')}</div></section>
+  ${course.id === 'javascript' ? javascriptLabSection() : ''}
+  <section class="section-block"><div class="section-head"><div><h2>Practice and assessments</h2><p>Check your understanding and revisit weaker areas.</p></div></div><div class="test-grid joined-grid">${testCards()}</div></section>
   ${challengeGoals.length ? courseRewards() : ''}`;
+}
+
+function javascriptLabSection() {
+  return `<section class="section-block panel" aria-labelledby="javascript-labs">
+    <h2 id="javascript-labs">Visual JavaScript labs</h2>
+    <p>Predict the output, step through the code, and compare a variation in the guided mission.</p>
+    ${link('Open How JavaScript Runs', 'lesson/how-javascript-runs')}
+    <div class="course-traces">${Object.entries(javascriptTraces).map(([id, lab]) => `
+      <details>
+        <summary>${escape(lab.title)}</summary>
+        <div data-js-trace="${id}"></div>
+      </details>`).join('')}</div>
+  </section>`;
+}
+
+function runtimeExerciseSection() {
+  return `<section class="panel mission-exercises" aria-labelledby="runtime-exercises-title">
+    <h2 id="runtime-exercises-title">Guided exercises</h2>
+    <p>In each exercise, check your prediction before stepping through the original. Then try the variation and compare what changed.</p>
+    <div class="course-traces">${Object.entries(runtimeExercises).map(([id, exercise], index) => `
+      <details name="runtime-exercises" ${index === 0 ? 'open' : ''}>
+        <summary>${index + 1}. ${escape(exercise.title)}</summary>
+        <div data-js-trace="${id}"></div>
+      </details>`).join('')}</div>
+  </section>`;
 }
 
 function domainCard(domain) {
@@ -141,7 +169,7 @@ function testCards() {
 }
 
 function heading(title, description, symbol) {
-  return `<div class="page-heading">${symbol ? `<span class="square cyan">${icon(symbol)}</span>` : ''}<h1>${title}</h1><p>${description}</p></div>`;
+  return `<header class="page-intro page-heading"><div class="page-intro-title">${symbol ? `<span class="square cyan">${icon(symbol)}</span>` : ''}<h1>${title}</h1></div><div class="page-intro-side"><p>${description}</p></div></header>`;
 }
 
 function syllabus(initial) {
@@ -163,6 +191,7 @@ const responsibility = {
   SaaS: ['Microsoft', 'Microsoft', 'Microsoft', 'Microsoft', 'You'],
 };
 function simulation(type) {
+  if (type === 'js-runtime') return runtimeExerciseSection();
   if (type?.startsWith('js-')) return javascriptSimulation(type, view);
   if (type === 'responsibility') {
     const mode = view.model || 'IaaS';
@@ -195,10 +224,11 @@ function lesson(mission) {
   const run = progress.runs[mission.id];
   const next = missions[globalIndex + 1];
   const isComplete = Boolean(progress.completed[mission.id]);
+  const fullWidth = mission.simulation === 'js-runtime';
   return `<a href="#syllabus/${domain.id}" class="text-link back-link">${icon('book')} Learning path</a>
     ${heading(mission.title, mission.scenario, domain.icon)}
     <div class="lesson-meta">${pill(domain.title)} ${pill('Mission ' + (globalIndex + 1) + ' of ' + missions.length)} ${isComplete ? '<span class="pill done">Completed</span>' : ''}</div>
-    <div class="lesson-layout"><div class="lesson-main">
+    <div class="lesson-layout${fullWidth ? ' lesson-layout-wide' : ''}"><div class="lesson-main">
     <section class="panel task"><h2>Your task</h2><p>${mission.task}</p></section>
     <section class="panel"><h2>Learn the concepts</h2><div class="concepts">${items.map((item, index) => `<details ${index === 0 ? 'open' : ''}><summary>${item.title} ${icon('chevron')}</summary><p>${item.explanation}</p></details>`).join('')}</div></section>
     ${simulation(mission.simulation)}
@@ -207,7 +237,7 @@ function lesson(mission) {
         run.index === items.length ? `<p role="status"><strong>Mission complete.</strong> You answered ${Object.values(run.answers).filter(answer => answer === 0).length} of ${items.length} questions correctly.</p><div class="actions">${next ? link('Next mission', 'lesson/' + next.id, 'primary') : link('Open assessments', 'assessments', 'primary')}${button('Practice again', 'retry-lesson', '', 'secondary')}</div>` :
         lessonQuestion(items[run.index], run, items.length)}
     </section></div>
-    <aside class="panel lesson-aside"><h2>In this mission</h2><ul>${items.map(item => `<li>${icon(progress.practice[item.id]?.learned ? 'check' : 'target')}${item.title}</li>`).join('')}</ul><a class="text-link" href="${guide}" target="_blank" rel="noopener">Course reference ${icon('link')}</a></aside></div>`;
+    ${fullWidth ? '' : `<aside class="panel lesson-aside"><h2>In this mission</h2><ul>${items.map(item => `<li>${icon(progress.practice[item.id]?.learned ? 'check' : 'target')}${item.title}</li>`).join('')}</ul><a class="text-link" href="${guide}" target="_blank" rel="noopener">Course reference ${icon('link')}</a></aside>`}</div>`;
 }
 
 function lessonQuestion(objective, run, total) {
@@ -243,7 +273,7 @@ function review() {
 
 function assessments() {
   return `${heading('Assessments', 'Find your starting point or practice answering questions against the clock.', 'exam')}
-     <div class="test-grid">${testCards()}</div>
+     <div class="test-grid joined-grid">${testCards()}</div>
      ${progress.latest ? `<section class="panel assessment-panel latest"><h2>Latest result</h2><p>${examModes[progress.latest.mode].title} · ${progress.latest.results.filter(item => item.correct).length} of ${progress.latest.results.length} correct</p>${link('Review results', 'results')}</section>` : ''}`;
 }
 
@@ -297,6 +327,7 @@ function show(focus) {
   const current = route();
   const changed = current !== previousRoute;
   const openConcepts = changed ? [] : [...ui.querySelectorAll('.lesson-main .concepts details')].map(detail => detail.open);
+  const activeExercises = changed ? null : ui.querySelector('.mission-exercises');
   const [page, parameter] = current.split('/');
   if (changed) view = {};
   let currentView;
@@ -326,6 +357,13 @@ function show(focus) {
       currentView = [dashboard(), 'overview', 'Overview'];
   }
   ui.innerHTML = shell(...currentView);
+  if (activeExercises) ui.querySelector('.mission-exercises').replaceWith(activeExercises);
+  else {
+    for (const trace of ui.querySelectorAll('[data-js-trace]')) {
+      const exercise = trace.closest('.mission-exercises') ? runtimeExercises[trace.dataset.jsTrace] : undefined;
+      mountJavascriptTrace(trace, { exercise });
+    }
+  }
   ui.querySelectorAll('.lesson-main .concepts details').forEach((detail, index) => {
     if (index < openConcepts.length) detail.open = openConcepts[index];
   });

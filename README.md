@@ -1,60 +1,70 @@
 # Many Doors
 
-**Practice a skill. Get things done.**
+**Get things done. Learn by doing.**
 
-Many Doors is an open-source collection of interactive courses, hands-on practice, and practical browser tools. Work through a course at your own pace, or open a tool to finish an everyday task.
+Many Doors is an open-source collection of practical browser tools, guided courses, and interactive playgrounds. Resize an image, work with a PDF, or step through an example to see how it works.
 
-- **AZ-900 Mission Lab** covers Microsoft's Azure Fundamentals syllabus with 14 missions, browser simulations, spaced review, and a timed mock exam.
-- **JavaScript Fundamentals** starts with three missions on values, conditions, and arrays.
-- **Playgrounds** cover color contrast, CSS layouts, probability, Git branching, rhythm, map scale, and the JavaScript event loop. **Everyday tools** can split a bill, estimate paint, resize a recipe, or convert measurements. **Memory Match** offers three board sizes and personal records.
-- **Planning and productivity** include time zones, weighted decisions, a focus timer, printable checklists, and a text workbench.
-- **More everyday tools** cover checkout prices, monthly budgets, fuel estimates, and drawing a random choice.
-- **Study and play** include editable flashcards, Typing Sprint, and Number Target. Use the category picker and save favorites for frequent use.
-- **Explore tools** opens a wide, searchable navigation menu grouped by purpose. It works from the catalog, courses, and playgrounds. The full directory is also available as a separate list.
-- **Additional tools** cover date math, shift hours, package prices, savings arithmetic, percentages, weighted grades, aspect ratios, JSON, CSV, and image resizing.
+<img src="public/assets/many-doors-open-door.webp" width="680" alt="An open lime-green door in a lavender frame">
 
-Optional challenges and course milestones earn XP. Favorites, course progress, and challenge rewards are saved in your browser.
+[Explore what’s inside](#whats-inside) · [Run locally](#run-locally) · [Contribute](#contribute)
 
-## Tech stack
+## What’s inside
 
-- Astro 7 generates the site from shared layouts and a validated content collection. The interface uses semantic HTML and responsive CSS.
-- Vanilla JavaScript using ES modules in source. Browser storage uses `localStorage`; local file exports use Blob downloads.
-- Node.js 22.12+ and pnpm build the site.
-- GitHub Actions builds the site and the included workflow can deploy `dist/` to GitHub Pages. The app has no server, database, or sign-in.
+| Area | What you can do |
+| --- | --- |
+| **PDF tools** | Merge or split PDFs, reorder or rotate pages, add page numbers or watermarks, fill forms, and turn English scans into searchable PDFs. |
+| **Image tools** | Resize and convert images in batches, crop or blur a region, add watermarks, remove metadata, make a contact sheet, and extract a color palette. |
+| **Everyday tools** | Split bills, calculate dates, manage time zones, export calendar events, generate or read QR codes, and trim audio to WAV. |
+| **Text and data** | Compare text, clean CSV files, format JSON, convert data and units, create UUIDs, and verify file checksums. |
+| **Courses** | Work through 14 Azure missions in **AZ-900 Mission Lab**, or study values, conditions, arrays, and how code runs in **JavaScript Fundamentals**. |
+| **Playgrounds** | Step through the JavaScript event loop or DOM events, explore CSS layout and color contrast, visualize Git branching, and experiment with probability, statistics, and rhythm. |
 
-## Workspace features
+The home page counts utilities, courses, and playgrounds separately. **All** is the sum of those groups. **Recently used**, **Saved**, category shortcuts, and the full directory give you several ways to get back to a tool.
 
-Collections group related tools, and the Daily Challenge highlights an existing activity. Practical tools can copy or download results. Backups can move progress between browsers and optionally include saved tool data. Request a Tool produces a proposal that can be copied or downloaded, or opened in GitHub when the build is connected to a repository.
+Use **Collections** to search short workflows for PDF tasks, images, data, planning, and learning. The **About** and **Privacy** pages explain the project and how it handles files and browser data.
 
-The PDF Toolbox reorders and extracts pages in your browser. The Converters menu includes unit, number base, storage, time, timestamp, color, text encoding, Roman numeral, and JSON/CSV tools. Calendar Event Exporter produces an ICS file; Expense Tracker can export filtered records as CSV.
+## Work with files locally
+
+- **Send a result to another tool.** Pass a merged PDF to Compress PDF or a resized image to Watermark Images in the same browser session.
+- **Download batches together.** Get a ZIP of split PDFs, PDF-to-image exports, or processed image batches. Individual files are also available.
+- **Fill an interactive PDF.** Edit supported text fields, checkboxes, and dropdowns, then save an editable or flattened copy.
+- **Keep your files in your browser.** File processing runs locally. A handoff temporarily stores the result in browser storage and removes it after the receiving tool claims it.
+
+Course progress, challenges, saved items, and recently used items live in browser storage. Use **Backup & Restore** to move supported progress and tool data to another browser.
 
 ## Run locally
 
-Use Node.js 22.12 or newer and the pnpm version in `package.json`.
+Use Node.js 22.12 or newer and the pnpm version in [package.json](package.json).
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the address printed by Astro. For a production preview, run `pnpm build` followed by `pnpm preview`. Serve the generated `dist/` directory over HTTP to use the bundled browser modules. Use the same hostname and port as previous sessions if you want to access their saved progress. For example, use `pnpm dev --host localhost` if you previously used `http://localhost:8000`.
+Open the address printed by Astro. Use the same hostname and port to access progress from an earlier local session.
 
-Set `MANY_DOORS_BASE=/repo-name` on both commands when building and previewing under a subpath.
+```sh
+pnpm build
+pnpm preview
+```
 
-## Publish on GitHub Pages
+The production site is generated in `dist/`. Serve that directory over HTTP. For a subpath such as `/repo-name`, set `MANY_DOORS_BASE=/repo-name` when building and previewing.
 
-Push the source to a public GitHub repository. Under **Settings → Pages → Build and deployment**, select **GitHub Actions**. The workflow builds pull requests to `dev` and `main`, checks pushes to `dev`, and publishes release builds from `main`. It reads the deployment base path from Pages so the same source supports a project URL or a custom domain.
+## How it’s built
+
+- **Astro 7** generates the site from validated catalog data, shared layouts, and browser modules.
+- **Vanilla JavaScript and CSS** power the tools and the responsive blueprint layout.
+- **Browser storage and workers** handle progress, local file handoffs, QR decoding, and OCR. The deployed site uses static files without a runtime server or account system.
+- **GitHub Actions** builds pull requests to `dev` and `main` and checks pushes to `dev`. For GitHub Pages, choose **GitHub Actions** under **Settings → Pages → Build and deployment**. The included workflow publishes release builds from `main`.
 
 ## Contribute
 
-See the [architecture](ARCHITECTURE.md), [contributor guide](CONTRIBUTING.md), and [roadmap](ROADMAP.md). The code is [MIT licensed](LICENSE) and original learning content is [CC BY 4.0](CONTENT-LICENSE.md).
+Start with the [contributor guide](CONTRIBUTING.md), [architecture notes](ARCHITECTURE.md), and [roadmap](ROADMAP.md). You can also use **Request a Tool** on the site to draft a proposal.
+
+Code is [MIT licensed](LICENSE). Original learning content is [CC BY 4.0](CONTENT-LICENSE.md).
 
 [Support Many Doors on Ko-fi](https://ko-fi.com/therafiniac)
 
 ## Artwork
 
-The [Many Doors mark](public/assets/many-doors-logo.svg) and [wordmark](public/assets/many-doors-wordmark.svg) are editable SVGs. The [doorway illustration](public/assets/doorways.webp) was generated with built-in ImageGen and optimized for the site.
-
-Image prompt
-
-> Use case: stylized-concept. Create a landscape 3:2 website editorial hero illustration for Many Doors, an independent open-source interactive learning platform. An architectural photograph of three enormous freestanding rectangular doorways in a dark midnight ink and indigo studio with a polished blue floor. Frame from floor level with understated architectural depth. A large central open door emits a pale mint/cyan light into a radiant distant horizon; a medium-height lavender lit door stands slightly behind to the right, and a smaller amber door at left. Bold clean rectangular planes, tactility and beautiful film grain, dark blue negative space around the silhouette, shadows, bright airy threshold cores and crisp edges. Modern design studio campaign art. Subject centered, entire doors fully in frame with enough outer margins to crop responsively. No text, no lettering, no people, no fantasy scenery, no extra objects, no watermarks.
+The [Many Doors mark](public/assets/many-doors-logo.svg) and [wordmark](public/assets/many-doors-wordmark.svg) are editable SVGs. The homepage uses a [desktop doorway image](public/assets/many-doors-open-door.webp) and a [smaller variant](public/assets/many-doors-open-door-small.webp), made with built-in ImageGen.

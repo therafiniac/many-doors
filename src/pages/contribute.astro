@@ -1,11 +1,10 @@
 ---
+import PageIntro from '../components/PageIntro.astro';
 import PlatformLayout from '../layouts/PlatformLayout.astro';
 import { repository } from '../lib/repository.mjs';
 ---
 <PlatformLayout title="Contribute">
-  <a class="back" href="./index.html#explore">Back to the collection</a>
-  <h1>Contribute to Many Doors</h1>
-  <p>Build a new course, add a standalone activity, or improve an experience you’ve tried.</p>
+  <PageIntro title="Contribute to Many Doors" summary="Build a new course, add a standalone activity, or improve an experience you’ve tried." backHref="./index.html#explore" />
   <div class="prose-panel">
     <h2>Start with one interaction</h2>
     <p>Pick a concept that someone can test in the browser. Give the learner a clear task, a way to change something, and feedback that explains what happened.</p>

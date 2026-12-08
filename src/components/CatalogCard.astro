@@ -9,10 +9,11 @@ interface Props {
 
 const { entry } = Astro.props;
 const href = experienceHref(entry);
-const action = entry.kind === 'course' ? 'Open course' : 'Open tool';
+const type = entry.playground ? 'playground' : entry.kind;
+const action = 'Open ' + type;
 const thumbnail = art[entry.theme as keyof typeof art];
 ---
-<article class="catalog-card" data-kind={entry.kind} data-id={entry.id} data-category={entry.category}>
+<article class="catalog-card" data-kind={entry.kind} data-type={type} data-id={entry.id} data-category={entry.category}>
   <a class="catalog-card-link" href={href} aria-label={action + ' · ' + entry.title}>
     <div class:list={['thumb', 'thumb-' + entry.theme]} aria-hidden="true" set:html={thumbnail}></div>
     <div class="card-content">

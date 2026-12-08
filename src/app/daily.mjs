@@ -1,13 +1,14 @@
 import { gameCatalog } from './game-progress.mjs';
+import { readPageData } from './page-data.mjs';
 
-const dailyCards = [...document.querySelectorAll('[data-kind="tool"]')].filter(card => gameCatalog[card.dataset.id]?.length);
+const dailyTools = readPageData('progress-tools').filter(tool => gameCatalog[tool.id]?.length);
 const dailyDay = Math.floor(Date.now() / 86_400_000);
-if (dailyCards.length) {
-  const card = dailyCards[dailyDay % dailyCards.length];
-  const choices = gameCatalog[card.dataset.id];
-  const goal = choices[Math.floor(dailyDay / dailyCards.length) % choices.length];
+if (dailyTools.length) {
+  const tool = dailyTools[dailyDay % dailyTools.length];
+  const choices = gameCatalog[tool.id];
+  const goal = choices[Math.floor(dailyDay / dailyTools.length) % choices.length];
   const link = document.querySelector('#daily-link');
-  link.href = card.querySelector('.catalog-card-link').href + '#challenge=' + encodeURIComponent(goal.id);
-  document.querySelector('#daily-title').textContent = card.querySelector('h3').textContent + ' · ' + goal.title;
+  link.href = tool.href + '#challenge=' + encodeURIComponent(goal.id);
+  document.querySelector('#daily-title').textContent = tool.title + ' · ' + goal.title;
   document.querySelector('#daily-challenge').hidden = false;
 }
